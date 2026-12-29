@@ -5,6 +5,20 @@ Date: 2026-12-29
 
 Labels: **[Owner]** = decided by the owner. **[Proposal]** = the designer's call, open to correction.
 
+
+## Owner Decision, 30 December 2026: Six Compact Modules
+
+This section replaces the 29-topic structure and the separate tool and review pages wherever the text below differs.
+
+- Six modules: Kenali Ban, Pilih dan Rawat Ban, Kenali Pelumas, Pilih Pelumas, Menjual B2B (soft skill), SOP untuk Sales.
+- Each module is five daily study screens of about 15 minutes. Day 5 is customer cases and a final quiz.
+- Repeated content between days and modules is intended. Days 2 to 4 open with a short recap.
+- Desktop: one day fits one screen at 1440 x 900. Phone: each day has three tabs (Materi, Jual, Uji) and stays under two screens.
+- The tyre size reader and lube finder sit on the home page. Search opens the exact block.
+- Body text is 15 px on desktop, 14 px in tables.
+- SOP content is written only after the site is closed to the public. Until then the module shows its outline.
+- Reference mockup: `docs/design/mockup.html`.
+
 ## Owner Decision, First Draft (takes priority over the sections below)
 
 - **[Owner]** The first draft is public. No login and no Cloudflare Access for now, so GitHub Pages is suitable.
