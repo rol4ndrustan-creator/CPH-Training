@@ -1,0 +1,1862 @@
+[
+{
+"id": "as868",
+"cat": "ban",
+"brand": "westlake",
+"n": "AS868",
+"group": "tbr-longhaul",
+"label": "Jarak jauh",
+"sizes": [],
+"apps": [],
+"feat": [],
+"spec": {
+"construction": "tbr"
+},
+"img": "p-as868"
+},
+{
+"id": "as858",
+"cat": "ban",
+"brand": "westlake",
+"n": "AS858",
+"group": "tbr-longhaul",
+"label": "Jarak jauh",
+"sizes": [
+"11R22.5 16PR TL",
+"295/80R22.5 18PR TL (AS858 Pro)"
+],
+"apps": [],
+"feat": [
+"Ban long haul andalan dengan teori desain PSCT ZC Rubber",
+"Teknologi sabuk BTCT untuk jejak persegi dan keausan rata",
+"Alur bentuk V mengurangi retak alur",
+"Siping dalam untuk stabilitas sepanjang umur ban"
+],
+"spec": {
+"construction": "tbr"
+},
+"img": "p-as858"
+},
+{
+"id": "cm958",
+"cat": "ban",
+"brand": "westlake",
+"n": "CM958",
+"group": "tbr-longhaul",
+"label": "Antarkota",
+"sizes": [
+"7.50R15 14PR"
+],
+"apps": [],
+"feat": [],
+"spec": {
+"construction": "tbr"
+},
+"img": "p-cm958"
+},
+{
+"id": "cr926-plus",
+"cat": "ban",
+"brand": "westlake",
+"n": "CR926 / CR926+",
+"group": "tbr-mixed",
+"label": "Campuran, jalan aspal dan non-aspal",
+"sizes": [
+"7.50R16 14PR",
+"10.00R20 18PR",
+"11.00R20 16PR",
+"11.00R20 18PR (CR926+)"
+],
+"apps": [],
+"feat": [
+"Tiga alur melingkar untuk stabilitas arah, keausan rata dan kenyamanan",
+"Siping rapat untuk stabilitas pengereman dan cengkeraman samping di jalan basah dan kering",
+"Rusuk dinding samping melindungi dari benturan dan gesekan",
+"CR926+: karkas yang ditingkatkan dengan teknologi PSCT dan BTCT ZC Rubber"
+],
+"spec": {
+"construction": "tbr"
+},
+"img": "p-cr926-plus"
+},
+{
+"id": "cb972",
+"cat": "ban",
+"brand": "westlake",
+"n": "CB972",
+"group": "tbr-mixed",
+"label": "Campuran tambang, jalan aspal dan off-road",
+"sizes": [
+"7.50R16 14PR",
+"10.00R20 18PR",
+"11.00R20 16PR",
+"11.00R20 18PR",
+"12.00R20 20PR",
+"12.00R20 22PR",
+"12.00R24 20PR (CB972E)",
+"325/95R24 22PR"
+],
+"apps": [],
+"feat": [],
+"spec": {
+"construction": "tbr"
+},
+"img": "p-cb972"
+},
+{
+"id": "az601",
+"cat": "ban",
+"brand": "westlake",
+"n": "AZ601",
+"group": "tbr-other",
+"label": "Antarkota",
+"sizes": [
+"7.50R16 14PR",
+"10.00R20 18PR"
+],
+"apps": [],
+"feat": [
+"Tapak lebar untuk berkendara stabil",
+"Tapak ekstra dalam untuk umur panjang",
+"Rusuk zig-zag untuk traksi di rute regional",
+"Sipe melintang untuk kendali di jalan basah"
+],
+"spec": {
+"construction": "tbr"
+},
+"img": "p-az601"
+},
+{
+"id": "cb332",
+"cat": "ban",
+"brand": "westlake",
+"n": "CB332",
+"group": "tbr-mixed",
+"label": "Campuran tambang",
+"sizes": [
+"10.00R20 18PR",
+"11.00R20 18PR (CB332A)",
+"12.00R20 18PR",
+"12.00R20 20PR",
+"12.00R24 20PR"
+],
+"apps": [],
+"feat": [
+"Blok agresif untuk traksi di jalan rusak",
+"Untuk semua posisi di lumpur dan pasir, sesekali melintas jalan raya jarak pendek",
+"Kompon yang tidak cepat panas untuk karkas lebih tangguh"
+],
+"spec": {
+"construction": "tbr"
+},
+"img": "p-cb332"
+},
+{
+"id": "cm988",
+"cat": "ban",
+"brand": "westlake",
+"n": "CM988",
+"group": "tbr-mixed",
+"label": "Pemakaian campuran",
+"sizes": [
+"7.50R16 14PR",
+"10.00R20 18PR"
+],
+"apps": [],
+"feat": [
+"Tapak lebar dan dalam untuk umur pakai panjang",
+"Rusuk zig-zag untuk keausan rata dan cengkeraman di jalan basah dan kering"
+],
+"spec": {
+"construction": "tbr"
+},
+"img": "p-cm988"
+},
+{
+"id": "ez377",
+"cat": "ban",
+"brand": "westlake",
+"n": "EZ377",
+"group": "tbr-mixed",
+"label": "Pemakaian campuran",
+"sizes": [
+"7.50R16 14PR"
+],
+"apps": [],
+"feat": [],
+"spec": {
+"construction": "tbr"
+},
+"img": "p-ez377"
+},
+{
+"id": "cl891",
+"cat": "ban",
+"brand": "westlake",
+"n": "CL891",
+"group": "lt",
+"label": "Truk ringan",
+"sizes": [
+"7.50-16 14PR TT"
+],
+"apps": [],
+"feat": [],
+"spec": {
+"construction": "lt-nylon"
+},
+"img": "p-cl891"
+},
+{
+"id": "r8037",
+"cat": "ban",
+"brand": "westlake",
+"n": "R8037",
+"group": "lt",
+"label": "Truk ringan",
+"sizes": [
+"7.50-16 14PR TT"
+],
+"apps": [],
+"feat": [],
+"spec": {
+"construction": "lt-nylon"
+},
+"img": "p-r8037"
+},
+{
+"id": "m8087",
+"cat": "ban",
+"brand": "westlake",
+"n": "M8087",
+"group": "lt",
+"label": "Truk ringan",
+"sizes": [
+"7.50-16 14PR TT"
+],
+"apps": [],
+"feat": [],
+"spec": {
+"construction": "lt-nylon"
+},
+"img": "p-m8087"
+},
+{
+"id": "m9097",
+"cat": "ban",
+"brand": "westlake",
+"n": "M9097",
+"group": "tbb",
+"label": "Truk menengah dan berat",
+"sizes": [
+"10.00-20 18PR TT"
+],
+"apps": [],
+"feat": [],
+"spec": {
+"construction": "tbb"
+},
+"img": "p-m9097"
+},
+{
+"id": "r9037",
+"cat": "ban",
+"brand": "westlake",
+"n": "R9037",
+"group": "tbb",
+"label": "Truk menengah dan berat",
+"sizes": [
+"10.00-20 18PR TT"
+],
+"apps": [],
+"feat": [],
+"spec": {
+"construction": "tbb"
+},
+"img": "p-r9037"
+},
+{
+"id": "cr952",
+"cat": "ban",
+"brand": "westlake",
+"n": "CR952",
+"group": "tbb",
+"label": "Truk menengah dan berat",
+"sizes": [
+"10.00-20 18PR TT",
+"11.00-20 18PR TT"
+],
+"apps": [],
+"feat": [],
+"spec": {
+"construction": "tbb"
+},
+"img": "p-cr952"
+},
+{
+"id": "cl728",
+"cat": "ban",
+"brand": "westlake",
+"n": "CL728",
+"group": "otr",
+"label": "Loader, alat pemindah tanah dan grader",
+"sizes": [
+"23.5-25 20PR",
+"23.5-25 24PR"
+],
+"apps": [],
+"feat": [
+"Tapak klasik non-directional dengan kompon tahan sayat",
+"Karkas nylon heavy duty untuk kondisi kerja berat"
+],
+"spec": {
+"construction": "otr"
+},
+"img": "p-cl728"
+},
+{
+"id": "cb760",
+"cat": "ban",
+"brand": "westlake",
+"n": "CB760",
+"group": "otr",
+"label": "Radial OTR untuk loader dan alat pemindah tanah",
+"sizes": [
+"23.5R25 TL E3/L3"
+],
+"apps": [],
+"feat": [],
+"spec": {
+"construction": "otr"
+},
+"img": "p-cb760"
+},
+{
+"id": "cb771",
+"cat": "ban",
+"brand": "westlake",
+"n": "CB771",
+"group": "otr",
+"label": "Ban OTR radial, 14.00R25",
+"sizes": [
+"14.00R25 16PR TT"
+],
+"apps": [],
+"feat": [],
+"spec": {
+"construction": "otr"
+},
+"img": "p-cb771"
+},
+{
+"id": "cb981",
+"cat": "ban",
+"brand": "westlake",
+"n": "CB981",
+"group": "tbr-mixed",
+"label": "Campuran, jalan aspal dan off-road",
+"sizes": [
+"7.50R16 14PR",
+"10.00R20 18PR"
+],
+"apps": [],
+"feat": [],
+"spec": {
+"construction": "tbr"
+},
+"img": "p-cb981"
+},
+{
+"id": "mr881",
+"cat": "ban",
+"brand": "westlake",
+"n": "MR881",
+"group": "lt",
+"label": "Truk ringan, 7.50-16",
+"sizes": [
+"7.50-16 14PR TT"
+],
+"apps": [],
+"feat": [],
+"spec": {
+"construction": "lt-nylon"
+},
+"img": "p-mr881"
+},
+{
+"id": "mx882",
+"cat": "ban",
+"brand": "westlake",
+"n": "MX882",
+"group": "lt",
+"label": "Truk ringan, 7.50-16",
+"sizes": [
+"7.50-16 14PR TT"
+],
+"apps": [],
+"feat": [],
+"spec": {
+"construction": "lt-nylon"
+},
+"img": "p-mx882"
+},
+{
+"id": "ms405",
+"cat": "ban",
+"brand": "maxam",
+"n": "MS405",
+"group": "otr",
+"label": "Dump truck dan loader, radial DumpXtra E4/L4",
+"sizes": [
+"29.5R25 ★★ TL"
+],
+"apps": [],
+"feat": [
+"Lug E4/L4 dalam untuk traksi serta tahan aus dan sayat",
+"Dirancang mengurangi getaran pada kecepatan angkut",
+"Undertread dalam untuk ketahanan tusukan",
+"Casing bisa divulkanisir",
+"Jejak lebar dan datar untuk stabilitas dan keausan merata"
+],
+"spec": {
+"construction": "otr"
+},
+"img": "p-ms405"
+},
+{
+"id": "ms330",
+"cat": "ban",
+"brand": "maxam",
+"n": "MS330",
+"group": "otr",
+"label": "Loader dan grader, radial E3/L3",
+"sizes": [
+"17.5R25 ★★ TL"
+],
+"apps": [],
+"feat": [
+"Pola lug E3/L3 heavy duty dengan tapak ekstra dalam",
+"Rating casing 2 bintang di seluruh seri 80",
+"Casing bisa divulkanisir",
+"Kompon undertread tahan panas",
+"Scuff bar melindungi dinding samping dari benturan"
+],
+"spec": {
+"construction": "otr"
+},
+"img": "p-ms330"
+},
+{
+"id": "ms301",
+"cat": "ban",
+"brand": "maxam",
+"n": "MS301",
+"group": "otr",
+"label": "Loader dan dozer, radial E3/L3",
+"sizes": [
+"29.5R25 ★★ TL"
+],
+"apps": [],
+"feat": [
+"Pola rock lug E3/L3 standar untuk traksi dan tahan sayat",
+"Undertread tebal untuk ketahanan tusukan",
+"Casing bisa divulkanisir",
+"Jejak lebar dan datar untuk stabilitas dan keausan merata"
+],
+"spec": {
+"construction": "otr"
+},
+"img": "p-ms301"
+},
+{
+"id": "ms905",
+"cat": "ban",
+"brand": "maxam",
+"n": "MS905",
+"group": "construction",
+"label": "Grader dan telehandler, bias R4",
+"sizes": [
+"13.00-24 12PR TL",
+"14.00-24 12PR TL"
+],
+"apps": [],
+"feat": [
+"Pola tapak yang membuang lumpur sendiri (self-cleaning)",
+"Tie bar di tengah mengurangi getaran di jalan aspal",
+"Undertread dalam untuk ketahanan tusukan",
+"Kompon tahan aus dan sobek"
+],
+"spec": {
+"construction": "construction"
+},
+"img": "p-ms905"
+},
+{
+"id": "ms938",
+"cat": "ban",
+"brand": "maxam",
+"n": "MS938",
+"group": "construction",
+"label": "Compactor, bias R3",
+"sizes": [
+"23.1-26 12PR TL"
+],
+"apps": [],
+"feat": [
+"Lapisan bawah tapak tebal untuk ketahanan tusukan",
+"Tekanan rendah meminimalkan gangguan tanah",
+"Kompon tahan aus dan sobek"
+],
+"spec": {
+"construction": "construction"
+},
+"img": "p-ms938"
+},
+{
+"id": "ms305",
+"cat": "ban",
+"brand": "maxam",
+"n": "MS305",
+"group": "otr",
+"label": "Dump truck, radial E3",
+"sizes": [
+"14.00R25"
+],
+"apps": [],
+"feat": [
+"Pola E3 traksi tinggi untuk dump truck",
+"Undertread dalam untuk ketahanan tusukan",
+"Casing radial full-steel diperkuat untuk daya angkut",
+"Kompon tapak tahan aus dan sayat",
+"Jejak lebar dan datar untuk stabilitas dan keausan merata"
+],
+"spec": {
+"construction": "otr"
+},
+"img": null
+},
+{
+"id": "ms968a",
+"cat": "ban",
+"brand": "maxam",
+"n": "MS968A",
+"group": "otr",
+"label": "Ban OTR, 400/60-15.5",
+"sizes": [
+"400/60-15.5 16PR"
+],
+"apps": [],
+"feat": [],
+"spec": {
+"construction": "otr"
+},
+"img": null
+},
+{
+"id": "ah51",
+"cat": "ban",
+"brand": "hankook",
+"n": "AH51",
+"group": "tbr-longhaul",
+"label": "Jarak jauh, antarkota dan dalam kota",
+"sizes": [],
+"apps": [],
+"feat": [
+"Sipe 3D sedalam tapak menjaga traksi sepanjang umur ban dan mengunci antarblok",
+"Alur tersembunyi muncul saat tapak aus, membuka saluran air untuk cengkeraman basah",
+"T.W.E.S.: blok kecil bertingkat meratakan keausan dan mencegah batu terjebak",
+"Blok lebar menambah kekuatan tapak"
+],
+"spec": {
+"construction": "tbr"
+},
+"img": "p-ah51"
+},
+{
+"id": "ah35",
+"cat": "ban",
+"brand": "hankook",
+"n": "AH35",
+"group": "tbr-longhaul",
+"label": "Jarak jauh, antarkota dan dalam kota",
+"sizes": [
+"7.50R16 16PR"
+],
+"apps": [],
+"feat": [
+"Tapak lebar untuk jarak tempuh lebih panjang",
+"Empat alur lurus bergelombang untuk traksi dan pembuangan air",
+"Sipe 3D untuk traksi",
+"Profil SCCT untuk handling, pengereman dan daya tahan"
+],
+"spec": {
+"construction": "tbr"
+},
+"img": "p-ah35"
+},
+{
+"id": "am09",
+"cat": "ban",
+"brand": "hankook",
+"n": "AM09",
+"group": "tbr-mixed",
+"label": "Pemakaian campuran",
+"sizes": [
+"7.50R16 14PR"
+],
+"apps": [],
+"feat": [
+"Blok bahu tertutup dengan lug untuk stabilitas dan suhu tapak lebih rendah",
+"Blok poligonal dan alur tepi bertingkat untuk pengereman",
+"Profil tapak lebar untuk kontak merata",
+"Kompon carbon black berstruktur tinggi",
+"Pelontar batu menjaga alur tetap bersih"
+],
+"spec": {
+"construction": "tbr"
+},
+"img": "p-am09"
+},
+{
+"id": "dm04",
+"cat": "ban",
+"brand": "hankook",
+"n": "DM04",
+"group": "tbr-mixed",
+"label": "Pemakaian campuran, sumbu penggerak",
+"sizes": [
+"7.50R16 14PR",
+"10.00R20 16PR",
+"11.00R20 16PR",
+"12.00R20 18PR",
+"11R22.5 16PR",
+"12.00R24 18PR"
+],
+"apps": [],
+"feat": [
+"Pola lug agresif dengan bahu terbuka untuk cengkeraman dan pelontaran batu",
+"Konstruksi 4 sabuk dengan lapisan pelindung",
+"Blok besar dan kompon tahan sayat, gompal dan abrasi"
+],
+"spec": {
+"construction": "tbr"
+},
+"img": "p-dm04"
+},
+{
+"id": "dynapro-mt2-rt05",
+"cat": "ban",
+"brand": "hankook",
+"n": "Dynapro MT2 (RT05)",
+"group": "lv",
+"label": "4x4 dan pick-up, mud terrain",
+"sizes": [
+"215/75R15",
+"235/75R15",
+"32X11.50R15",
+"33X12.50R15",
+"285/70R17",
+"33X12.50R20",
+"LT285/55R20"
+],
+"apps": [],
+"feat": [
+"Pelindung dinding samping dari tusukan",
+"Blok tapak besar hasil rekayasa 3D untuk traksi off-road tanpa mengorbankan kenyamanan di jalan",
+"Tapak dan lug bahu bersama-sama menambah traksi di medan keras",
+"Mengeluarkan lumpur dan batu serta melindungi alur dari batu",
+"Lug bahu besar berbentuk V untuk perlindungan dinding samping dan traksi off-road",
+"Teknologi ProMileage membagi beban merata saat akselerasi, pengereman dan menikung untuk jarak tempuh"
+],
+"spec": {
+"construction": "lv-radial"
+},
+"img": "p-dynapro-mt2-rt05"
+},
+{
+"id": "dynapro-mt-rt03",
+"cat": "ban",
+"brand": "hankook",
+"n": "Dynapro MT (RT03)",
+"group": "lv",
+"label": "4x4 dan pick-up, mud terrain",
+"sizes": [
+"30X9.50R15",
+"31X10.50R15",
+"245/75R16",
+"265/75R16",
+"265/65R17",
+"265/70R17",
+"265/60R18"
+],
+"apps": [],
+"feat": [],
+"spec": {
+"construction": "lv-radial"
+},
+"img": "p-dynapro-mt-rt03"
+},
+{
+"id": "dynapro-at2-xtreme-rf12",
+"cat": "ban",
+"brand": "hankook",
+"n": "Dynapro AT2 Xtreme (RF12)",
+"group": "lv",
+"label": "4x4 dan SUV, all terrain",
+"sizes": [
+"245/75R16",
+"265/65R17",
+"265/70R17"
+],
+"apps": [],
+"feat": [
+"Tapak dirancang untuk traksi ke segala arah",
+"Scoop kombinasi silang di bahu untuk traksi off-road",
+"Blok dinding samping yang dalam melindungi dari sobekan dan kerusakan di off-road",
+"Penghalang suara dan blok tapak yang stabil untuk berkendara lebih senyap dan nyaman di jalan",
+"Kompon tahan lama dan teknologi jarak tempuh untuk umur tapak panjang"
+],
+"spec": {
+"construction": "lv-radial"
+},
+"img": "p-dynapro-at2-xtreme-rf12"
+},
+{
+"id": "vantra-lt-ra18",
+"cat": "ban",
+"brand": "hankook",
+"n": "Vantra LT (RA18)",
+"group": "lv",
+"label": "Van dan kendaraan niaga ringan",
+"sizes": [
+"195R14",
+"185R14C"
+],
+"apps": [],
+"feat": [
+"Tapak lebar dengan alur vertikal lurus dan alur horizontal kuat untuk daya tahan, jarak tempuh dan pengereman di jalan basah",
+"Profil persegi lebar dan kompon tahan lama untuk umur tapak",
+"Pengisi bead ramping mengurangi tekanan di area bead",
+"Tape ujung sabuk lipat untuk stabilitas kecepatan tinggi dan ketahanan sabuk",
+"Tata letak alur untuk stabilitas saat menikung"
+],
+"spec": {
+"construction": "lv-radial"
+},
+"img": "p-vantra-lt-ra18"
+},
+{
+"id": "ah30",
+"cat": "ban",
+"brand": "hankook",
+"n": "AH30",
+"group": "tbr-longhaul",
+"label": "Antarkota, roda depan (steer)",
+"sizes": [
+"10.00R20 18PR",
+"11.00R20 16PR"
+],
+"apps": [],
+"feat": [
+"Profil tapak lebar untuk stabilitas, handling dan umur tapak",
+"Tiga alur utama zig-zag agresif untuk traksi dan pengereman",
+"Sudut alur asimetris membantu mencegah batu tersangkut",
+"Desain lug bahu dan jejak tapak untuk aus panjang dan merata"
+],
+"spec": {
+"construction": "tbr"
+},
+"img": "p-ah30"
+},
+{
+"id": "dm06",
+"cat": "ban",
+"brand": "hankook",
+"n": "DM06",
+"group": "tbr-other",
+"label": "Radial truk & bus",
+"sizes": [
+"7.50R16 14PR"
+],
+"apps": [],
+"feat": [],
+"spec": {
+"construction": "tbr"
+},
+"img": null
+},
+{
+"id": "ah31",
+"cat": "ban",
+"brand": "hankook",
+"n": "AH31",
+"group": "tbr-other",
+"label": "Radial truk & bus",
+"sizes": [
+"11R22.5 16PR"
+],
+"apps": [],
+"feat": [],
+"spec": {
+"construction": "tbr"
+},
+"img": null
+},
+{
+"id": "sp343",
+"cat": "ban",
+"brand": "dunlop",
+"n": "SP343",
+"group": "tbr-other",
+"label": "Radial komersial",
+"sizes": [
+"11R22.5"
+],
+"apps": [],
+"feat": [],
+"spec": {
+"construction": "tbr"
+},
+"img": "p-sp343"
+},
+{
+"id": "sp320",
+"cat": "ban",
+"brand": "dunlop",
+"n": "SP320",
+"group": "tbr-other",
+"label": "Radial komersial",
+"sizes": [],
+"apps": [],
+"feat": [],
+"spec": {
+"construction": "tbr"
+},
+"img": "p-sp320"
+},
+{
+"id": "sp571",
+"cat": "ban",
+"brand": "dunlop",
+"n": "SP571",
+"group": "tbr-other",
+"label": "Radial komersial",
+"sizes": [
+"7.50R16",
+"10.00R20"
+],
+"apps": [],
+"feat": [],
+"spec": {
+"construction": "tbr"
+},
+"img": "p-sp571"
+},
+{
+"id": "grandtrek-mt2",
+"cat": "ban",
+"brand": "dunlop",
+"n": "Grandtrek MT2",
+"group": "lv",
+"label": "4x4 dan SUV, mud terrain",
+"sizes": [
+"27X8.50R14",
+"30X9.50R15",
+"31X10.50R15",
+"235/75R15",
+"265/75R16",
+"265/65R17"
+],
+"apps": [],
+"feat": [
+"Ban all terrain dan off-road untuk SUV dan 4x4",
+"Tahan sayatan dan serpihan di bebatuan dan lumpur"
+],
+"spec": {
+"construction": "lv-radial"
+},
+"img": "p-grandtrek-mt2"
+},
+{
+"id": "grandtrek-at5",
+"cat": "ban",
+"brand": "dunlop",
+"n": "Grandtrek AT5",
+"group": "lv",
+"label": "SUV dan crossover, all terrain",
+"sizes": [
+"205/70R15",
+"235/70R15",
+"245/75R16",
+"265/70R16"
+],
+"apps": [],
+"feat": [
+"Ban all terrain untuk SUV dan crossover, dari aspal hingga off-road",
+"Pola tapak dalam dan lebar untuk cengkeraman off-road dan traksi di jalan tidak rata"
+],
+"spec": {
+"construction": "lv-radial"
+},
+"img": "p-grandtrek-at5"
+},
+{
+"id": "sp-lt-5",
+"cat": "ban",
+"brand": "dunlop",
+"n": "SP LT 5",
+"group": "lv",
+"label": "Kendaraan niaga ringan, 8PR",
+"sizes": [
+"165R13C 8PR",
+"175R13C 8PR",
+"185R14C 8PR",
+"195R14C 8PR"
+],
+"apps": [],
+"feat": [
+"Dirancang untuk kendaraan niaga ringan",
+"Konstruksi kokoh untuk berbagai kondisi jalan",
+"Dibuat untuk masa pakai panjang"
+],
+"spec": {
+"construction": "lv-radial"
+},
+"img": "p-sp-lt-5"
+},
+{
+"id": "dunlop-dr2",
+"cat": "ban",
+"brand": "dunlop",
+"n": "DR2",
+"group": "tbb",
+"label": "Bias truk & bus",
+"sizes": [
+"7.50-16 14PR"
+],
+"apps": [],
+"feat": [],
+"spec": {
+"construction": "tbb"
+},
+"img": "p-dunlop-dr2"
+},
+{
+"id": "dunlop-rm9",
+"cat": "ban",
+"brand": "dunlop",
+"n": "RM9",
+"group": "tbb",
+"label": "Bias truk & bus",
+"sizes": [
+"10.00-20 16PR"
+],
+"apps": [],
+"feat": [],
+"spec": {
+"construction": "tbb"
+},
+"img": "p-dunlop-rm9"
+},
+{
+"id": "dunlop-le",
+"cat": "ban",
+"brand": "dunlop",
+"n": "LE",
+"group": "tbb",
+"label": "Bias truk & bus",
+"sizes": [
+"11.00-20 16PR"
+],
+"apps": [],
+"feat": [],
+"spec": {
+"construction": "tbb"
+},
+"img": "p-dunlop-le"
+},
+{
+"id": "mrf-m77",
+"cat": "ban",
+"brand": "mrf",
+"n": "M77",
+"group": "tbb",
+"label": "Bias truk, pola lug",
+"sizes": [
+"7.50-16 14PR (M77-R)",
+"10.00-20 16PR",
+"11.00-20 16PR"
+],
+"apps": [],
+"feat": [],
+"spec": {
+"construction": "tbb"
+},
+"img": "p-mrf-m77"
+},
+{
+"id": "mrf-muscle-miler",
+"cat": "ban",
+"brand": "mrf",
+"n": "Muscle Miler (MMR)",
+"group": "tbb",
+"label": "Bias truk, pola rib",
+"sizes": [
+"10.00-20 16PR"
+],
+"apps": [],
+"feat": [],
+"spec": {
+"construction": "tbb"
+},
+"img": "p-mrf-muscle-miler"
+},
+{
+"id": "apollo-awr-hd",
+"cat": "ban",
+"brand": "apollo",
+"n": "AWR-HD",
+"group": "tbb",
+"label": "Bias, pola rib, semua posisi",
+"sizes": [
+"7.50-16 14PR"
+],
+"apps": [],
+"feat": [
+"Kain denier tinggi untuk casing yang kuat",
+"Tahan sayatan dan tusukan",
+"Kekakuan lapisan (ply) bertingkat"
+],
+"spec": {
+"construction": "tbb"
+},
+"img": "p-apollo-awr-hd"
+},
+{
+"id": "apollo-xpr-hd",
+"cat": "ban",
+"brand": "apollo",
+"n": "XPR HD",
+"group": "tbb",
+"label": "Bias, pola rib, kendaraan komersial berat",
+"sizes": [
+"10.00-20 16PR"
+],
+"apps": [],
+"feat": [
+"Tapak tebal",
+"Kompon tahan sayatan dan tusukan",
+"Casing kuat, bisa divulkanisir berkali-kali"
+],
+"spec": {
+"construction": "tbb"
+},
+"img": "p-apollo-xpr-hd"
+},
+{
+"id": "apollo-minelug",
+"cat": "ban",
+"brand": "apollo",
+"n": "Minelug",
+"group": "tbb",
+"label": "Bias, off-road tambang, semua posisi",
+"sizes": [
+"12.00-24 20PR"
+],
+"apps": [],
+"feat": [
+"Kompon 4R tahan aus, sayatan, panas dan retak",
+"Casing kuat untuk vulkanisir"
+],
+"spec": {
+"construction": "tbb"
+},
+"img": "p-apollo-minelug"
+},
+{
+"id": "apollo-endurace-ma326",
+"cat": "ban",
+"brand": "apollo",
+"n": "Endurace MA326",
+"group": "tbr-mixed",
+"label": "Radial, pemakaian campuran, semua posisi",
+"sizes": [
+"10.00R20 16PR"
+],
+"apps": [],
+"feat": [
+"Tapak dengan alur bertingkat untuk jarak tempuh, traksi dan cengkeraman basah",
+"Bahu lebih kuat untuk mengurangi selip dan aus tidak rata",
+"Karkas bebas tegangan untuk daya tahan dan vulkanisir",
+"Kompon tapak dengan pengisi karbon khusus untuk efisiensi bahan bakar dan jarak tempuh"
+],
+"spec": {
+"construction": "tbr"
+},
+"img": "p-apollo-endurace-ma326"
+},
+{
+"id": "apollo-endurace-ra",
+"cat": "ban",
+"brand": "apollo",
+"n": "Endurace RA",
+"group": "tbr-longhaul",
+"label": "Radial, antarkota, semua posisi",
+"sizes": [
+"11R22.5 16PR"
+],
+"apps": [],
+"feat": [
+"Empat atau lima rib dengan desain zig-zag untuk menikung",
+"Kompon tapak diperkuat untuk jarak tempuh",
+"Pelindung dasar alur terhadap tusukan batu",
+"Sabuk dirancang menahan aus akibat misalignment"
+],
+"spec": {
+"construction": "tbr"
+},
+"img": "p-apollo-endurace-ra"
+},
+{
+"id": "mobil-nuto-h",
+"cat": "pel",
+"brand": "mobil",
+"n": "Mobil Nuto H",
+"group": "hydraulic",
+"label": "Sistem hidrolik umum",
+"sizes": [],
+"apps": [
+"Sistem dengan pompa roda gigi, vane, piston radial dan aksial",
+"Sistem roda gigi dan bearing yang butuh sifat anti-aus ringan",
+"Kondisi kontaminasi atau kebocoran yang tidak terhindarkan",
+"Kondisi yang tidak terhindar dari sedikit kandungan air"
+],
+"feat": [
+"Kinerja anti-aus",
+"Perlindungan korosi",
+"Kemampuan filtrasi, juga saat ada air"
+],
+"spec": {
+"type": "hydraulic"
+},
+"img": "p-mobil-nuto-h"
+},
+{
+"id": "mobil-delvac-modern-15w-40-super-fleet",
+"cat": "pel",
+"brand": "mobil",
+"n": "Mobil Delvac Modern 15W-40 Super Fleet",
+"group": "engine",
+"label": "Mesin diesel alat tambang dan alat berat",
+"sizes": [],
+"apps": [
+"Mesin diesel dump truck, excavator dan alat tambang lain (titik pelumasan B di peta pelumasan tambang Mobil)",
+"Armada campuran truk jalan raya dan alat off-highway"
+],
+"feat": [
+"API CI-4",
+"Kompatibel dengan biodiesel, diuji sesuai CEC L-109-14 memakai B100 dari sawit"
+],
+"spec": {
+"type": "engine",
+"viscosity": "SAE 15W-40",
+"api": "API CI-4"
+},
+"img": null
+},
+{
+"id": "mobilube-hd-80w-90",
+"cat": "pel",
+"brand": "mobil",
+"n": "Mobilube HD 80W-90",
+"group": "axle",
+"label": "Pelumas roda gigi otomotif medan berat, API GL-5",
+"sizes": [],
+"apps": [
+"As dan penggerak akhir medan berat yang memerlukan API GL-5",
+"Mobil penumpang, truk ringan dan medan berat, kendaraan komersial",
+"Konstruksi, tambang, penggalian dan pertanian",
+"Roda gigi hipoid dengan beban guncang kecepatan tinggi atau torsi tinggi kecepatan rendah"
+],
+"feat": [
+"Stabilitas termal dan tahan oksidasi suhu tinggi",
+"Perlindungan aus kecepatan rendah/torsi tinggi dan lecet kecepatan tinggi",
+"Perlindungan karat dan korosi",
+"Pelumasan efektif pada suhu rendah",
+"Kompatibel dengan seal dan gasket otomotif umum"
+],
+"spec": {
+"type": "axle",
+"viscosity": "SAE 80W-90",
+"api": "API GL-5"
+},
+"img": "p-mobilube-hd-80w-90"
+},
+{
+"id": "mobil-dte-20-ultra",
+"cat": "pel",
+"brand": "mobil",
+"n": "Mobil DTE 20 Ultra",
+"group": "hydraulic",
+"label": "Sistem hidrolik rawan endapan",
+"sizes": [],
+"apps": [
+"Sistem hidrolik yang rawan endapan dan lumpur dengan oli konvensional",
+"Sistem yang membutuhkan daya dukung beban tinggi",
+"Sistem yang tidak terhindar dari sedikit kandungan air"
+],
+"feat": [
+"Kontrol endapan",
+"Perlindungan keausan",
+"Daya dukung beban tinggi"
+],
+"spec": {
+"type": "hydraulic"
+},
+"img": "p-mobil-dte-20-ultra"
+},
+{
+"id": "mobilgear-600-xp",
+"cat": "pel",
+"brand": "mobil",
+"n": "Mobilgear 600 XP",
+"group": "gear",
+"label": "Roda gigi tertutup industri dan kelautan",
+"sizes": [],
+"apps": [
+"Roda gigi industri untuk konveyor, agitator, pengering, ekstruder, kipas, mixer, press, pompa dan screen",
+"Roda gigi kapal: propulsi utama, sentrifugal, mesin dek seperti derek, turning gear, pompa, elevator dan rudder carrier",
+"Kopling poros dan gearbox beban berat kecepatan rendah"
+],
+"feat": [
+"Perlindungan micropitting roda gigi",
+"Perlindungan keausan bearing"
+],
+"spec": {
+"type": "gear",
+"base": "mineral"
+},
+"img": "p-mobilgear-600-xp"
+},
+{
+"id": "mobilgear-ep",
+"cat": "pel",
+"brand": "mobil",
+"n": "Mobilgear EP",
+"group": "gear",
+"label": "Roda gigi baja ke baja",
+"sizes": [],
+"apps": [
+"Worm, heliks dan bevel baja ke baja untuk konveyor, agitator, pengering, kipas, mixer, pompa, screen dan ekstruder"
+],
+"feat": [
+"Perlindungan aus tekanan ekstrem",
+"Demulsibilitas",
+"Ketahanan oksidasi"
+],
+"spec": {
+"type": "gear",
+"base": "mineral"
+},
+"img": "p-mobilgear-ep"
+},
+{
+"id": "mobil-delvac-legend-15w-40",
+"cat": "pel",
+"brand": "mobil",
+"n": "Mobil Delvac Legend 15W-40 Standard Defense",
+"group": "engine",
+"label": "Truk diesel dan alat berat",
+"sizes": [],
+"apps": [
+"Alat berat bermesin diesel dari pabrikan terkemuka",
+"Truk ringan dan berat di jalan raya",
+"Armada truk, konstruksi, quarry dan pertanian"
+],
+"feat": [
+"Stabilitas termal dan oksidasi",
+"Daya deterjen dan dispersan untuk jelaga dan endapan",
+"Stabilitas geser"
+],
+"spec": {
+"type": "engine",
+"viscosity": "SAE 15W-40"
+},
+"img": "p-mobil-delvac-legend-15w-40"
+},
+{
+"id": "mobil-dte-named",
+"cat": "pel",
+"brand": "mobil",
+"n": "Mobil DTE Named",
+"group": "turbine",
+"label": "Sistem sirkulasi turbin uap, air dan gas",
+"sizes": [],
+"apps": [
+"Turbin uap darat dan laut, turbin air dan sistem sirkulasi turbin gas",
+"Bearing luncur, bearing gelinding dan roda gigi poros paralel yang beroperasi terus-menerus",
+"Turbin dengan pelumasan percikan, rendam atau ring oiling",
+"Pompa hidrolik beban sedang"
+],
+"feat": [
+"Stabilitas kimia dan termal",
+"Pelepasan air",
+"Perlindungan anti-aus"
+],
+"spec": {
+"type": "turbine"
+},
+"img": "p-mobil-dte-named"
+},
+{
+"id": "mobil-vacuoline-500",
+"cat": "pel",
+"brand": "mobil",
+"n": "Mobil Vacuoline 500",
+"group": "circulating",
+"label": "Sistem sirkulasi dan rolling mill",
+"sizes": [],
+"apps": [
+"Rod mill tanpa puntiran",
+"Unit roda gigi spur, bevel, heliks dan herringbone beban sedang",
+"Sistem sirkulasi",
+"Vacuoline 525, 528, 533 juga untuk sistem hidrolik viskositas tinggi anti-aus"
+],
+"feat": [],
+"spec": {
+"type": "circulating"
+},
+"img": "p-mobil-vacuoline-500"
+},
+{
+"id": "mobil-dte-10-excel",
+"cat": "pel",
+"brand": "mobil",
+"n": "Mobil DTE 10 Excel",
+"group": "hydraulic",
+"label": "Sistem hidrolik tekanan dan suhu tinggi",
+"sizes": [],
+"apps": [
+"Sistem hidrolik industri dan alat berat bertekanan dan bersuhu tinggi",
+"Sistem yang rawan endapan",
+"Sistem dengan start dingin dan suhu operasi tinggi",
+"Sistem yang membutuhkan daya dukung beban dan perlindungan anti-aus tinggi"
+],
+"feat": [
+"Efisiensi hidrolik",
+"Formula bebas seng dengan pembentukan endapan rendah"
+],
+"spec": {
+"type": "hydraulic",
+"viscosity": "ISO VG 15, 22, 32, 46, 68, 100, 150",
+"standard": "ISO L-HM (ISO 11158)"
+},
+"img": "p-mobil-dte-10-excel"
+},
+{
+"id": "mobil-shc-gear",
+"cat": "pel",
+"brand": "mobil",
+"n": "Mobil SHC Gear",
+"group": "gear",
+"label": "Gearbox tertutup beban berat",
+"sizes": [],
+"apps": [
+"Gearbox modern beban berat di industri kertas, baja, minyak, tekstil, kayu dan semen",
+"Gearbox mesin ekstruder plastik"
+],
+"feat": [
+"Perlindungan micropitting",
+"Indeks viskositas tinggi dan koefisien traksi rendah",
+"Ketahanan oksidasi pada suhu tinggi"
+],
+"spec": {
+"type": "gear",
+"base": "synthetic"
+},
+"img": "p-mobil-shc-gear"
+},
+{
+"id": "mobil-shc-600",
+"cat": "pel",
+"brand": "mobil",
+"n": "Mobil SHC 600",
+"group": "gear",
+"label": "Roda gigi, bearing dan kompresor suhu tinggi",
+"sizes": [],
+"apps": [
+"Gearbox yang harus selalu terisi, terutama worm gear rasio tinggi",
+"Gearbox roll, roll neck calender plastik dan sentrifuga",
+"Kompresor rotary screw oil-flooded untuk gas alam, gas kilang, CO2 dan gas proses"
+],
+"feat": [
+"Ketahanan termal dan oksidasi suhu tinggi",
+"Indeks viskositas tinggi, bebas lilin",
+"Koefisien traksi rendah"
+],
+"spec": {
+"type": "gear",
+"base": "synthetic"
+},
+"img": "p-mobil-shc-600"
+},
+{
+"id": "mobil-delvac-1-5w-40",
+"cat": "pel",
+"brand": "mobil",
+"n": "Mobil Delvac 1 5W-40",
+"group": "engine",
+"label": "Mesin diesel performa tinggi, termasuk EGR",
+"sizes": [],
+"apps": [
+"Mesin diesel performa tinggi, termasuk mesin rendah emisi dengan EGR",
+"Kendaraan jalan raya kecepatan tinggi, beban tinggi dan stop-start",
+"Sebagian besar peralatan diesel buatan Eropa"
+],
+"feat": [
+"Ketahanan korosi",
+"Mudah dipompa pada suhu rendah",
+"Kontrol sludge dan varnish"
+],
+"spec": {
+"type": "engine",
+"base": "synthetic",
+"viscosity": "SAE 5W-40",
+"api": "API CI-4 PLUS, CI-4, CH-4"
+},
+"img": "p-mobil-delvac-1-5w-40"
+},
+{
+"id": "mobil-delvac-modern-15w-40-super-defense",
+"cat": "pel",
+"brand": "mobil",
+"n": "Mobil Delvac Modern 15W-40 Super Defense",
+"group": "engine",
+"label": "Armada campuran, jalan raya dan off-highway",
+"sizes": [],
+"apps": [
+"Peralatan diesel naturally aspirated dan turbo dari pabrikan Jepang, Eropa dan Amerika",
+"Truk ringan dan berat di jalan raya",
+"Industri off-highway: konstruksi, tambang, quarry dan pertanian"
+],
+"feat": [
+"Stabilitas termal dan oksidasi",
+"Cadangan TBN",
+"Stabilitas geser",
+"Satu oli untuk armada campuran"
+],
+"spec": {
+"type": "engine",
+"viscosity": "SAE 15W-40"
+},
+"img": "p-mobil-delvac-modern-15w-40-super-defense"
+},
+{
+"id": "mobil-dte-700",
+"cat": "pel",
+"brand": "mobil",
+"n": "Mobil DTE 700",
+"group": "turbine",
+"label": "Turbin pembangkit listrik",
+"sizes": [],
+"apps": [
+"Pembangkit listrik beban dasar keluaran tinggi",
+"PLTGU dalam mode beban dasar atau puncak",
+"Turbin gas di pembangkit captive power",
+"Turbin pembangkit listrik tenaga air"
+],
+"feat": [
+"Stabilitas oksidasi, kimia dan warna",
+"Pemisahan air",
+"Perlindungan karat dan korosi"
+],
+"spec": {
+"type": "turbine"
+},
+"img": "p-mobil-dte-700"
+},
+{
+"id": "mobil-shc-800",
+"cat": "pel",
+"brand": "mobil",
+"n": "Mobil SHC 800",
+"group": "turbine",
+"label": "Oli turbin gas sintetis, ISO VG 32 dan 46",
+"sizes": [],
+"apps": [
+"Turbin gas stasioner berat, terutama unit di bawah 3.000 hp untuk pembangkit cadangan",
+"Turbin gas industri pada suhu lingkungan rendah di lokasi terpencil",
+"Sistem energi total dan siklus gabungan (gas/uap)"
+],
+"feat": [
+"Usia TOST nominal 10.000 jam (ASTM D943 9.500 jam)",
+"Stabilitas termal/oksidatif tinggi dan kontrol endapan",
+"Fluiditas suhu rendah sangat baik (titik tuang di bawah -54 °C untuk 824)",
+"Indeks viskositas tinggi alami (135 dan 145)",
+"Pelepasan udara dan ketahanan busa baik; antiaus (FZG fail stage 8 dan 10)",
+"Persetujuan: Siemens TLV 9013 04 dan 05; Mitsubishi Power MS04-MA-CL003 (824)"
+],
+"spec": {
+"type": "turbine",
+"base": "synthetic",
+"viscosity": "ISO VG 32 (824), 46 (825)",
+"standard": "Siemens TLV 9013 04/05, Solar ES 9-224 Class I"
+},
+"img": "p-mobil-shc-800"
+},
+{
+"id": "jenbacher-n-oil-40",
+"cat": "pel",
+"brand": "mobil",
+"n": "Jenbacher N Oil 40",
+"group": "gas-engine",
+"label": "Mesin gas alam Jenbacher",
+"sizes": [],
+"apps": [
+"Mesin gas alam Jenbacher Tipe 2, 3, 4, 6 dan 9"
+],
+"feat": [
+"Perlindungan katup",
+"Kebersihan mesin",
+"Kontrol suhu tinggi"
+],
+"spec": {
+"type": "gas-engine"
+},
+"img": "p-jenbacher-n-oil-40"
+},
+{
+"id": "mobil-pegasus-1107",
+"cat": "pel",
+"brand": "mobil",
+"n": "Mobil Pegasus 1107",
+"group": "gas-engine",
+"label": "Mesin gas empat langkah turbo",
+"sizes": [],
+"apps": [
+"GE Jenbacher, MAN, MTU dan mesin gas empat langkah kecepatan menengah-tinggi lainnya",
+"Mesin gas lean-burn dan stoikiometri beban, suhu dan tekanan tinggi",
+"Pegasus 1107: mesin piston baja BMEP tinggi (22 bar atau lebih)"
+],
+"feat": [
+"Sistem deterjen dispersan",
+"Stabilitas oksidasi",
+"Sifat anti-aus"
+],
+"spec": {
+"type": "gas-engine"
+},
+"img": "p-mobil-pegasus-1107"
+},
+{
+"id": "mobil-pegasus-1005",
+"cat": "pel",
+"brand": "mobil",
+"n": "Mobil Pegasus 1005",
+"group": "gas-engine",
+"label": "Mesin gas kogenerasi dan berkatalis",
+"sizes": [],
+"apps": [
+"Mesin empat langkah lean-burn dan stoikiometri beban dan suhu tinggi",
+"Mesin gas kecepatan tinggi untuk kogenerasi",
+"Mesin gas alam dengan catalytic converter",
+"Bahan bakar alternatif rendah sulfur atau klorin"
+],
+"feat": [
+"Umur oli panjang",
+"Kontrol endapan ruang bakar dan piston",
+"Konsumsi oli rendah"
+],
+"spec": {
+"type": "gas-engine"
+},
+"img": "p-mobil-pegasus-1005"
+},
+{
+"id": "mobil-rarus-shc-1020",
+"cat": "pel",
+"brand": "mobil",
+"n": "Mobil Rarus SHC 1020",
+"group": "compressor",
+"label": "Kompresor udara rotary screw dan vane",
+"sizes": [],
+"apps": [
+"Kompresor udara rotary screw dan vane",
+"Kompresor screw injeksi oli",
+"Unit dengan kondisi kerja berat",
+"Unit bertingkat dengan riwayat degradasi oli mineral"
+],
+"feat": [
+"Base stock sintetis",
+"Pemisahan air",
+"Perlindungan karat dan korosi"
+],
+"spec": {
+"type": "compressor",
+"base": "synthetic"
+},
+"img": "p-mobil-rarus-shc-1020"
+},
+{
+"id": "mobil-vactra-no-2",
+"cat": "pel",
+"brand": "mobil",
+"n": "Mobil Vactra Oil No. 2",
+"group": "slideway",
+"label": "Slideway mesin perkakas",
+"sizes": [],
+"apps": [
+"Vactra No. 1 dan 2: slideway horizontal mesin kecil sampai menengah",
+"Vactra No. 3 dan 4: mesin besar bertekanan tinggi dan presisi"
+],
+"feat": [
+"Karakteristik gesek terkendali untuk mencegah stick-slip",
+"Cocok untuk berbagai material slideway",
+"Pemisahan dari air dan cairan pendingin"
+],
+"spec": {
+"type": "slideway"
+},
+"img": "p-mobil-vactra-no-2"
+},
+{
+"id": "mobil-delvac-modern-coolant",
+"cat": "pel",
+"brand": "mobil",
+"n": "Mobil Delvac Modern Coolant Ready Mixed",
+"group": "coolant",
+"label": "Coolant siap pakai untuk mesin diesel",
+"sizes": [],
+"apps": [
+"Sistem pendingin mesin truk tambang dan alat berat (titik A di peta pelumasan tambang Mobil)",
+"Dua versi siap pakai: Extreme (35/65) dan Extended Life (50/50)"
+],
+"feat": [
+"Sudah dicampur, tidak perlu diencerkan di lokasi",
+"Hasil uji pabrikan di katalog: 650.000 km (8.000 jam) pada truk dan 32.000 jam pada mesin stasioner"
+],
+"spec": {
+"type": "coolant"
+},
+"img": null
+},
+{
+"id": "mobilube-hd-85w-140",
+"cat": "pel",
+"brand": "mobil",
+"n": "Mobilube HD 85W-140",
+"group": "axle",
+"label": "Pelumas roda gigi komersial medan berat, API GL-5 dan MT-1",
+"sizes": [],
+"apps": [
+"Transmisi manual, gandar dan final drive medan berat yang mensyaratkan API GL-5 dan MT-1",
+"Truk, bus dan minibus di jalan raya",
+"Konstruksi, tambang, penggalian dan pertanian",
+"Bukan untuk aplikasi API GL-4, atau transmisi yang memakai oli mesin atau ATF"
+],
+"feat": [
+"Stabilitas termal dan tahan oksidasi suhu tinggi",
+"Perlindungan aus dan lecet",
+"Perlindungan karat, noda dan korosi",
+"Ketahanan busa yang baik",
+"Persetujuan: Mack GO-J, Volvo 97321"
+],
+"spec": {
+"type": "axle",
+"viscosity": "SAE 85W-140",
+"api": "API GL-5, MT-1",
+"standard": "Mack GO-J, Volvo 97321, MIL-PRF-2105E"
+},
+"img": "p-mobilube-hd-85w-140"
+},
+{
+"id": "mobil-delvac-1-atf",
+"cat": "pel",
+"brand": "mobil",
+"n": "Mobil Delvac 1 ATF",
+"group": "transmission",
+"label": "Transmisi otomatis, Allison TES-295",
+"sizes": [],
+"apps": [
+"Transmisi otomatis dump truck dan kendaraan berat (titik F di peta pelumasan tambang Mobil)"
+],
+"feat": [
+"Allison TES-295",
+"Pour point -54 °C, indeks viskositas 168"
+],
+"spec": {
+"type": "transmission",
+"viscosity": "SAE 30",
+"standard": "Allison TES-295"
+},
+"img": "p-mobil-delvac-1-atf"
+},
+{
+"id": "mobiltrans-hd",
+"cat": "pel",
+"brand": "mobil",
+"n": "Mobiltrans HD",
+"group": "transmission",
+"label": "Transmisi powershift, Caterpillar TO-4",
+"sizes": [],
+"apps": [
+"Transmisi alat tambang dan konstruksi (titik F di peta pelumasan tambang Mobil)"
+],
+"feat": [
+"Caterpillar TO-4",
+"Empat grade: SAE 10W, 30, 50 dan 60"
+],
+"spec": {
+"type": "transmission",
+"viscosity": "SAE 10W, 30, 50, 60",
+"standard": "Caterpillar TO-4"
+},
+"img": "p-mobiltrans-hd"
+},
+{
+"id": "mobilgrease-xhp",
+"cat": "pel",
+"brand": "mobil",
+"n": "Mobilgrease XHP",
+"group": "grease",
+"label": "Alat berat basah dan pin",
+"sizes": [],
+"apps": [
+"XHP 461: kelautan, komponen sasis dan alat pertanian",
+"XHP 462: bearing felt roll, wet end, press section, aplikasi pabrik umum, kelautan, sasis dan pertanian",
+"XHP 462 Moly: pin bucket dan fifth wheel"
+],
+"feat": [
+"Tahan pencucian dan semprotan air",
+"Struktur adhesif dan kohesif",
+"Perlindungan karat dan korosi",
+"XHP 462 Moly mengandung 3% molibdenum disulfida untuk pin bucket dan fifth wheel"
+],
+"spec": {
+"greaseType": "mineral",
+"thickener": "lithium complex",
+"nlgi": "2 (XHP 222)",
+"baseVisc": "ISO VG 220 (XHP 220 series)"
+},
+"img": "p-mobilgrease-xhp"
+},
+{
+"id": "mobilux-ep",
+"cat": "pel",
+"brand": "mobil",
+"n": "Mobilux EP",
+"group": "grease",
+"label": "Bearing umum dan pelumasan terpusat",
+"sizes": [],
+"apps": [
+"Sistem pelumasan terpusat dan aplikasi suhu rendah",
+"Bearing anti-gesek dan plain bearing, bushing dan pin pada kondisi normal"
+],
+"feat": [
+"Perlindungan karat dan korosi",
+"Perlindungan aus pada beban kejut dan getaran"
+],
+"spec": {
+"greaseType": "mineral"
+},
+"img": "p-mobilux-ep"
+},
+{
+"id": "mobilith-shc",
+"cat": "pel",
+"brand": "mobil",
+"n": "Mobilith SHC",
+"group": "grease",
+"label": "Bearing suhu tinggi dan rendah",
+"sizes": [],
+"apps": [
+"Mobilith SHC 460: pabrik baja, pabrik kertas dan aplikasi kelautan",
+"Mobilith SHC 1500: bearing rol rotary kiln dan kereta transfer slag",
+"Mobilith SHC 100: aplikasi kecepatan tinggi seperti motor listrik",
+"Mobilith SHC 220: otomotif dan industri tugas berat"
+],
+"feat": [
+"Kinerja suhu tinggi dan rendah",
+"Perlindungan aus, karat dan korosi",
+"Stabilitas termal dan oksidasi"
+],
+"spec": {
+"greaseType": "synthetic"
+},
+"img": "p-mobilith-shc"
+},
+{
+"id": "mobil-polyrex-em",
+"cat": "pel",
+"brand": "mobil",
+"n": "Mobil Polyrex EM",
+"group": "grease",
+"label": "Bearing motor listrik dan suhu tinggi",
+"sizes": [],
+"apps": [
+"Bearing motor listrik",
+"Bearing fin fan",
+"Bearing pompa suhu tinggi",
+"Bearing bola sealed-for-life",
+"Bearing suhu tinggi dengan pemisahan oli rendah",
+"Aplikasi sensitif kebisingan"
+],
+"feat": [
+"Pengental poliurea",
+"Ketahanan air dan korosi",
+"Perlindungan karat dan korosi"
+],
+"spec": {
+"greaseType": "synthetic",
+"thickener": "polyurea"
+},
+"img": "p-mobil-polyrex-em"
+},
+{
+"id": "champoil-heavy-loader",
+"cat": "pel",
+"brand": "champoil",
+"n": "Champoil Heavy Loader",
+"group": "grease",
+"label": "Gemuk kalsium untuk sasis dan alat berat, NLGI 2 dan 3",
+"sizes": [],
+"apps": [
+"Pelumasan sasis kendaraan, termasuk kendaraan niaga, traktor dan alat berat lainnya",
+"Plain bearing pada kecepatan rendah, beban dan panas sedang",
+"Peralatan industri dan mesin pertanian",
+"Ball dan roller bearing pada kondisi ringan: suhu rendah, kecepatan rendah, beban ringan"
+],
+"feat": [
+"Ketahanan air sangat baik",
+"Membentuk lapisan pelindung pada bagian yang terbuka",
+"Pengental kalsium, base oil mineral",
+"Suhu kerja −5 °C hingga +75 °C"
+],
+"spec": {
+"greaseType": "heavy-duty"
+},
+"img": "p-champoil-heavy-loader"
+},
+{
+"id": "champoil-wheel-power-200f",
+"cat": "pel",
+"brand": "champoil",
+"n": "Champoil Wheel Power 200F",
+"group": "grease",
+"label": "Gemuk sasis kalsium",
+"sizes": [],
+"apps": [
+"Pelumasan sasis truk"
+],
+"feat": [
+"Pengental sabun kalsium, titik tetes minimal 90 °C",
+"Aditif penambah daya lekat agar gemuk tetap menempel di permukaan kasar",
+"Melindungi bagian yang saling bergesekan dan mencegah karat",
+"Tahan air",
+"Suhu kerja −5 °C hingga 70 °C"
+],
+"spec": {
+"greaseType": "heavy-duty"
+},
+"img": "p-champoil-wheel-power-200f"
+}
+]
