@@ -6,9 +6,11 @@ Date: 2026-12-29
 Labels: **[Owner]** = decided by the owner. **[Proposal]** = the designer's call, open to correction.
 
 
-## Owner Decision, 30 December 2026: Six Compact Modules
+## Revision, 30 December 2026: Six Compact Modules
 
 This section replaces the 29-topic structure and the separate tool and review pages wherever the text below differs.
+
+**[Owner]** Fewer, bigger modules that each last a few days; repeated content is fine; smaller text; less scrolling and fewer pages; soft skills and internal SOPs to be included later. **[Proposal]** Everything in the list below is how that is met, pending owner approval.
 
 - Six modules: Kenali Ban, Pilih dan Rawat Ban, Kenali Pelumas, Pilih Pelumas, Menjual B2B (soft skill), SOP untuk Sales.
 - Each module is five daily study screens of about 15 minutes. Day 5 is customer cases and a final quiz.
