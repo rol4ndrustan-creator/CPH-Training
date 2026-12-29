@@ -1,9 +1,16 @@
 # CPH Knowledge Center: Design
 
-Status: draft, waiting for approval
+Status: direction approved; visual design under review
 Date: 2026-12-29
 
 Labels: **[Owner]** = decided by the owner. **[Proposal]** = the designer's call, open to correction.
+
+## Owner Decision, First Draft (takes priority over the sections below)
+
+- **[Owner]** The first draft is public. No login and no Cloudflare Access for now, so GitHub Pages is suitable.
+- **[Owner]** Content is published without prior approval so the owner can review the draft. Pages are labelled "Draf"; the approval rule in section 6 applies later.
+- **[Owner]** The visual design is shown before the site is built.
+- **[Proposal]** While it is public, the site holds product knowledge only (stages 1 and 2). SOP, onboarding, incentive, KPI and customer information stays out. Sections 8 and 10 apply again before any of that is added.
 
 ## 1. Intent
 
