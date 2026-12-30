@@ -62,6 +62,7 @@ for (const c of MOBIL) add({ h: 'mobil/' + c.id, t: c.n, k: 'Mobil', s: [...new 
 for (const t of TIPEAKI) add({ h: 'aki/' + t.k, t: 'Aki ' + t.k, k: 'Aki', s: t.u, i: 'p-aki3d', b: 2 }, `aki ${t.k} ${t.j || ''}`, t.u);
 for (const k of KABAR.kabar) if (k.sampai >= hariIni()) add({ h: 'kabar/' + k.id, t: k.t, k: 'Kabar', s: k.r, i: null, b: 1 }, k.t, `kabar terbaru ${k.wil} ${k.top.join(' ')} ${k.seg.join(' ')} ${k.r} ${k.a}`);
 add({ h: 'pasar', t: 'Pasar Sulawesi', k: 'Pasar', s: 'Mobil terlaris, truk, dan wawasan B2B dan B2C', i: 'v-innova', b: 4 }, 'pasar sulawesi mobil terlaris', WAWASAN.map((x) => x.t + ' ' + x.f + ' ' + x.a).join(' ') + PROV.map((p) => p[0]).join(' '));
+add({ h: 'soal', t: 'Lima Soal Hari Ini', k: 'Latihan', s: 'Lima soal acak setiap hari, yang salah muncul lagi', i: 'p-ah30', b: 6 }, 'lima soal hari ini kuis harian latihan', 'quiz ujian tes ulang acak pertanyaan');
 add({ h: 'ev', t: 'Mobil Listrik', k: 'EV', s: 'Yang bisa dijual, ukuran ban, dan kabar terkait', i: 'v-ev3d', b: 6 }, 'mobil listrik ev', 'kendaraan listrik hybrid byd jaecoo chery ban aki coolant');
 let KOSA;
 export function cari(q, max = 12) {

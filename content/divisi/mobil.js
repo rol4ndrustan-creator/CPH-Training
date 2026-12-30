@@ -21,7 +21,7 @@ uji(['Pertanyaan setelah model mobil?', ['Warna', 'Tahun atau generasi'], 1, 'Uk
 ['Kata ke Pelanggan', '<p>“Boleh ganti velg, Mas. Saya jaga tinggi bannya tetap sama dan kode bebannya tidak turun, supaya speedometer dan muatannya aman.”</p>', S],
 ['Pertanyaan Pelanggan', qa([['“Laufenn itu merek apa?”', 'Merek dari Hankook untuk pembeli yang mencari nilai. Bukan merek palsu dan bukan sisa produksi.'], ['“Ada garansi kalau bocor?”', 'Program 90 hari Hankook yang tercatat berakhir 31 Desember 2026, dan hanya untuk kerusakan yang tidak bisa diperbaiki. Pastikan program 2027 sebelum berjanji.']])],
 ['Latihan Dialog', lat('ganti-velg', 'ban-online')],
-uji(['Load index pengganti harus?', ['Sama atau lebih tinggi', 'Boleh lebih rendah'], 0, 'Beban mobil tidak berubah.'], ['Selisih tinggi maksimal menurut Hankook?', ['3%', '10%'], 0, 'Lebih dari itu ditolak.'], ['Load index 91 menahan?', ['615 kg', '910 kg'], 0, 'Per ban, pada tekanan yang benar.'])] },
+uji(['Load index pengganti harus?', ['Sama atau lebih tinggi', 'Boleh lebih rendah'], 0, 'Beban mobil tidak berubah.'], ['Selisih tinggi ban pengganti maksimal menurut Hankook?', ['3%', '10%'], 0, 'Lebih dari itu ditolak.'], ['Load index 91 menahan?', ['615 kg', '910 kg'], 0, 'Per ban, pada tekanan yang benar.'])] },
 { t: 'Oli, Matik, dan Aki', s: '0W-20, DPF, CVT, ATF', b: [
 ['Ingat Lagi', '<p>Ban: ukuran, load index, speed symbol. Sekarang bagian yang tidak terlihat.</p>', R],
 ['Inti Hari Ini', '<p>Mobil bensin baru banyak meminta 0W-20. Diesel baru jangan langsung diberi 15W-40. Matik biasa dan CVT memakai cairan yang berbeda.</p>', K],

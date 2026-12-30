@@ -33,7 +33,7 @@ uji(['Satuan isi baterai?', ['kWh', 'kW', 'psi'], 0, 'kW adalah daya atau kecepa
 ['Kata ke Pelanggan', '<p>“Ukurannya sama, Pak, tetapi kode bebannya berbeda. Mobil ini berat. Saya carikan yang angkanya tidak di bawah stiker pintunya.”</p>', S],
 ['Latihan Dialog', lat('ev-ban-aus', 'ev-beban')],
 ['Kesalahan Umum', ul(['Menawarkan load index lebih rendah karena ukurannya sama.', 'Mengatakan garansi mobil gugur kalau bukan ban EV. Kita tidak punya dasarnya.', 'Memilih ban hanya karena ada tulisan EV.'])],
-uji(['Tanda beban paling tinggi?', ['Standar', 'XL', 'HL'], 2, 'HL di atas XL pada ukuran yang sama.'], ['Bawaan 98, ditawarkan 94. Boleh?', ['Boleh, ukurannya sama', 'Tidak boleh'], 1, 'Load index tidak boleh turun.'], ['Acuan tekanan ban?', ['Stiker pilar pintu', 'Perasaan sopir'], 0, 'Atau buku manual.'])] },
+uji(['Tanda beban paling tinggi di dinding ban?', ['Standar', 'XL', 'HL'], 2, 'HL di atas XL pada ukuran yang sama.'], ['Bawaan 98, ditawarkan 94. Boleh?', ['Boleh, ukurannya sama', 'Tidak boleh'], 1, 'Load index tidak boleh turun.'], ['Acuan tekanan ban?', ['Stiker pilar pintu', 'Perasaan sopir'], 0, 'Atau buku manual.'])] },
 { t: 'Servis dan Keselamatan', s: 'Yang tetap diganti, yang dilarang disentuh', b: [
 ['Ingat Lagi', '<p>Ukuran sama belum tentu bebannya sama. Lihat load index, XL, dan HL.</p>', R],
 ['Inti Hari Ini', '<p>Servisnya lebih sedikit, bukan tidak ada. Bengkel ban boleh mengerjakan roda, dan harus menjauh dari bagian tegangan tinggi.</p>', K],

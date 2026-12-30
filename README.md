@@ -21,6 +21,7 @@ Halaman masuk hanya menahan pengunjung biasa: berkas isi dan repositori ini teta
 | `content/aki-info.js`, `ban-mobil.js` | Produk aki, kode aki, ban Hankook dan Laufenn untuk mobil |
 | `content/hafal.js` | Model 3D, tiga hal wajib hafal, dan bagian yang dilipat untuk tiap hari |
 | `app/alat.js` | Alat interaktif di dalam materi: tekanan, pola, bekas aus, posisi ban, beban, jenis mobil listrik |
+| `app/soal.js` | Lima soal hari ini: diacak per perangkat dari semua blok `uji` di modul. Soal yang salah muncul lagi setelah 1, 3, 7, 14, lalu 30 hari. Modul baru ikut otomatis |
 | `app/` | Tampilan, pencarian, dan model 3D |
 
 ## Menambah Divisi

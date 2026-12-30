@@ -20,7 +20,7 @@ uji(['Aki 12V punya berapa sel?', ['Tiga', 'Enam', 'Dua belas'], 1, 'Enam sel, m
 ['Trik Sisi Terminal', ul(['Penjelasan L dan R di internet saling bertentangan karena sudut pandangnya berbeda.', 'Cara aman: foto aki lama dengan terminal paling dekat ke badan Anda.', 'Bandingkan foto itu dengan aki baru dari sudut yang sama.'])],
 ['Kata ke Pelanggan', '<p>“Tolong fotokan label dan kepala akinya, Bu. Terminalnya menghadap ke Ibu. Sepuluh menit lagi saya kirim tipe yang cocok.”</p>', S],
 ['Kesalahan Umum', ul(['Membaca 55 pada 55D23L sebagai 55 Ah.', 'Menganggap semua N200 sama. Ada tipe deep cycle yang bukan untuk start mesin.', 'Mengandalkan nama mobil tanpa melihat label aki lama.'])],
-uji(['Angka 23 pada 55D23L?', ['Kapasitas', 'Panjang sekitar 23 cm', 'Umur'], 1, 'Dua angka setelah huruf adalah panjang.'], ['Starter mesin besar butuh perhatian pada?', ['CCA', 'Warna kotak'], 0, 'CCA adalah arus sesaat untuk start.'], ['L boleh diganti R?', ['Boleh', 'Tidak'], 1, 'Kabel bisa tidak sampai atau terpasang terbalik.'])] },
+uji(['Angka 23 pada 55D23L?', ['Kapasitas', 'Panjang sekitar 23 cm', 'Umur'], 1, 'Dua angka setelah huruf adalah panjang.'], ['Starter mesin besar butuh perhatian pada?', ['CCA', 'Warna kotak'], 0, 'CCA adalah arus sesaat untuk start.'], ['Aki berkode L boleh diganti R?', ['Boleh', 'Tidak'], 1, 'Kabel bisa tidak sampai atau terpasang terbalik.'])] },
 { t: 'Pilih untuk Unit', s: 'Mobil, truk, alat berat, sistem 24V', b: [
 ['Ingat Lagi', '<p>Cocokkan kotak, terminal, dan kapasitas. 55 pada 55D23L bukan Ah.</p>', R],
 ['Inti Hari Ini', '<p>Pertanyaan pertama untuk truk dan alat berat: 12 volt atau 24 volt? Unit 24V memakai dua aki, dan keduanya diganti bersamaan.</p>', K],

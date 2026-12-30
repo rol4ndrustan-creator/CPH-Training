@@ -55,7 +55,7 @@ uji(['Cadangan penetral asam disebut?', ['TBN', 'VI', 'Flash point'], 0, 'Total 
 ['Kata ke Pelanggan', '<p>“Saya buatkan daftar pelumas satu halaman untuk semua unit Bapak. Ditempel di bengkel, siapa pun mekaniknya tidak akan salah isi.”</p>', S],
 ['Latihan Dialog', lat('armada-campuran', 'crusher-oli-salah', 'oli-palsu')],
 ['Kesalahan yang Paling Mahal', ul(['Merekomendasikan dari ingatan.', 'Menjawab pertanyaan teknis yang belum yakin. “Saya pastikan dulu” adalah jawaban yang baik.'])],
-['Uji Akhir', 'QUIZ', 0, [['Yang dicocokkan lebih dulu?', ['Harga', 'Manual unit'], 1, 'Manual menentukan kekentalan dan mutu.'], ['Memilih oli hidrolik dari?', ['Warna', 'ISO VG dan tipe'], 1, 'Warna hanya pewarna.'], ['Drum di luar ruangan sebaiknya?', ['Berdiri tegak terbuka', 'Miring atau rebah, beratap'], 1, 'Air menggenang di tutup lalu terisap masuk.']]]] },
+['Uji Akhir', 'QUIZ', 0, [['Yang dicocokkan lebih dulu?', ['Harga', 'Manual unit'], 1, 'Manual menentukan kekentalan dan mutu.'], ['Memilih oli hidrolik dari?', ['Warna', 'ISO VG dan tipe'], 1, 'Warna hanya pewarna.'], ['Drum oli di luar ruangan sebaiknya?', ['Berdiri tegak terbuka', 'Miring atau rebah, beratap'], 1, 'Air menggenang di tutup lalu terisap masuk.']]]] },
 ] },
 { id: 'pel2', t: 'Pilih Pelumas', s: 'Oli yang tepat untuk setiap unit dan komponen.', img: 'v-pc200', hari: [
 { t: 'Mesin Diesel', s: 'Truk, bus, alat berat', b: [
@@ -80,7 +80,7 @@ uji(['Oli seperti susu berarti?', ['Air masuk', 'Oli baru'], 0, 'Biasanya air pe
 ['Kata ke Pelanggan', '<p>“Harga pompa hidrolik ini jauh di atas harga satu pail oli. Yang merusaknya biasanya debu yang masuk saat pengisian.”</p>', S],
 ['Latihan Dialog', lat('excavator-lambat')],
 ['Kesalahan Umum', ul(['Memvonis pompa rusak.', 'Mengatakan 6% efisiensi pompa sama dengan 6% hemat solar.', 'Mencampur oli hidrolik berbeda tipe.'])],
-uji(['Alat lambat saat siang. Pertama?', ['Ganti pompa', 'Ukur suhu oli'], 1, 'Data dulu, baru kesimpulan.'], ['TO-4 untuk?', ['Transmisi alat berat', 'Radiator'], 0, 'Mengatur gesekan kopling basah.'], ['Oli hidrolik keruh?', ['Air masuk', 'Kurang aditif warna'], 0, 'Cari sumber airnya.'])] },
+uji(['Alat lambat saat siang. Pertama?', ['Ganti pompa', 'Ukur suhu oli'], 1, 'Data dulu, baru kesimpulan.'], ['Standar TO-4 untuk?', ['Transmisi alat berat', 'Radiator'], 0, 'Mengatur gesekan kopling basah.'], ['Oli hidrolik keruh?', ['Air masuk', 'Kurang aditif warna'], 0, 'Cari sumber airnya.'])] },
 { t: 'Oli Gear', s: 'GL-4, GL-5, gardan, final drive', b: [
 ['Ingat Lagi', '<p>TO-4 untuk transmisi powershift. Hari ini gigi yang saling menekan: gardan, persneling, final drive.</p>', R],
 ['Inti Hari Ini', '<p>GL-5 untuk gardan hipoid. GL-4 untuk banyak transmisi manual dengan sinkromes. Keduanya tidak boleh saling menggantikan tanpa izin manual.</p>', K],
@@ -105,7 +105,7 @@ uji(['Gardan hipoid truk?', ['GL-4', 'GL-5'], 1, 'Butuh aditif tekanan ekstrem l
 ['Kata ke Pelanggan', '<p>“Coba Bapak celupkan jari yang bergrease ini ke air. Yang satu hilang, yang ini tetap menempel. Itu yang terjadi di bucket Bapak setiap hujan.”</p>', S],
 ['Latihan Dialog', lat('pin-kering', 'air-radiator') + lat('k-bearing', 'k-excavator')],
 ['Kesalahan Umum', ul(['Menjual grease kalsium untuk bearing roda.', 'Membiarkan grease diencerkan solar.', 'Mencampur lithium dan poliurea.'])],
-uji(['Bearing roda truk tambang?', ['Kalsium', 'Lithium complex'], 1, 'Panas rem melewati batas kalsium.'], ['NLGI menunjukkan?', ['Mutu', 'Kekerasan'], 1, 'Mutu dilihat dari pengental dan aditif.'], ['Coolant siap pakai ditambah air?', ['Ya', 'Tidak'], 1, 'Campurannya sudah tepat.'])] },
+uji(['Bearing roda truk tambang?', ['Kalsium', 'Lithium complex'], 1, 'Panas rem melewati batas kalsium.'], ['NLGI pada grease menunjukkan?', ['Mutu', 'Kekerasan'], 1, 'Mutu dilihat dari pengental dan aditif.'], ['Coolant siap pakai ditambah air?', ['Ya', 'Tidak'], 1, 'Campurannya sudah tepat.'])] },
 { t: 'Industri dan TCO', s: 'Mesin pabrik, hitung biaya total', b: [
 ['Ingat Lagi', '<p>Pilih pengental menurut panas dan air. Hari ini kita masuk pabrik dan bicara biaya total.</p>', R],
 ['Inti Hari Ini', '<p>Pabrik tidak membeli oli, mereka membeli jam produksi. TCO menunjukkan oli yang lebih mahal bisa menghasilkan biaya yang lebih rendah.</p>', K],
