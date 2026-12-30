@@ -7,14 +7,14 @@ import * as lube from './scenes/lube.js';
 import * as grease from './scenes/grease.js';
 import { aki, ev } from './scenes/listrik.js';
 
-const MESIN = { engine: 'Mesin', hydraulic: 'Hidrolik', drive: 'Penggerak', grease: 'Titik grease', tire: 'Ban' };
-const RAD = { 'radial:tread': 'Telapak', 'radial:belt': 'Sabuk baja', 'radial:casing': 'Kasing baja', 'radial:liner': 'Inner liner', 'radial:bead': 'Bead' };
-const NYL = { 'nylon:tread': 'Telapak', 'nylon:belt': 'Breaker', 'nylon:casing': 'Kasing nilon', 'nylon:bead': 'Bead' };
+const MESIN = { engine: 'Mesin', hydraulic: 'Hidrolik', drive: 'Penggerak', grease: 'Titik gemuk', tire: 'Ban' };
+const RAD = { 'radial:tread': 'Kembang', 'radial:belt': 'Sabuk baja', 'radial:casing': 'Kawat badan ban', 'radial:liner': 'Lapisan kedap angin', 'radial:bead': 'Bibir ban' };
+const NYL = { 'nylon:tread': 'Kembang', 'nylon:belt': 'Breaker', 'nylon:casing': 'Benang nilon', 'nylon:bead': 'Bibir ban' };
 const BUKA = { on: 'Buka lapisan', off: 'Tutup lapisan' };
 const S = {
   'tire:radial': { f: tire, k: 'tire', set: (M) => M.show('radial'), parts: RAD, x: BUKA },
   'tire:nylon': { f: tire, k: 'tire', set: (M) => M.show('nylon'), parts: NYL, x: BUKA },
-  'tire:both': { f: tire, k: 'tire', set: (M) => M.show('both'), parts: { 'radial:casing': 'Radial: kasing baja', 'radial:belt': 'Radial: sabuk baja', 'nylon:casing': 'Bias: kasing nilon', 'nylon:belt': 'Bias: breaker' }, x: BUKA, v: { dist: 15 }, vX: { az: .55, el: .24, dist: 19, ty: 1.8 }, amt: .42 },
+  'tire:both': { f: tire, k: 'tire', set: (M) => M.show('both'), parts: { 'radial:casing': 'Ban kawat: kawat baja', 'radial:belt': 'Ban kawat: sabuk baja', 'nylon:casing': 'Ban benang: nilon', 'nylon:belt': 'Ban benang: breaker' }, x: BUKA, v: { dist: 15 }, vX: { az: .55, el: .24, dist: 19, ty: 1.8 }, amt: .42 },
   'lube:drop': { f: lube.drop, parts: { base: 'Base oil', vm: 'Penjaga kekentalan', add: 'Aditif' }, g: { on: 'Pisahkan isi', off: 'Satukan lagi' }, late: 1, nosel: 1 },
   'lube:base': { f: lube.base, parts: { mineral: 'Mineral', synthetic: 'Sintetik' } },
   'lube:additives': { f: lube.additives, parts: { detergent: 'Deterjen', dispersant: 'Dispersan', antiwear: 'Antiaus', antioxidant: 'Antioksidan', viscosity: 'Penjaga kekentalan', antifoam: 'Antibusa' } },
@@ -22,7 +22,7 @@ const S = {
   'grease:structure': { f: grease.structure, parts: { thickener: 'Pengental', oil: 'Oli', additive: 'Aditif' }, g: { on: 'Beri beban', off: 'Lepas beban' } },
   'grease:compare': { f: grease.compare, parts: { lithium: 'Lithium', calcium: 'Kalsium' } },
   'grease:bearing': { f: grease.bearing, parts: { ring: 'Ring', roller: 'Roller', cage: 'Sangkar', grease: 'Grease' }, x: { on: 'Buka bearing', off: 'Pasang lagi' } },
-  'aki:sel': { f: aki, z: 1.14, parts: { term: 'Terminal', lid: 'Tutup', strap: 'Penghubung sel', pos: 'Plat positif', neg: 'Plat negatif', sep: 'Separator', case: 'Kotak, 6 sel' }, x: { on: 'Buka aki', off: 'Tutup lagi' }, only: 1 },
+  'aki:sel': { f: aki, z: 1.14, parts: { term: 'Kepala aki', lid: 'Tutup', strap: 'Penghubung sel', pos: 'Plat positif', neg: 'Plat negatif', sep: 'Separator', case: 'Kotak, 6 sel' }, x: { on: 'Buka aki', off: 'Tutup lagi' }, only: 1 },
   'ev:rangka': { f: ev, parts: { tire: 'Ban', pack: 'Baterai traksi', motor: 'Motor listrik', gear: 'Gigi reduksi', cool: 'Pendingin', aki: 'Aki 12V' }, x: { on: 'Buka komponen', off: 'Pasang lagi' } },
 };
 for (const k in machines) S['m:' + k] = { f: machines[k], parts: MESIN, x: { on: 'Buka komponen', off: 'Pasang lagi' }, machine: 1 };

@@ -23,7 +23,10 @@ Halaman masuk hanya menahan pengunjung biasa: berkas isi dan repositori ini teta
 | `content/mobil.js` | Mobil per varian: ban, oli, transmisi, aki, dan sumbernya |
 | `content/aki-info.js`, `ban-mobil.js` | Produk aki, pembaca kode aki, ban Hankook dan Laufenn untuk mobil |
 | `content/aki-katalog.js` | Tabel tipe aki dan daftar kendaraan, disalin dari katalog pabrikan |
-| `content/hafal.js` | Model 3D, tiga hal wajib hafal, dan bagian yang dilipat untuk tiap pelajaran |
+| `content/hafal.js` | Model 3D, tiga hal wajib hafal, dan bagian yang dilipat di HP untuk tiap pelajaran |
+| `content/istilah.js` | Bahasa lapangan: sebutan, istilah resmi, dan artinya. Ikut masuk pencarian |
+| `content/BAHASA.md` | Panduan bahasa untuk semua isi situs |
+| `app/versi.js` | Memeriksa versi baru di server, supaya browser tidak menampilkan salinan lama |
 | `app/belajar.js` | Alur belajar: beranda, halaman modul, buku, tes akhir, latihan, dan progres |
 | `app/alat.js` | Alat interaktif di dalam materi: kalkulator TCO, umur ban, balik modal, diskon, tekanan, pola, bekas aus, posisi ban, beban, jenis mobil listrik |
 | `app/soal.js` | Lima soal hari ini: diacak per perangkat dari semua blok `uji` di modul. Soal yang salah muncul lagi setelah 1, 3, 7, 14, lalu 30 hari. Modul baru ikut otomatis |

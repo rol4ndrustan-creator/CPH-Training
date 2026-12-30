@@ -11,11 +11,12 @@ import { UNIT } from '../content/unit.js';
 import { SKENARIO as DASAR, KASUS, CARA } from '../content/skenario.js';
 import LAPANGAN from '../content/skenario-lapangan.js';
 import SIMULASI from '../content/simulasi.js';
+import { ISTILAH } from '../content/istilah.js';
 import BUKU from '../content/buku.js';
 const SKENARIO = [...DASAR, ...LAPANGAN];
 const [katalog, kredit, KABAR] = await Promise.all(['katalog', 'kredit-foto', 'kabar'].map((f) => fetch(new URL(`../content/${f}.json`, import.meta.url)).then((r) => { if (!r.ok) throw Error(f); return r.json(); })));
 const GRUPBAN = { ...GB, ...GRUPMOBIL };
-export { DIVISI, GRUP, GRUPBAN, GRUPAKI, UNIT, SKENARIO, KASUS, CARA, kredit, KABAR, MOBIL, JENIS, PROV, TOP, WAWASAN, SUMBER, SBPS, CEK, TIPEAKI, SERING, TABEL, bacaAki, cariUnit };
+export { DIVISI, GRUP, GRUPBAN, GRUPAKI, UNIT, SKENARIO, KASUS, CARA, kredit, KABAR, MOBIL, JENIS, PROV, TOP, WAWASAN, SUMBER, SBPS, CEK, TIPEAKI, ISTILAH, SERING, TABEL, bacaAki, cariUnit };
 export const hariIni = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
 const MEREK = { mobil: 'Mobil', champoil: 'Champoil', westlake: 'Westlake', maxam: 'Maxam', hankook: 'Hankook', dunlop: 'Dunlop', mrf: 'MRF', apollo: 'Apollo', laufenn: 'Laufenn', 'gs-astra': 'GS Astra', incoe: 'Incoe' };
 export const PRODUK = [...katalog, ...TAMBAHAN.map((x) => ({ cat: 'pel', brand: 'mobil', sizes: [], apps: [], feat: [], img: null, ...x })), ...BANMOBIL, ...AKI].map((p) => {
@@ -38,20 +39,20 @@ export function ukuran(v) {
   if (r < 10 || r > 63 || (sep === '/' && (w < 100 || w > 500)) || (!sep && w > 60 && w < 125)) return null;
   const bias = kons === '-', metrik = w >= 125 || sep === '/';
   if (sep === 'X') out.push([a, 'Tinggi ban', `${a} inci dari bawah ke atas`], [b, 'Lebar ban', `${b} inci`]);
-  else { out.push([a, 'Lebar ban', metrik ? `${a} mm` : `${a} inci`]); if (b) out.push([b, 'Rasio tinggi', `Dinding ${b}% dari lebar`]); }
-  out.push([kons, bias ? 'Bias' : 'Radial', bias ? 'Benang menyilang' : 'Benang 90 derajat'], [rim, 'Diameter velg', `${rim} inci`]);
+  else { out.push([a, 'Lebar ban', metrik ? `${a} mm` : `${a} inci`]); if (b) out.push([b, 'Tinggi dinding', `${b}% dari lebar ban`]); }
+  out.push([kons, bias ? 'Ban benang' : 'Ban kawat', bias ? 'Bias' : 'Radial'], [rim, 'Ring velg', `${rim} inci`]);
   if (lt) out.push([lt, 'Niaga ringan', lt === 'LT' ? 'Light truck' : 'Commercial']);
-  let x; if ((x = rest.match(/(\d{1,2})\s?PR/))) out.push([x[1] + 'PR', 'Ply rating', PR[x[1]] ? `Setara load range ${PR[x[1]]}` : 'Tingkat kekuatan']);
-  if ((x = rest.match(/(?:^|\s)(\d{2,3})(?:\/(\d{2,3}))?\s?([A-Z])(?:\s|$)/))) { out.push([x[1] + (x[2] ? '/' + x[2] : ''), 'Load index', LI[x[1]] ? (x[2] && LI[x[2]] ? `Tunggal ${kg(LI[x[1]])}, ganda ${kg(LI[x[2]])}` : `Maks. ${kg(LI[x[1]])} per ban`) : 'Lihat tabel load index']); out.push([x[3], 'Speed symbol', SP[x[3]] ? `Sampai ${SP[x[3]]} km/jam` : 'Lihat tabel']); }
+  let x; if ((x = rest.match(/(\d{1,2})\s?PR/))) out.push([x[1] + 'PR', 'Ply rating', PR[x[1]] ? `Setara load range ${PR[x[1]]}` : 'Kekuatan badan ban']);
+  if ((x = rest.match(/(?:^|\s)(\d{2,3})(?:\/(\d{2,3}))?\s?([A-Z])(?:\s|$)/))) { out.push([x[1] + (x[2] ? '/' + x[2] : ''), 'Load index', LI[x[1]] ? (x[2] && LI[x[2]] ? `Tunggal ${kg(LI[x[1]])}, dobel ${kg(LI[x[2]])}` : `Maks. ${kg(LI[x[1]])} per ban`) : 'Lihat tabel load index']); out.push([x[3], 'Speed symbol', SP[x[3]] ? `Sampai ${SP[x[3]]} km/jam` : 'Lihat tabel']); }
   if (sep === '/') out.push([String(Math.round((2 * w * num(b)) / 100 + r * 25.4)), 'Tinggi ban', 'Perkiraan, mm']);
-  if (/TT|TL/.test(rest)) out.push([rest.match(/TT|TL/)[0], /TL/.test(rest) ? 'Tubeless' : 'Tube type', /TL/.test(rest) ? 'Tanpa ban dalam' : 'Dengan ban dalam']);
+  if (/TT|TL/.test(rest)) out.push([rest.match(/TT|TL/)[0], /TL/.test(rest) ? 'Tubeless' : 'Tube type', /TL/.test(rest) ? 'Tanpa ban dalam' : 'Pakai ban dalam dan selendang']);
   return { bagian: out, kunci: kunci(v), bias, setengah: /[.,]5$/.test(rim), balik: sep || metrik ? null : `${a}${bias ? 'R' : '-'}${rim}`, pr: +(rest.match(/(\d{1,2})\s?PR/) || [])[1] || 0 };
 }
 export const kunci = (s) => (s.toUpperCase().replace(/\s+/g, '').replace(/,/g, '.').replace('ZR', 'R').match(/^\d{1,3}(\.\d+)?([/X]\d{2}(\.\d+)?)?(-|R)\d{2}(\.5)?/) || [''])[0];
 export const cocokUkuran = (k) => PRODUK.filter((p) => p.cat === 'ban' && p.sizes.some((s) => kunci(s) === k));
 
 // ---- Pencarian: sinonim dan toleransi salah ketik
-const SIN = { accu: 'aki', baterai: 'aki', battery: 'aki', setrum: 'tekor', ev: 'listrik', berita: 'kabar', news: 'kabar', oli: 'pelumas', oil: 'oli', lube: 'pelumas', tyre: 'ban', tire: 'ban', gemuk: 'grease', stempet: 'grease', gris: 'grease', gardan: 'gear', hidrolik: 'hydraulic', hidraulik: 'hidrolik', pressure: 'tekanan', angin: 'tekanan', velg: 'pelek', persneling: 'transmisi', beko: 'excavator', becho: 'excavator', dozer: 'bulldozer', doser: 'bulldozer', mahal: 'harga', komplain: 'keluhan', gundul: 'aus', botak: 'aus', radiator: 'coolant', laher: 'bearing', kembangan: 'pola', kembang: 'pola', overheat: 'coolant', garansi: 'klaim', kekentalan: 'viskositas', viskositas: 'kekentalan' };
+const SIN = { accu: 'aki', baterai: 'aki', battery: 'aki', setrum: 'tekor', ev: 'listrik', berita: 'kabar', news: 'kabar', oli: 'pelumas', oil: 'oli', lube: 'pelumas', tyre: 'ban', tire: 'ban', gemuk: 'grease', stempet: 'grease', gris: 'grease', gardan: 'gear', hidrolik: 'hydraulic', hidraulik: 'hidrolik', pressure: 'tekanan', tekanan: 'angin', velg: 'pelek', persneling: 'transmisi', beko: 'excavator', becho: 'excavator', dozer: 'bulldozer', doser: 'bulldozer', mahal: 'harga', komplain: 'keluhan', aus: 'habis', gundul: 'habis', botak: 'habis', radiator: 'coolant', laher: 'bearing', kembangan: 'kembang', pola: 'kembang', telapak: 'kembang', bias: 'benang', radial: 'kawat', casing: 'badan', overhaul: 'turun', bearing: 'lahar', alternator: 'dinamo', terminal: 'kepala', overheat: 'coolant', garansi: 'klaim', persnelling: 'transmisi', selendang: 'flap', marset: 'flap', kawat: 'radial', benang: 'bias', cacing: 'rib', kasar: 'lug', lahar: 'bearing', soak: 'aki', dicas: 'tekor', dinamo: 'alternator', dobel: 'dual', engkel: 'truk', beban: 'load', kekentalan: 'viskositas', viskositas: 'kekentalan' };
 const STOP = new Set(['dan', 'di', 'untuk', 'apa', 'yang', 'ke', 'dari', 'saya', 'pak', 'itu', 'ini']);
 export const n = (s) => s.toLowerCase().replace(/[^a-z0-9 ]/g, '');
 const dekat = (a, b) => { if (a.length < 4 || Math.abs(a.length - b.length) > 1 || /\d/.test(a)) return false; let i = 0; while (i < a.length && a[i] === b[i]) i++; const x = a.slice(i), y = b.slice(i); return x.slice(1) === y.slice(1) || x.slice(1) === y || x === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2)); };
@@ -71,7 +72,9 @@ add({ h: 'soal', t: 'Lima Soal Hari Ini', k: 'Latihan', s: 'Lima soal acak setia
 add({ h: 'ev', t: 'Mobil Listrik', k: 'EV', s: 'Yang bisa dijual, ukuran ban, dan kabar terkait', i: 'v-ev3d', b: 6 }, 'mobil listrik ev', 'kendaraan listrik hybrid byd jaecoo chery ban aki coolant');
 for (const s of SIMULASI) add({ h: 'simulasi/' + s.id, t: s.t, k: 'Latihan jual', s: `${s.o}, ${s.j}`, i: s.img, b: 1 }, s.t + ' latihan simulasi', s.s + ' ' + s.l.map((l) => l[0]).join(' '));
 for (const m of MODUL) (BUKU[m.id] || []).forEach((b, i) => add({ h: `buku/${m.id}/${i + 1}`, t: b.t, k: 'Buku Materi', s: m.t }, b.t, teks(b.g + ' ' + b.l + ' ' + b.p + ' ' + b.f + ' ' + b.c.join(' '))));
-for (const [h, t, s] of [['pelumas', 'Hitung TCO Pelumas', 'Oli, filter, upah, dan berhenti setahun'], ['ban', 'Hitung Umur Ban', 'Proyeksi dari sisa telapak dan titik impas'], ['nilai', 'Hitung Balik Modal dan Diskon', 'Bulan balik modal, ROI, dan akibat potongan harga']]) add({ h: 'hitung/' + h, t, k: 'Alat', s, i: 'f-tyre-tread-depth', b: 4 }, t + ' kalkulator', s);
+for (const [h, t, s] of [['pelumas', 'Hitung TCO Pelumas', 'Oli, filter, upah, dan berhenti setahun'], ['ban', 'Hitung Umur Ban', 'Perkiraan dari sisa kembang ban'], ['nilai', 'Hitung Balik Modal dan Diskon', 'Berapa bulan balik modal dan akibat diskon']]) add({ h: 'hitung/' + h, t, k: 'Alat', s, i: 'f-tyre-tread-depth', b: 4 }, t + ' kalkulator', s);
+for (const [g, , a] of ISTILAH) for (const [l, r, k] of a) add({ h: 'istilah', t: `${l} = ${r}`, k: 'Istilah', s: k, i: { Ban: 'p-ah30', Aki: 'p-gs-hybrid', 'Oli dan Gemuk': 'p-mobil-delvac-modern-15w-40-super-defense' }[g] || 'v-giga', b: 5 }, `${l} ${r}`, k);
+add({ h: 'istilah', t: 'Bahasa Lapangan', k: 'Istilah', s: 'Sebutan sopir, mekanik, dan toko ban', i: 'v-giga', b: 6 }, 'bahasa lapangan istilah kamus sebutan', 'arti jargon bengkel');
 let KOSA;
 export function cari(q, max = 12) {
   KOSA ||= new Set([...Object.keys(SIN), ...IDX.flatMap((r) => (r.x + r.w).split(' '))]);
