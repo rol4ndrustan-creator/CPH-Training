@@ -14,7 +14,7 @@ Halaman masuk hanya menahan pengunjung biasa: berkas isi dan repositori ini teta
 | `content/katalog.json` | Daftar produk: ukuran, spesifikasi, fitur |
 | `content/pelumas-info.js`, `ban-info.js` | Manfaat, kenapa cocok, cara menawarkan, keberatan, batas pakai |
 | `content/unit.js` | Unit pelanggan dan pelumas per titik |
-| `content/jalur.js` | Tiga jalur belajar, tujuan tiap modul, dan batas lulus tes |
+| `content/jalur.js` | Tiga jalur belajar beserta tahapnya, tujuan tiap modul, dan batas lulus tes. Modul baru: tambahkan ID-nya ke tahap yang sesuai |
 | `content/buku.js` | Buku Materi: lima halaman bergambar per modul. Gambar garisnya di `content/_gambar.js` |
 | `content/skenario.js`, `skenario-lapangan.js` | Percakapan contoh, kasus lapangan, cara pakai. `C` adalah catatan pelatih. Tokohnya rekaan |
 | `content/simulasi.js` | Latihan percakapan: tiga pilihan per langkah dengan nilai 0, 1, atau 2 |
