@@ -2,6 +2,7 @@ import './versi.js';
 import tambahan from './halaman.js';
 import { DIVISI, GRUP, GRUPBAN, GRUPAKI, MOBIL, KABAR, TABEL, bacaAki, cariUnit, UNIT, SKENARIO, KASUS, CARA, kredit, PRODUK, MODUL, produk, skenario, ukuran, cocokUkuran, cari, ISTILAH } from './data.js';
 import HAFAL from '../content/hafal.js';
+import { kode } from '../content/jalur.js';
 import { ik } from './ikon.js';
 import halamanSoal from './soal.js';
 import belajar from './belajar.js';
@@ -47,14 +48,14 @@ const HT = {
 
 // ---------- Halaman
 const V = {
-  cara() { M.innerHTML = `<div class="w pg"><h1>Cara Memakai di Depan Pelanggan</h1><p class="ld">Buka di HP, lalu tunjukkan ke pelanggan. Biarkan mereka ikut pencet.</p><div class="cr">${CARA.map(([t, s, h, l, i], k) => `<article>${img(i)}<div><h2>${k + 1}. ${t}</h2><p>${s}</p><a href="${h}">${l}</a></div></article>`).join('')}</div></div>`; },
+  cara() { M.innerHTML = `<div class="w pg"><h1>Cara Memakai di Depan Pelanggan</h1><p class="ld">Buka di HP, lalu tunjukkan ke pelanggan. Biarkan mereka ikut pencet.</p><div class="cr">${CARA.map(([t, s, h, l, i], k) => `<article>${img(i)}<div><h2>${t}</h2><p>${s}</p><a href="${h}">${l}</a></div></article>`).join('')}</div></div>`; },
   ban(v) {
     M.innerHTML = `<div class="w pg">${X.tab2('ban')}<h1>Baca Ukuran Ban</h1><p class="ld">Ketik kode dari dinding ban pelanggan. Tunjukkan artinya, lalu pilih ban yang cocok.</p><div class="bn"><div class="bi"><label for="uk">Kode di dinding ban</label><input id="uk" class="f" autocomplete="off" autocapitalize="characters" value="${esc(v ? v : baca('cphUk', '10.00-20 16PR'))}"><p class="eg">${['10.00-20 16PR', '11R22.5', '7.50-16', '23.5R25', '265/65R17 112S', '12.00R24'].map((x) => `<button type="button" data-uk="${x}">${x}</button>`).join('')}</p><figure>${img('d-ban-1000r20', 'Dinding ban 10.00 R 20 16 ply rating')}<figcaption>Cari angka terbesar di dinding ban.</figcaption></figure></div><div id="uo" aria-live="polite"></div></div></div>`;
     hitungUk();
   },
   unit(id, i) {
     const u = UNIT.find((x) => x.id === id);
-    if (!u) { M.innerHTML = `<div class="w pg">${X.unitTab('unit')}<h1>Cari Pelumas dan Ban per Unit</h1><p class="ld">Pilih unit pelanggan. Tiap bagian ada produknya, untungnya, alasan cocoknya, dan contoh kalimat jualnya.</p>${['Alat berat', 'Truk dan bus', 'Industri'].map((g) => `<h2 class="gh">${g}</h2><div class="ug">${UNIT.filter((x) => x.g === g).map((x) => `<a href="#unit/${x.id}"><span class="${x.foto ? 'fo' : ''}">${img(x.img, x.n)}</span><b>${x.n}</b><small>${x.m.slice(0, 3).join(', ')}</small></a>`).join('')}</div>`).join('')}</div>`; return; }
+    if (!u) { M.innerHTML = `<div class="w pg">${X.unitTab('unit')}<h1>Cari Pelumas dan Ban per Unit</h1><p class="ld">Pilih unitnya, lalu lihat produk untuk tiap bagian.</p>${['Alat berat', 'Truk dan bus', 'Industri'].map((g) => `<h2 class="gh">${g}</h2><div class="ug">${UNIT.filter((x) => x.g === g).map((x) => `<a href="#unit/${x.id}"><span class="${x.foto ? 'fo' : ''}">${img(x.img, x.n)}</span><b>${x.n}</b><small>${x.m.slice(0, 3).join(', ')}</small></a>`).join('')}</div>`).join('')}</div>`; return; }
     const pts = [...u.p, ...(u.ban ? [['tire', 'Ban', 'Ban cepat habis atau rusak bikin unit berhenti. Cek ukuran, kembang, dan anginnya.', 'Ban di sini biasanya habis rata atau rusak duluan?', null, null]] : [])];
     const k = Math.min(Math.max(+i || 0, 0), pts.length - 1), q = pts[k];
     const isiP = q[4] ? [...q[4]].sort((a, b) => (b[2] === 'Pilihan utama') - (a[2] === 'Pilihan utama')).map(([p, gr, per]) => kartuP(produk(p), gr, per, `${u.n}, ${q[1]}`)).join('') : u.ban.map(([m, sz]) => { const pr = [...new Set(sz.flatMap((s) => cocokUkuran(s)))]; return `<h3 class="gh">${m}: <code>${sz.join(' atau ')}</code></h3>${pr.length ? `<div class="pl">${pr.map((x) => mini(x, x.sizes.find((s) => sz.some((y) => s.replace(/\s/g, '').startsWith(y))))).join('')}</div>` : '<p>Belum ada di katalog situs ini. Tanyakan stok ke tim ban.</p>'}`; }).join('');
@@ -99,7 +100,7 @@ const KP = { cat: 'pel', g: '' };
 function katalog(c, g) {
   if (c) { KP.cat = c; KP.g = g || ''; }
   const NG = { ban: GRUPBAN, pel: GRUP, aki: GRUPAKI }[KP.cat], all = PRODUK.filter((p) => p.cat === KP.cat), gs = Object.keys(NG).filter((x) => all.some((p) => p.group === x));
-  M.className = c ? 'diam' : M.className; M.innerHTML = `<div class="w pg"><h1>Produk</h1><div class="fl"><div role="group" aria-label="Divisi">${[['pel', 'Pelumas'], ['ban', 'Ban'], ['aki', 'Aki']].map(([k, t]) => `<button type="button" data-kc="${k}" aria-pressed="${KP.cat === k}">${t}</button>`).join('')}</div><div role="group" aria-label="Kelompok"><button type="button" data-kg="" aria-pressed="${!KP.g}">Semua (${all.length})</button>${gs.map((x) => `<button type="button" data-kg="${x}" aria-pressed="${KP.g === x}">${NG[x]}</button>`).join('')}</div></div><div class="gr">${all.filter((p) => !KP.g || p.group === KP.g).map((p) => `<a href="#produk/${p.id}"><span>${img(p.img, p.nama)}</span><b>${p.nama}</b><small>${p.label}</small></a>`).join('')}</div></div>`;
+  M.className = c ? 'diam' : M.className; M.innerHTML = `<div class="w pg"><h1>Produk</h1><div class="sar"><div class="seg" role="group" aria-label="Divisi">${[['pel', 'Pelumas'], ['ban', 'Ban'], ['aki', 'Aki']].map(([k, t]) => `<button type="button" data-kc="${k}" aria-pressed="${KP.cat === k}">${t}</button>`).join('')}</div><select class="pls" id="kg" aria-label="Kelompok"><option value="">Semua (${all.length})</option>${gs.map((x) => `<option value="${x}"${KP.g === x ? ' selected' : ''}>${NG[x]}</option>`).join('')}</select></div><div class="gr">${all.filter((p) => !KP.g || p.group === KP.g).map((p) => `<a href="#produk/${p.id}"><span>${img(p.img, p.nama)}</span><b>${p.nama}</b><small>${p.label}</small></a>`).join('')}</div></div>`;
 }
 const quiz = (qs) => `<div class="qs">${qs.map((q) => `<div class="q" data-a="${q[2]}"><b>${q[0]}</b><div>${q[1].map((o, j) => `<button type="button" data-o="${j}">${o}</button>`).join('')}</div><output data-w="${esc(q[3])}"></output></div>`).join('')}</div>`;
 const JENIS = [[/^Kesalahan/, 'salah', 'j'], [/^Tanya D/, 'tanya', 'j'], [/^(Pertanyaan P|Pertanyaan B|Menjawab)/, 'tanya', 'j'], [/^Latihan/, 'latih', 'j'], [/^Kasus/, 'kasus', 'j'], [/^Produk untuk/, 'produkjual', 'j'], [/^(Catat|SPIN untuk)/, 'latih', 'j']];
@@ -107,7 +108,7 @@ const jenis = (b) => b[2] === 'say' ? ['say', 'j'] : JENIS.find((x) => x[0].test
 const LK = [['m', 'Materi'], ['j', 'Cara jual'], ['u', 'Soal']];
 function modul(m, i) {
   const h = m.hari[i], bk = h.b, id = `${m.id}-${i + 1}`, H = HAFAL[id];
-  const kepala = `<div class="mb" style="${warna(m.d)}"><div class="w"><h1><a href="#modul/${m.id}">Ke halaman modul</a>${m.t}</h1><nav aria-label="Pelajaran">${m.hari.map((d, j) => `<a href="#${m.id}-${j + 1}"${j === i ? ' aria-current="page"' : ''}${selesai[`${m.id}-${j + 1}`] ? ' class="ok"' : ''}><i>${j + 1}</i>${d.t}</a>`).join('')}</nav></div></div>`;
+  const kepala = `<div class="mb" style="${warna(m.d)}"><div class="w"><h1><a href="#modul/${m.id}">Ke halaman modul</a>${kode(m.id) ? `<i class="no">${kode(m.id)}</i>` : ''}${m.t}</h1><nav aria-label="Pelajaran">${m.hari.map((d, j) => `<a href="#${m.id}-${j + 1}"${j === i ? ' aria-current="page"' : ''}${selesai[`${m.id}-${j + 1}`] ? ' class="ok"' : ''}><i>${kode(m.id, j + 1)}</i>${d.t}</a>`).join('')}</nav></div></div>`;
   if (!bk) M.innerHTML = `${kepala}<div class="w pg sop"><div>${img(m.img)}</div><div><h2>${h.t}</h2><p>${h.s}</p><p><b>Isi SOP belum dimuat.</b> Situs ini masih bisa dibuka siapa saja, termasuk pesaing. Prosedur order, penagihan, dan stok akan dimasukkan setelah situs memakai login per orang.</p><a class="nx" href="#soft1-4">Sambil menunggu, pelajari Komunikasi dan Komplain</a></div></div>`;
   else {
     simpan('cphAkhir', id);
@@ -120,12 +121,12 @@ function modul(m, i) {
       const kls = `b g-${g}${/data-alat=/.test(b[1]) ? ' alt' : ''} ${b[2] || ''}${ikon === 'salah' ? ' salah' : ''}`;
       return H.x.includes(b[0]) ? `<details class="${kls} lipat" id="b${j}"${innerWidth > 760 ? ' open' : ''}><summary><h2>${b[0]}</h2>${ik('buka')}</summary>${t}</details>` : `<section class="${kls}" id="b${j}"><h2>${ikon ? ik(ikon) : ''}${b[0]}</h2>${t}</section>`;
     }).filter(Boolean), kartu = (g) => semua.filter((x) => x.includes(` class="b g-${g}`) || x.includes(`="b g-${g}`)).join('');
-    const akhir = i === m.hari.length - 1, lanjut = akhir ? ['tes/' + m.id, 'Ambil tes akhir modul'] : [`${m.id}-${i + 2}`, `Pelajaran ${i + 2}: ${m.hari[i + 1].t}`];
+    const akhir = i === m.hari.length - 1, lanjut = akhir ? ['tes/' + m.id, 'Ambil tes akhir modul'] : [`${m.id}-${i + 2}`, `${kode(m.id, i + 2)}. ${m.hari[i + 1].t}`];
     M.innerHTML = `${kepala}<div class="ph"><div class="w" role="group" aria-label="Loncat ke bagian">${LK.map(([k, t]) => `<button type="button" data-t="${k}">${t}</button>`).join('')}</div></div>
-<div class="w day" data-h="${id}" style="${warna(m.d)}"><section class="inti" id="b${ki}"><div class="it1"><h2>Pelajaran ${i + 1}. ${h.t}</h2><p class="i1">${i1}</p>${i2 ? `<p class="i2">${i2}</p>` : ''}<ul class="hafal" aria-label="Wajib hafal">${H.w.map(([a, b]) => `<li><b>${a}</b> ${b}</li>`).join('')}</ul></div><div class="v3" data-scene="${H.s}"${H.sel ? ` data-sel="${H.sel}"` : ''}>${img(H.i, h.t)}</div></section>
+<div class="w day" data-h="${id}" style="${warna(m.d)}"><section class="inti" id="b${ki}"><div class="it1"><h2>Pelajaran ${kode(m.id, i + 1)}. ${h.t}</h2><p class="i1">${i1}</p>${i2 ? `<p class="i2">${i2}</p>` : ''}<ul class="hafal" aria-label="Wajib hafal">${H.w.map(([a, b]) => `<li><b>${a}</b> ${b}</li>`).join('')}</ul></div><div class="v3" data-scene="${H.s}"${H.sel ? ` data-sel="${H.sel}"` : ''}>${img(H.i, h.t)}</div></section>
 <div class="kol" data-b="m" style="--n:${Math.min(3, kartu('m').split('id="b').length - 1)}">${kartu('m')}</div>
 <section class="jls" data-b="j"><h2 class="bgn">Cara Jualnya</h2><div class="kol">${kartu('j')}</div></section>
-<section class="uji" data-b="u" id="b${qi}"><h2>${ik('uji')}${bk[qi][0]}</h2>${quiz(bk[qi][3])}<div class="slsi" role="status"></div></section><div class="lgk">${i ? `<a href="#${m.id}-${i}">Pelajaran ${i}</a>` : `<a href="#modul/${m.id}">Ke modul</a>`}<a class="nx" href="#${lanjut[0]}">${lanjut[1]}${ik('lanjut')}</a></div></div>`;
+<section class="uji" data-b="u" id="b${qi}"><h2>${ik('uji')}${bk[qi][0]}</h2>${quiz(bk[qi][3])}<div class="slsi" role="status"></div></section><div class="lgk">${i ? `<a href="#${m.id}-${i}">Kembali ke ${kode(m.id, i)}</a>` : `<a href="#modul/${m.id}">Ke modul</a>`}<a class="nx" href="#${lanjut[0]}">${lanjut[1]}${ik('lanjut')}</a></div></div>`;
   }
   const c = $('.mb [aria-current]'); c.parentNode.scrollLeft += c.getBoundingClientRect().left - c.parentNode.getBoundingClientRect().left - 40;
 }
@@ -192,11 +193,10 @@ document.addEventListener('click', async (e) => {
   if ((b = f('[data-q]'))) mulaiCari(b.dataset.q);
   else if ((b = f('[data-uk]'))) { $('#uk').value = b.dataset.uk; hitungUk(); }
   else if ((b = f('[data-ka]'))) { $('#ka').value = b.dataset.ka; X.V.bacaAki(); }
-  else if ((b = f('[data-f]'))) { const d = b.dataset.f, y = scrollY; X.V.filter(d); const r = dulu.split('/'); M.className = 'diam'; V[r[0]](); pasangGerak(); scrollTo(0, y); $(`[data-f="${d}"]`)?.focus({ preventScroll: true }); }
+  else if ((b = f('[data-f]'))) saring(b.dataset.f);
   else if ((b = f('[data-al]'))) tekanAlat(b);
   else if ((b = f('[data-t]'))) $(`[data-b=${b.dataset.t}]`).scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
   else if ((b = f('[data-kc]'))) katalog(b.dataset.kc);
-  else if ((b = f('[data-kg]'))) katalog(KP.cat, b.dataset.kg);
   else if ((b = f('#lt'))) { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); $('.dg').classList.toggle('lth', on); b.textContent = on ? 'Tampilkan semua jawaban' : 'Mode latihan: tutup jawaban sales'; $$('.dg .S p').forEach((p) => { if (on) { p.dataset.x = p.textContent; p.innerHTML = '<button type="button" class="bk2">Jawab dulu, lalu buka</button>'; } else if (p.dataset.x) p.textContent = p.dataset.x; }); }
   else if ((b = f('.bk2'))) { const p = b.parentNode; p.textContent = p.dataset.x; }
   else if ((b = f('[data-add]'))) { const x = JSON.parse(b.dataset.add); if (!ada(x[0], x[2])) daftar.push(x); simpan('cphDaftar', daftar); b.textContent = 'Sudah di daftar'; gambarDaftar(`${produk(x[0]).nama} ditambahkan.`); }
@@ -213,3 +213,6 @@ $$('.nv a').forEach((a) => a.insertAdjacentHTML('afterbegin', ik({ home: 'modul'
 addEventListener('hashchange', go); go();
 // Situs yang dibiarkan terbuka semalam memuat soal hari baru saat dibuka lagi.
 addEventListener('visibilitychange', () => { if (!document.hidden && S5.basi() && /^#?(home|soal)?$/.test(location.hash)) go(); }); document.documentElement.classList.add('siap');
+
+function saring(d) { const y = scrollY; X.V.filter(d); M.className = 'diam'; V[dulu.split('/')[0]](); pasangGerak(); scrollTo(0, y); (document.querySelector(`[data-f="${d}"]`) || document.querySelector(`[data-fs="${d.split(':')[0]}"]`))?.focus({ preventScroll: true }); }
+M.addEventListener('change', (e) => { const t = e.target; if (t.dataset.fs) saring(`${t.dataset.fs}:${t.value}`); else if (t.id === 'kg') { katalog(KP.cat, t.value); $('#kg').focus({ preventScroll: true }); } });

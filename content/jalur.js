@@ -9,6 +9,10 @@ export const JALUR = {
   semua: { t: 'Lengkap', s: 'Semua modul, dari dasar sampai hitung biaya.', img: 's-makassar-tire-aisle', tahap: [DASAR, PILIH, ['Aki dan Mobil', 'Melayani aki, mobil penumpang, dan mobil listrik.', ['aki1', 'mobil1', 'ev1']], JUAL] },
 };
 for (const j of Object.values(JALUR)) j.m = j.tahap.flatMap((t) => t[2]);
+// Modul memakai huruf (A), pelajaran memakai huruf dan angka (A1). Huruf mengikuti urutan jalur yang dipilih, modul di luar jalur menyusul setelahnya.
+let urutan = JALUR.semua.m;
+export const pakaiJalur = (j) => { const m = JALUR[j]?.m || []; urutan = [...m, ...JALUR.semua.m.filter((x) => !m.includes(x))]; };
+export const kode = (id, n = '') => { const i = urutan.indexOf(id); return (i < 0 ? '' : 'ABCDEFGHJKLMNPQRSTUVWXYZ'[i]) + n; };
 export const TUJUAN = {
   ban1: ['Membaca semua kode di dinding ban', 'Menjelaskan ban kawat, ban benang, dan tubeless', 'Menghitung kode beban (load index) yang dibutuhkan'],
   ban2: ['Memilih kembang kasar, cacing, atau campuran', 'Mengecek angin ban dan menjelaskan akibatnya', 'Tahu penyebab ban cepat habis atau rusak'],

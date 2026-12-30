@@ -24,6 +24,7 @@ Halaman masuk hanya menahan pengunjung biasa: berkas isi dan repositori ini teta
 | `content/aki-info.js`, `ban-mobil.js` | Produk aki, pembaca kode aki, ban Hankook dan Laufenn untuk mobil |
 | `content/aki-katalog.js` | Tabel tipe aki dan daftar kendaraan, disalin dari katalog pabrikan |
 | `content/hafal.js` | Model 3D, tiga hal wajib hafal, dan bagian yang dilipat di HP untuk tiap pelajaran |
+| `content/jalur.js` | Urutan modul per jalur. Huruf modul (A) dan kode pelajaran (A1) dihitung dari urutan ini |
 | `content/istilah.js` | Bahasa lapangan: sebutan, istilah resmi, dan artinya. Ikut masuk pencarian |
 | `content/BAHASA.md` | Panduan bahasa untuk semua isi situs |
 | `app/versi.js` | Memeriksa versi baru di server, supaya browser tidak menampilkan salinan lama |

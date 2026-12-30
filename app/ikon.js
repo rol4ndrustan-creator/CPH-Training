@@ -26,8 +26,12 @@ const P = {
  "berat": "<circle cx=\"12\" cy=\"5\" r=\"3\"/><path d=\"M6.5 8a2 2 0 0 0-1.905 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.925-2.54L19.4 9.5A2 2 0 0 0 17.48 8Z\"/>",
  "bunyi": "<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\"/><path d=\"M16 9a5 5 0 0 1 0 6\"/><path d=\"M19.364 18.364a9 9 0 0 0 0-12.728\"/>",
  "jam": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>",
+ "masuk": "<path d=\"m9 6 6 6-6 6\"/>",
  "buka": "<path d=\"m6 9 6 6 6-6\"/>",
  "mobil": "<path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\"/><circle cx=\"7\" cy=\"17\" r=\"2\"/><path d=\"M9 17h6\"/><circle cx=\"17\" cy=\"17\" r=\"2\"/>",
  "produkjual": "<path d=\"M16 10a4 4 0 0 1-8 0\"/><path d=\"M3.103 6.034h17.794\"/><path d=\"M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z\"/>"
 };
+// Satu baris daftar: gambar kecil (id gambar) atau ikon, judul, keterangan, lalu tanda di kanan.
+export const baris = (h, g, t, s = '', x = '') => `<li><a href="#${h}">${P[g] ? `<i class="lsi">${ik(g)}</i>` : `<span class="lsg"><img src="assets/img/${g}.webp" alt="" loading="lazy"></span>`}<span class="lst"><b>${t}</b>${s ? `<small>${s}</small>` : ''}</span>${x}${ik('masuk')}</a></li>`;
+export const daftar = (judul, ket, isi) => `<section class="dft"><header><h2>${judul}</h2>${ket ? `<p>${ket}</p>` : ''}</header><ul class="ls">${isi.join('')}</ul></section>`;
 export const ik = (n) => `<svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n] || ""}</svg>`;

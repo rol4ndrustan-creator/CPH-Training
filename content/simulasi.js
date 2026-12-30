@@ -1,7 +1,7 @@
 // Simulasi percakapan: sales memilih jawaban, pelanggan bereaksi. Tokoh dan angka rekaan.
 // l (langkah): [ucapan pelanggan, [[jawaban sales, nilai 0 sampai 2, reaksi pelanggan, alasan], ...]]
 export default [
-{ id: 'mahal', t: 'Oli Kalian Mahal Sekali', o: 'Pak Anwar', j: 'Kepala workshop, kontraktor alat berat', img: 'v-pc200', m: 'tco1-3', s: 'Pak Anwar baru kena tegur soal biaya. Target kita: boleh coba oli di dua unit.', l: [
+{ id: 'mahal', t: 'Oli Kalian Mahal Sekali', o: 'Pak Anwar', j: 'Kepala workshop, kontraktor alat berat', img: 'p-mobil-delvac-modern-15w-40-super-defense', m: 'tco1-3', s: 'Pak Anwar baru kena tegur soal biaya. Target kita: boleh coba oli di dua unit.', l: [
 ['“Oli kalian lebih mahal dua juta satu drum. Cepat ya, saya nggak punya waktu.”', [
 ['Harga kami memang segitu, Pak. Ada harga ada rupa.', 0, 'Dia lihat jam tangan. “Semua sales bilang begitu.”', 'Bilang bagus tanpa bukti tidak menolong orang yang lagi pusing soal biaya.'],
 ['Siap, Pak. Unit mana yang paling banyak makan oli?', 2, '“Excavator 20 ton. Ada delapan.”', 'Cuma satu pertanyaan, waktunya tidak terbuang, dan kita langsung dapat data.'],
@@ -52,7 +52,7 @@ export default [
 ['Dua puluh sekalian, Koh. Mumpung laku.', 0, '“Nanti nasibnya kayak yang 205.”', 'Ini mengulang masalah yang baru saja dibahas.'],
 ['Berapa saja, terserah Koh.', 1, '“Ya sudah, empat.”', 'Dia menunggu saran, tapi kita tidak kasih.'],
 ['Delapan dulu, Koh, cukup sekitar dua minggu. Kamis depan saya cek lagi.', 2, '“Kirim delapan.”', 'Jumlahnya ada alasannya, dan jadwal datang lagi sudah jelas.']]]] },
-{ id: 'diskon', t: 'Potong 5 Persen, Saya PO Hari Ini', o: 'Bu Lina', j: 'Pengadaan, perusahaan logistik', img: 's-makassar-tire-aisle', m: 'tco1-4', s: 'Orang teknis sudah setuju. Target kita: dapat PO tanpa buang untung.', l: [
+{ id: 'diskon', t: 'Potong 5 Persen, Saya PO Hari Ini', o: 'Bu Lina', j: 'Pengadaan, perusahaan logistik', img: 'p-ah30', m: 'tco1-4', s: 'Orang teknis sudah setuju. Target kita: dapat PO tanpa buang untung.', l: [
 ['“Potong 5 persen, saya buatkan PO hari ini.”', [
 ['Baik, Bu. Deal 5 persen.', 0, '“Cepat sekali. Berarti sebenarnya bisa 8, ya?”', 'Terlalu cepat setuju. Harga awal kita jadi kelihatan dinaikkan.'],
 ['Lima persen ini supaya masuk anggaran, atau ada pembanding, Bu?', 2, '“Anggaran. Lewat sekitar 3 persen.”', 'Ketahuan butuhnya berapa, dan ternyata lebih kecil.'],
@@ -65,7 +65,7 @@ export default [
 ['Bisa! Langsung saya kasih 5 persen.', 0, '“Oke, 5 persen ya. Saya catat.”', 'Harga itu belum disetujui kantor, tapi sudah kita janjikan.'],
 ['Saya ajukan ke atasan dengan jadwal enam bulan, Bu. Besok jam sepuluh saya kabari.', 2, '“Baik. Saya tunggu sebelum rapat.”', 'Potongan ditukar dengan jumlah pesanan, lewat atasan dulu, dan jam jawabnya jelas.'],
 ['Enam bulan kelamaan, Bu. Yang sekarang dulu saja.', 1, '“Oh, ya sudah.”', 'Pesanan enam bulan di depan mata malah kita lewatkan.']]]] },
-{ id: 'oli-hitam', t: 'Oli Hitam, Pasti Palsu', o: 'Pak Iwan', j: 'Sopir sekaligus pemilik truk', img: 'v-fighter', m: 'pel1-1', s: 'Pak Iwan curiga olinya palsu. Target kita: jawab yang benar tanpa bikin dia merasa bodoh.', l: [
+{ id: 'oli-hitam', t: 'Oli Hitam, Pasti Palsu', o: 'Pak Iwan', j: 'Sopir sekaligus pemilik truk', img: 'f-hydro-oil-sample', m: 'pel1-1', s: 'Pak Iwan curiga olinya palsu. Target kita: jawab yang benar tanpa bikin dia merasa bodoh.', l: [
 ['“Baru tiga hari sudah hitam. Ini pasti palsu!”', [
 ['Kalau diesel memang cepat hitam, Pak. Itu jelaga yang diangkat sama olinya.', 2, '“Loh, berarti olinya kerja?”', 'Jawabannya pendek, benar, dan bikin tenang.'],
 ['Bapak salah. Hitam itu normal.', 1, '“Ya saya kan nggak tahu.”', 'Isinya benar, tapi baru buka mulut sudah menyalahkan.'],
@@ -82,7 +82,7 @@ export default [
 ['Cari bengkel terdekat, Pak. Semoga cepat beres.', 1, '“Bengkel mana? Saya bukan orang sini.”', 'Arahnya benar, tapi dia butuh dibantu lebih dari itu.'],
 ['Air radiatornya berkurang, Pak? Saya kirim nomor bengkel terdekat. Bilang olinya campur air.', 2, '“Iya, saya tambah terus dua hari ini. Kirim, Mas.”', 'Kita bantu cari sebabnya, sekalian kasih jalan keluar.'],
 ['Tambah oli baru sedikit biar jernih, Pak.', 0, '“Oh, bisa begitu?”', 'Airnya tetap ada di mesin. Kerusakannya cuma jadi tidak kelihatan.']]]] },
-{ id: 'wa', t: 'Ban 1000-20 Brp', o: 'Nomor tidak dikenal', j: 'Pesan WhatsApp, 20.15', img: 's-kendari-tire-yard', m: 'soft1-4', s: 'WhatsApp pendek dari calon pembeli baru. Target kita: dapat data secukupnya dan janji kirim penawaran.', l: [
+{ id: 'wa', t: 'Ban 1000-20 Brp', o: 'Nomor tidak dikenal', j: 'Pesan WhatsApp, 20.15', img: 'p-m9097', m: 'soft1-4', s: 'WhatsApp pendek dari calon pembeli baru. Target kita: dapat data secukupnya dan janji kirim penawaran.', l: [
 ['“Ban 1000-20 brp”', [
 ['Selamat malam. Mohon isi: nama, perusahaan, alamat, jenis unit, jumlah, rute, muatan, dan merek sebelumnya.', 0, 'Centang biru. Tidak dibalas.', 'Baru pesan pertama sudah disuruh isi formulir.'],
 ['Malam, Pak, saya Dika dari CPH. Ada. Untuk truk apa, butuh berapa ban?', 2, '“Hino. 6 bj”', 'Sebut nama, jawab pertanyaannya, tanya dua hal saja.'],
@@ -133,7 +133,7 @@ export default [
 ['Kalau begitu langsung kami kirim 20 pail, Bu.', 0, '“Pelan-pelan, Mas.”', 'Dia baru sadar ada masalah, belum mau beli.'],
 ['Saya siapkan daftar cek, Bu: pelat nama, jenis gemuk, sama takarannya. Kamis kita cek dua motor, bisa?', 2, '“Kamis jam sembilan. Saya ajak tim mekanik.”', 'Dia belum beli apa-apa, tapi sudah dapat bantuan soal gemuk (grease).'],
 ['Betul, Bu. Nanti saya telepon lagi.', 1, '“Baik.”', 'Dia sudah tertarik, tapi tidak ada tanggal. Lama-lama lupa.']]]] },
-{ id: 'direksi', t: 'Sepuluh Menit dengan Direksi', o: 'Pak Surya', j: 'Direktur keuangan', img: 's-jakarta-racking-aisle', m: 'tco1-5', s: 'Kita bawa hitungan TCO (total biaya pakai) untuk delapan excavator. Target kita: izin uji dua unit.', l: [
+{ id: 'direksi', t: 'Sepuluh Menit dengan Direksi', o: 'Pak Surya', j: 'Direktur keuangan', img: 'v-pc200', m: 'tco1-5', s: 'Kita bawa hitungan TCO (total biaya pakai) untuk delapan excavator. Target kita: izin uji dua unit.', l: [
 ['“Silakan, waktunya sepuluh menit.”', [
 ['Perusahaan kami sudah lama berdiri dan memegang banyak merek ternama.', 0, 'Dia buka HP.', 'Dia kasih sepuluh menit bukan untuk dengar profil perusahaan.'],
 ['Perkiraan hemat Rp71 juta setahun untuk delapan unit, Pak, dengan satu syarat.', 2, '“Syaratnya apa?”', 'Angka dulu, lalu syaratnya. Dia langsung ikut mikir.'],

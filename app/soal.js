@@ -1,6 +1,7 @@
 // Lima soal acak setiap hari. Soal yang salah kembali besok, lalu berjarak makin panjang sampai diingat.
 // Catatan disimpan di perangkat ini saja: cphSoal = { s: { idSoal: [tahap, tanggalMuncul] }, d: { tanggal: { q: [idSoal], j: { idSoal: 1|0 } } }, r: [runtun, tanggalTerakhir] }
 import { MODUL } from './data.js';
+import { kode } from '../content/jalur.js';
 export const JUMLAH = 5;
 const JARAK = [1, 3, 7, 14, 30], HAFAL = JARAK.length - 1;
 // Kunci soal dari teksnya, jadi catatan tetap cocok walau urutan soal berubah.
@@ -49,7 +50,7 @@ export default function halamanSoal({ M, $, esc, img, baca, simpan, warna, ik, g
   const ambil = () => kosong(baca('cphSoal', cadangan)), taruh = (c) => { cadangan = c; simpan('cphSoal', c); };
   const data = () => { const c = ambil(), h = tanggal(), s = hariIni(c, h); hariTampil = h; taruh(c); return { c, h, s }; };
   const titik = (s, now) => `<ol class="ttk" aria-hidden="true">${s.q.map((id) => `<li class="${id in s.j ? (s.j[id] ? 'ok' : 'no') : id === now ? 'kini' : ''}"></li>`).join('')}</ol>`;
-  const sumber = (q) => `<a class="smb" href="#${q.h}">${q.m.t}, hari ${q.n}</a>`;
+  const sumber = (q) => `<a class="smb" href="#${q.h}">${kode(q.m.id, q.n)}. ${q.m.t}</a>`;
   const kunci = (q) => `<li style="${warna(q.m.d)}"><b>${q.t}</b><span><strong>${q.o[q.a]}.</strong> ${q.w}</span>${sumber(q)}</li>`;
   function pekan(c, h) {
     return `<ol class="pkn" aria-label="Hasil tujuh hari terakhir">${[-6, -5, -4, -3, -2, -1, 0].map((n) => { const t = geser(h, n), s = c.d[t], ok = beres(s), v = ok ? nilai(s) : 0, [y, b, d] = t.split('-').map(Number); return `<li class="${ok ? 'ok' : ''}${n ? '' : ' kini'}"><i style="--w:${v / JUMLAH * 100}%"></i><b>${ok ? v : '-'}</b><small>${n ? new Date(y, b - 1, d).toLocaleDateString('id-ID', { weekday: 'short' }) : 'Hari ini'}</small></li>`; }).join('')}</ol>`;
