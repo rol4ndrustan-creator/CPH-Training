@@ -7,7 +7,11 @@ import { AKI, INFOAKI, GRUPAKI, TIPEAKI, bacaAki } from '../content/aki-info.js'
 import { MOBIL, JENIS } from '../content/mobil.js';
 import { PROV, TOP, WAWASAN, SUMBER, SBPS, CEK } from '../content/pasar.js';
 import { UNIT } from '../content/unit.js';
-import { SKENARIO, KASUS, CARA } from '../content/skenario.js';
+import { SKENARIO as DASAR, KASUS, CARA } from '../content/skenario.js';
+import LAPANGAN from '../content/skenario-lapangan.js';
+import SIMULASI from '../content/simulasi.js';
+import BUKU from '../content/buku.js';
+const SKENARIO = [...DASAR, ...LAPANGAN];
 const [katalog, kredit, KABAR] = await Promise.all(['katalog', 'kredit-foto', 'kabar'].map((f) => fetch(new URL(`../content/${f}.json`, import.meta.url)).then((r) => { if (!r.ok) throw Error(f); return r.json(); })));
 const GRUPBAN = { ...GB, ...GRUPMOBIL };
 export { DIVISI, GRUP, GRUPBAN, GRUPAKI, UNIT, SKENARIO, KASUS, CARA, kredit, KABAR, MOBIL, JENIS, PROV, TOP, WAWASAN, SUMBER, SBPS, CEK, TIPEAKI, bacaAki };
@@ -57,13 +61,16 @@ for (const p of PRODUK) add({ h: 'produk/' + p.id, t: p.nama, k: { ban: 'Ban', p
 for (const u of UNIT) { add({ h: 'unit/' + u.id, t: u.n, k: 'Unit', s: u.m.join(', '), i: u.img, b: 4 }, u.n + ' ' + u.m.join(' '), u.g + ' ' + u.ctx + ' alat berat'); u.p.forEach((q, i) => add({ h: `unit/${u.id}/${i}`, t: `${q[1]}, ${u.n}`, k: 'Unit', s: q[2], i: u.img }, q[1] + ' ' + u.n, q[2] + ' ' + q[3])); }
 for (const s of SKENARIO) add({ h: 'skenario/' + s.id, t: s.t, k: 'Skenario', s: s.s, i: s.img, b: 1 }, s.t, s.s + ' ' + s.g + ' ' + s.d.flat().join(' ') + ' ' + s.a);
 for (const s of KASUS) add({ h: 'skenario/' + s.id, t: s.t, k: 'Kasus lapangan', s: s.w, i: s.f[0], b: 1 }, s.t, [s.w, ...s.x, s.h, s.s, s.j].join(' '));
-for (const m of MODUL) m.hari.forEach((d, i) => { const k = `${m.t}, hari ${i + 1}`, h = `${m.id}-${i + 1}`; if (d.b) d.b.forEach((b, j) => b[1] === 'QUIZ' || add({ h, j, t: b[0], k, s: d.t }, b[0] + ' ' + d.t, teks(b[1]))); else add({ h, t: d.t, k, s: d.s }, d.t, d.s + ' sop'); });
+for (const m of MODUL) m.hari.forEach((d, i) => { const k = `${m.t}, pelajaran ${i + 1}`, h = `${m.id}-${i + 1}`; if (d.b) d.b.forEach((b, j) => b[1] === 'QUIZ' || add({ h, j, t: b[0], k, s: d.t }, b[0] + ' ' + d.t, teks(b[1]))); else add({ h, t: d.t, k, s: d.s }, d.t, d.s + ' sop'); });
 for (const c of MOBIL) add({ h: 'mobil/' + c.id, t: c.n, k: 'Mobil', s: [...new Set(c.ban.flatMap((b) => b[1]))].join(', ') || 'Ukuran ban belum ada data', i: c.img, b: 5 }, c.n, `mobil ban oli aki ${c.j === 'ev' ? 'listrik ev' : ''} ${c.ban.flat(2).join(' ')} ${c.oli?.t || ''} ${c.aki?.t || ''} ${c.tip}`);
 for (const t of TIPEAKI) add({ h: 'aki/' + t.k, t: 'Aki ' + t.k, k: 'Aki', s: t.u, i: 'p-aki3d', b: 2 }, `aki ${t.k} ${t.j || ''}`, t.u);
 for (const k of KABAR.kabar) if (k.sampai >= hariIni()) add({ h: 'kabar/' + k.id, t: k.t, k: 'Kabar', s: k.r, i: null, b: 1 }, k.t, `kabar terbaru ${k.wil} ${k.top.join(' ')} ${k.seg.join(' ')} ${k.r} ${k.a}`);
 add({ h: 'pasar', t: 'Pasar Sulawesi', k: 'Pasar', s: 'Mobil terlaris, truk, dan wawasan B2B dan B2C', i: 'v-innova', b: 4 }, 'pasar sulawesi mobil terlaris', WAWASAN.map((x) => x.t + ' ' + x.f + ' ' + x.a).join(' ') + PROV.map((p) => p[0]).join(' '));
 add({ h: 'soal', t: 'Lima Soal Hari Ini', k: 'Latihan', s: 'Lima soal acak setiap hari, yang salah muncul lagi', i: 'p-ah30', b: 6 }, 'lima soal hari ini kuis harian latihan', 'quiz ujian tes ulang acak pertanyaan');
 add({ h: 'ev', t: 'Mobil Listrik', k: 'EV', s: 'Yang bisa dijual, ukuran ban, dan kabar terkait', i: 'v-ev3d', b: 6 }, 'mobil listrik ev', 'kendaraan listrik hybrid byd jaecoo chery ban aki coolant');
+for (const s of SIMULASI) add({ h: 'simulasi/' + s.id, t: s.t, k: 'Latihan jual', s: `${s.o}, ${s.j}`, i: s.img, b: 1 }, s.t + ' latihan simulasi', s.s + ' ' + s.l.map((l) => l[0]).join(' '));
+for (const m of MODUL) (BUKU[m.id] || []).forEach((b, i) => add({ h: `buku/${m.id}/${i + 1}`, t: b.t, k: 'Buku Materi', s: m.t }, b.t, teks(b.g + ' ' + b.l + ' ' + b.p + ' ' + b.f + ' ' + b.c.join(' '))));
+for (const [h, t, s] of [['pelumas', 'Hitung TCO Pelumas', 'Oli, filter, upah, dan berhenti setahun'], ['ban', 'Hitung Umur Ban', 'Proyeksi dari sisa telapak dan titik impas'], ['nilai', 'Hitung Balik Modal dan Diskon', 'Bulan balik modal, ROI, dan akibat potongan harga']]) add({ h: 'hitung/' + h, t, k: 'Alat', s, i: 'f-tyre-tread-depth', b: 4 }, t + ' kalkulator', s);
 let KOSA;
 export function cari(q, max = 12) {
   KOSA ||= new Set([...Object.keys(SIN), ...IDX.flatMap((r) => (r.x + r.w).split(' '))]);

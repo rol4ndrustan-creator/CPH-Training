@@ -1,5 +1,6 @@
 import { tb, ul, qa, foto, d3, lat, uji, K, S, R } from '../_bantu.js';
-export default { id: 'soft', n: 'Soft Skill', c: '#0b7285', on: '#fff', t: '#d5f2f6', modul: [
+import tco1 from './_tco1.js';
+export default { id: 'soft', n: 'Cara Menjual', c: '#0b7285', on: '#fff', t: '#d5f2f6', modul: [
 { id: 'soft1', t: 'Menjual B2B', s: 'Dari kunjungan pertama sampai pelanggan kembali.', img: 's-jakarta-racking-aisle', hari: [
 { t: 'Kenali Pelanggan', s: 'Plant study, inspeksi armada', b: [
 ['Inti Hari Ini', '<p>Kunjungan pertama bertujuan memahami, bukan menawarkan. Datang membawa pertanyaan dan pulang membawa data.</p>', K],
@@ -58,4 +59,5 @@ uji(['Belum ada jawaban dari gudang, jam janji tiba?', ['Tunggu', 'Tetap telepon
 ['Latihan Dialog', lat('tunda-beli', 'komplain-kirim')],
 ['Kesalahan yang Paling Mahal', ul(['Hanya mengunjungi pelanggan saat ada komplain.', 'Mencatat di kepala.', 'Mengobati gejala tanpa mencari penyebab.'])],
 ['Uji Akhir', 'QUIZ', 0, [['Kunjungan rutin termasuk?', ['Penting, tidak mendesak', 'Mendesak, tidak penting'], 0, 'Karena itu harus dijadwalkan.'], ['Lima kali “mengapa” berhenti saat?', ['Ada yang disalahkan', 'Penyebabnya bisa diperbaiki'], 1, 'Cari proses, bukan orang.'], ['Catatan kunjungan dikirim?', ['Hari yang sama', 'Minggu depan'], 0, 'Selagi semua masih ingat.']]]] },
-] }] };
+] },
+tco1] };

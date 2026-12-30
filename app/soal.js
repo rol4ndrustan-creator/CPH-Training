@@ -60,7 +60,7 @@ export default function halamanSoal({ M, $, esc, img, baca, simpan, warna, ik, g
   }
   function hasil(c, h, s) {
     const v = nilai(s), salah = s.q.filter((id) => !s.j[id]).map(soal), r = runtun(c, h);
-    M.innerHTML = `<div class="w pg soal"><div class="sqh"><h1>${latih ? 'Latihan Tambahan' : 'Lima Soal Hari Ini'}</h1>${titik(s)}</div><div class="hsl"><section class="skr"><div class="cin" style="--v:${v / s.q.length * 100}" role="img" aria-label="${v} dari ${s.q.length} benar"><b>${v}<small>dari ${s.q.length}</small></b></div><h2 tabindex="-1">${v === s.q.length ? 'Semua Benar' : v > 2 ? 'Tinggal Sedikit Lagi' : 'Yang Salah Kita Ulang'}</h2><p>${latih ? 'Latihan tambahan tidak mengubah nilai hari ini.' : r > 1 ? `${r} hari berturut-turut. Besok ada lima soal acak lagi.` : 'Besok ada lima soal acak lagi.'}</p>${pekan(c, h)}<p class="sqa"><button type="button" class="nx" data-sl>Latihan 5 soal lain</button><a href="#home">Kembali ke modul</a></p></section><section class="slh">${salah.length ? `<h2>Baca Lagi</h2><p>Soal ini muncul lagi mulai besok, sampai Anda mengingatnya.</p><ul>${salah.map(kunci).join('')}</ul>` : `<h2>Kunci Hari Ini</h2><ul>${s.q.map(soal).map(kunci).join('')}</ul>`}</section></div></div>`;
+    M.innerHTML = `<div class="w pg soal"><div class="sqh"><h1>${latih ? 'Latihan Tambahan' : 'Lima Soal Hari Ini'}</h1>${titik(s)}</div><div class="hsl"><section class="skr"><div class="cin" style="--v:${v / s.q.length * 100}" role="img" aria-label="${v} dari ${s.q.length} benar"><b>${v}<small>dari ${s.q.length}</small></b></div><h2 tabindex="-1">${v === s.q.length ? 'Semua Benar' : v > 2 ? 'Tinggal Sedikit Lagi' : 'Yang Salah Kita Ulang'}</h2><p>${latih ? 'Latihan tambahan tidak mengubah nilai hari ini.' : r > 1 ? `${r} hari berturut-turut. Besok ada lima soal acak lagi.` : 'Besok ada lima soal acak lagi.'}</p>${pekan(c, h)}<p class="sqa"><button type="button" class="nx" data-sl>Latihan 5 soal lain</button><a href="#home">Kembali ke Belajar</a></p></section><section class="slh">${salah.length ? `<h2>Baca Lagi</h2><p>Soal ini muncul lagi mulai besok, sampai Anda mengingatnya.</p><ul>${salah.map(kunci).join('')}</ul>` : `<h2>Kunci Hari Ini</h2><ul>${s.q.map(soal).map(kunci).join('')}</ul>`}</section></div></div>`;
   }
   function tampil(pindah) {
     const { c, h, s: hari } = data();
@@ -84,6 +84,7 @@ export default function halamanSoal({ M, $, esc, img, baca, simpan, warna, ik, g
     lanjut() { const c = ambil(), s = c.d[hariTampil]; if (!latih && hariTampil !== tanggal() && beres(s)) { hasil(c, hariTampil, s); scrollTo(0, 0); } else tampil(true); },
     latihan() { const { c, h, s } = data(); latih = { q: pilih(c, h, [...s.q, ...(latih?.q || [])]), j: {} }; tampil(true); },
     dariMateri(h, t, benar) { const c = ambil(); catat(c, idSoal(h, t), benar, tanggal()); taruh(c); },
+    runtun: () => { const { c, h } = data(); return runtun(c, h); },
     basi: () => hariTampil && hariTampil !== tanggal(),
     kartu() {
       const { c, h, s } = data(), n = Object.keys(s.j).length, r = runtun(c, h);

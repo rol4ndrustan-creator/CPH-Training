@@ -56,7 +56,44 @@ const JENIS = {
 };
 const ITEM = ['Oli mesin', 'Filter oli', 'Busi', 'Ban', 'Aki 12V', 'Minyak rem', 'Coolant', 'Grease kaki-kaki', 'Baterai traksi'];
 
+// ---- Kalkulator: kolom isian dengan nama, hasil langsung dihitung
+const RP = (x) => 'Rp' + NF(x), des = (x, d = 1) => x.toLocaleString('id-ID', { maximumFractionDigits: d });
+const baris = (a) => { const m = Math.max(...a.map((x) => x[1])) || 1; return a.map(([t, v, s], i) => `<div class="br${i ? ' k' : ''}"><span>${t}</span><i style="--w:${(v / m * 100).toFixed(1)}%"></i><b>${s}</b></div>`).join(''); };
+const isian = (k, grup) => `<div class="hg">${grup.map(([j, f]) => `<fieldset><legend>${j}</legend>${f.map(([n, l, v, s]) => `<label>${l}<input class="f" name="${n}" inputmode="decimal" autocomplete="off" data-ali="${k}" value="${v}"><small>${s}</small></label>`).join('')}</fieldset>`).join('')}</div><div class="ko" aria-live="polite"></div><p class="fine">Angka awal hanya contoh. Ganti dengan angka pelanggan.</p>`;
+const nilaiIsian = (e) => Object.fromEntries([...e.querySelectorAll('input')].map((i) => [i.name, parseFloat(i.value.replace(/[^\d,]/g, '').replace(',', '.')) || 0]));
+const kalkulator = (k, grup, nol, f) => ({ awal: '', html: () => isian(k, grup), nilai: () => '', isi(e) { const v = nilaiIsian(e), o = e.querySelector('.ko'), kosong = Object.keys(v).some((n) => !v[n] && !nol.includes(n)); o.innerHTML = kosong ? '<p>Isi semua angka lebih dari nol.</p>' : f(v); } });
+const hasil = (baik, judul, teks) => `<p class="hs2 ${baik ? 'y' : 'n'}"><b>${judul}</b>${teks}</p>`;
+const KALK = {
+  proyeksi: kalkulator('proyeksi', [
+    ['Ban sekarang', [['ha', 'Harga per ban', '3.000.000', 'Rp'], ['ba', 'Telapak baru', '16', 'mm'], ['sa', 'Sisa telapak', '10', 'mm'], ['ka', 'Sudah jalan', '24.000', 'km atau jam']]],
+    ['Ban pilihan kita', [['hb', 'Harga per ban', '4.200.000', 'Rp'], ['bb', 'Telapak baru', '18', 'mm'], ['sb', 'Sisa telapak', '14', 'mm'], ['kb', 'Sudah jalan', '24.000', 'km atau jam']]],
+    ['Aturan', [['bt', 'Batas lepas', '3', 'mm, ikuti aturan armada']]]], [], (v) => {
+    const h = (p, b, s, k) => { const u = k / (b - s) * (b - v.bt); return { mm: k / (b - s), u, c: p / u }; };
+    if (v.sa >= v.ba || v.sb >= v.bb) return '<p>Sisa telapak harus lebih kecil dari telapak baru.</p>'; if (v.bt >= Math.min(v.sa, v.sb)) return '<p>Batas lepas harus lebih kecil dari sisa telapak. Ban ini sudah waktunya diganti.</p>';
+    const a = h(v.ha, v.ba, v.sa, v.ka), b = h(v.hb, v.bb, v.sb, v.kb), im = Math.ceil(v.hb / a.c), ok = b.c < a.c;
+    return baris([['Sekarang', a.c, `Rp${des(a.c)} per km/jam`], ['Pilihan kita', b.c, `Rp${des(b.c)} per km/jam`]]) + `<p>Perkiraan umur: <b>${NF(a.u)}</b> dan <b>${NF(b.u)}</b> km atau jam. Laju aus: ${NF(a.mm)} dan ${NF(b.mm)} per mm.</p>` + hasil(ok, ok ? `Pilihan kita lebih hemat ${des((1 - b.c / a.c) * 100)}% per km` : 'Pilihan kita belum lebih hemat', `Titik impasnya ${NF(im)} km atau jam. Ini proyeksi. Ukur lagi bulan depan.`);
+  }),
+  tcooli: kalkulator('tcooli', [
+    ['Oli sekarang', [['ha', 'Harga per drum', '8.000.000', 'Rp'], ['la', 'Isi drum', '200', 'liter'], ['ia', 'Interval ganti', '250', 'jam']]],
+    ['Oli pilihan kita', [['hb', 'Harga per drum', '10.400.000', 'Rp'], ['lb', 'Isi drum', '208', 'liter'], ['ib', 'Interval ganti', '350', 'jam, setelah terbukti']]],
+    ['Unit', [['n', 'Jumlah unit', '1', 'unit'], ['c', 'Kapasitas oli', '20', 'liter'], ['j', 'Jam kerja setahun', '6.000', 'jam per unit']]],
+    ['Sekali ganti', [['f', 'Filter', '300.000', 'Rp'], ['u', 'Upah', '100.000', 'Rp, 0 bila gaji tetap'], ['o', 'Orang', '2', 'mekanik'], ['b', 'Lama berhenti', '1', 'jam'], ['r', 'Nilai satu jam', '600.000', 'Rp, dari pelanggan']]]], ['f', 'u', 'b', 'r', 'o'], (v) => {
+    const t = (h, l, i) => { const g = v.j / i, sekali = h / l * v.c + v.f + v.u + v.b * v.r; return { g, sekali, oli: h / l * v.c * g * v.n, f: v.f * g * v.n, u: v.u * g * v.n, b: v.b * v.r * g * v.n, t: sekali * g * v.n }; };
+    const a = t(v.ha, v.la, v.ia), b = t(v.hb, v.lb, v.ib), d = a.t - b.t, dg = (a.g - b.g) * v.n, ok = d > 0, B = (l, k) => `<tr><th scope="row">${l}</th><td>${RP(a[k])}</td><td>${RP(b[k])}</td></tr>`;
+    return baris([['Sekarang', a.t, RP(a.t)], ['Pilihan kita', b.t, RP(b.t)]]) + `<div class="tw"><table><thead><tr><th scope="col">Setahun</th><th scope="col">Sekarang</th><th scope="col">Pilihan kita</th></tr></thead><tbody><tr><th scope="row">Ganti per unit</th><td>${des(a.g)} kali</td><td>${des(b.g)} kali</td></tr>${B('Oli', 'oli')}${B('Filter', 'f')}${B('Upah', 'u')}${B('Berhenti', 'b')}</tbody></table></div>` + hasil(ok, ok ? `Hemat ${RP(d)} setahun` : d ? `Lebih mahal ${RP(-d)} setahun` : 'Biayanya sama', `Titik impas interval: ${Math.ceil(b.sekali / (a.sekali / v.ia) - 1e-9).toLocaleString('id-ID')} jam. ${ok ? 'Berlaku setelah interval terbukti lewat analisa oli.' : 'Jangan dipaksakan. Tawarkan bila interval bisa dibuktikan lebih panjang.'}`) + (dg > 0 ? `<p>Jam kerja mekanik berkurang <b>${des(dg * v.o * v.b)}</b> jam. Oli bekas berkurang <b>${NF(dg * v.c)}</b> liter.</p>` : '');
+  }),
+  balik: kalkulator('balik', [['Biaya', [['m', 'Biaya tambahan', '40.000.000', 'Rp']]], ['Hasil', [['h', 'Hemat per bulan', '5.000.000', 'Rp']]], ['Jangka', [['t', 'Lama dihitung', '12', 'bulan']]]], [], (v) => {
+    const bl = v.m / v.h, bersih = v.h * v.t - v.m;
+    return `<p class="besar"><b>${des(bl)}</b><span>bulan sampai balik modal</span></p>` + hasil(bersih > 0, bersih > 0 ? `Untung bersih ${RP(bersih)} dalam ${des(v.t)} bulan` : bersih ? `Masih kurang ${RP(-bersih)} dalam ${des(v.t)} bulan` : 'Tepat balik modal', `ROI ${des(bersih / v.m * 100)}% untuk jangka itu.`);
+  }),
+  diskon: kalkulator('diskon', [['Harga', [['m', 'Margin', '20', '% dari harga']]], ['Permintaan', [['d', 'Diskon diminta', '5', '%']]]], ['d'], (v) => {
+    if (v.m >= 100) return '<p>Margin harus di bawah 100%.</p>'; if (v.d >= v.m) return hasil(false, 'Tidak ada laba tersisa', 'Diskon sebesar ini menghabiskan seluruh margin.');
+    return baris([['Laba sebelum', v.m, `${des(v.m)}% dari harga awal`], ['Laba sesudah', v.m - v.d, `${des(v.m - v.d)}% dari harga awal`]]) + hasil(!v.d, v.d ? `Laba per barang turun ${des(v.d / v.m * 100)}%` : 'Tanpa diskon, laba utuh', v.d ? `Volume harus naik ${des((v.m / (v.m - v.d) - 1) * 100)}% supaya laba kembali sama.` : 'Coba isi angka diskonnya.');
+  }),
+};
+
 const A = {
+  ...KALK,
   kode: { awal: '265/75R16LT', html: (v) => `<label for="s2">Ketik kode di dinding ban</label><input class="f" id="s2" data-ali="kode" autocomplete="off" autocapitalize="characters" value="${v}"><div class="chip">${['195/55R16 87V', '10.00-20 16PR', '11R22.5 148/145K', '265/65R17 112S'].map((x) => `<button type="button" data-al="kode:${x}">${x}</button>`).join('')}</div><div class="ko" aria-live="polite"></div>`, isi(e, v) { const r = ukuran(v); e.querySelector('.ko').innerHTML = r ? `<div class="uz">${r.bagian.map(([a, b, c]) => `<div><b>${a}</b><span>${b}</span><small>${c}</small></div>`).join('')}</div><p><a href="#ban/${encodeURIComponent(v)}">${cocokUkuran(r.kunci).length} ban kita di ukuran ini</a></p>` : '<p>Kode belum dikenali. Contoh: 195/55R16 atau 10.00-20 16PR.</p>'; } },
   angin: { awal: '70', html: (v) => `<div class="ko" aria-live="polite"></div><label for="sa">Geser tekanan anginnya</label><input id="sa" type="range" min="60" max="140" step="2" value="${v}" data-ali="angin"><div class="rg"><span>Kurang</span><span>Anjuran</span><span>Lebih</span></div>`, isi(e, v) { const [t, s, c] = teksAngin(+v); e.querySelector('.ko').innerHTML = `${banAngin(+v)}<p class="hs2 ${c}"><b>${t}, ${v}% dari anjuran</b>${s}</p>`; } },
   pola: { awal: 'aspal', html: (v) => pil('pola', Object.entries(MEDAN).map(([k, x]) => [k, x[0]]), v, 'Medan') + '<div class="ko du" aria-live="polite"></div>', isi(e, v) { const [, p, y, n, id] = MEDAN[v], q = produk(id); e.querySelector('.ko').innerHTML = `${telapak(p)}<div><h3>${POLA[p][0]}</h3><p>${y}</p><p><b>Batasnya.</b> ${n}</p><p><a href="#produk/${id}">Contoh kita: ${q.nama}</a></p></div>`; } },

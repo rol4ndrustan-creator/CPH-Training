@@ -41,4 +41,9 @@ export default {
 'soft1-3': { s: 'm:loader', i: 'v-wa', w: [['Alasan', 'dari unit pelanggan'], ['2 pilihan', 'satu utama, satu cadangan'], ['Uji 2 unit', 'untuk mengecilkan risiko']], x: ['Upselling dan Cross-Selling'] },
 'soft1-4': { s: 'm:coach', i: 'v-hinobus', w: [['Dengarkan', 'tanpa memotong'], ['Akui', 'dampaknya dulu'], ['Jam pasti', 'untuk kabar berikutnya']], x: ['Lima Ukuran Pelayanan'] },
 'soft1-5': { s: 'm:dump', i: 'v-howo', w: [['Penting', 'dikerjakan sebelum mendesak'], ['Hari ke-3', 'kirim jawaban atau penawaran'], ['5 mengapa', 'sampai ketemu akarnya']], x: ['Minggu Kerja yang Masuk Akal'] },
+'tco1-1': { s: 'm:excavator', i: 'v-pc200', w: [['TCO', 'harga ditambah semua biaya memakai'], ['Harga ÷ km', 'biaya ban per kilometer'], ['Jam ÷ interval', 'jumlah ganti oli setahun']], x: ['Siapa Peduli Angka yang Mana'] },
+'tco1-2': { s: 'tire:radial', i: 'p-ah30', w: [['Km per mm', 'jarak dibagi telapak terpakai'], ['Titik impas', 'harga kita dibagi biaya per km lama'], ['Ikut dihitung', 'ban yang pecah sebelum habis']], x: ['Alat Berat Memakai Jam'] },
+'tco1-3': { s: 'lube:engine', i: 'p-mobil-delvac-modern-15w-40-super-defense', w: [['4 biaya', 'oli, filter, tenaga kerja, berhenti'], ['Interval', 'harus terbukti laboratorium'], ['Interval sama', 'oli mahal tidak menang']], x: ['Susunan Lembar TCO CPH'] },
+'tco1-4': { s: 'm:dump', i: 'v-howo', w: [['8 bulan', 'Rp40 juta dibagi Rp5 juta'], ['Seperempat', 'laba hilang: diskon 5%, margin 20%'], ['Angka dia', 'nilai jam berhenti dari pelanggan']], x: ['Kenapa Diskon Kecil Terasa Besar'] },
+'tco1-5': { s: 'm:truck', i: 'v-giga', w: [['1 halaman', 'dengan satu angka utama'], ['3 skenario', 'termasuk yang rugi'], ['2 unit', 'untuk uji berdampingan']], x: ['Rancang Uji yang Adil'] },
 };

@@ -14,13 +14,17 @@ Halaman masuk hanya menahan pengunjung biasa: berkas isi dan repositori ini teta
 | `content/katalog.json` | Daftar produk: ukuran, spesifikasi, fitur |
 | `content/pelumas-info.js`, `ban-info.js` | Manfaat, kenapa cocok, cara menawarkan, keberatan, batas pakai |
 | `content/unit.js` | Unit pelanggan dan pelumas per titik |
-| `content/skenario.js` | Percakapan contoh, kasus lapangan, cara pakai |
+| `content/jalur.js` | Tiga jalur belajar, tujuan tiap modul, dan batas lulus tes |
+| `content/buku.js` | Buku Materi: lima halaman bergambar per modul. Gambar garisnya di `content/_gambar.js` |
+| `content/skenario.js`, `skenario-lapangan.js` | Percakapan contoh, kasus lapangan, cara pakai. `C` adalah catatan pelatih. Tokohnya rekaan |
+| `content/simulasi.js` | Latihan percakapan: tiga pilihan per langkah dengan nilai 0, 1, atau 2 |
 | `content/kabar.json` | Kabar pasar. Aturan memperbaruinya di `content/KABAR.md` |
 | `content/pasar.js` | Pasar Sulawesi: kendaraan per provinsi, daftar mobil, wawasan B2B dan B2C |
 | `content/mobil.js` | Mobil per varian: ban, oli, transmisi, aki, dan sumbernya |
 | `content/aki-info.js`, `ban-mobil.js` | Produk aki, kode aki, ban Hankook dan Laufenn untuk mobil |
-| `content/hafal.js` | Model 3D, tiga hal wajib hafal, dan bagian yang dilipat untuk tiap hari |
-| `app/alat.js` | Alat interaktif di dalam materi: tekanan, pola, bekas aus, posisi ban, beban, jenis mobil listrik |
+| `content/hafal.js` | Model 3D, tiga hal wajib hafal, dan bagian yang dilipat untuk tiap pelajaran |
+| `app/belajar.js` | Alur belajar: beranda, halaman modul, buku, tes akhir, latihan, dan progres |
+| `app/alat.js` | Alat interaktif di dalam materi: kalkulator TCO, umur ban, balik modal, diskon, tekanan, pola, bekas aus, posisi ban, beban, jenis mobil listrik |
 | `app/soal.js` | Lima soal hari ini: diacak per perangkat dari semua blok `uji` di modul. Soal yang salah muncul lagi setelah 1, 3, 7, 14, lalu 30 hari. Modul baru ikut otomatis |
 | `app/` | Tampilan, pencarian, dan model 3D |
 
@@ -30,6 +34,7 @@ Halaman masuk hanya menahan pengunjung biasa: berkas isi dan repositori ini teta
 2. Daftarkan di `content/divisi/index.js`.
 3. Isi `content/hafal.js` untuk tiap hari.
 4. Taruh foto `.webp` di `assets/img/`.
+5. Tambahkan tujuan dan urutannya di `content/jalur.js`. Lima halaman di `content/buku.js` boleh menyusul.
 
 Beranda, navigasi hari, kuis, dan pencarian ikut terisi. Satu hari berisi blok `[judul, html, jenis]`. Jenis: `K` inti, `S` kata ke pelanggan, `R` pengulangan. Fungsi `tb`, `ul`, `qa`, `foto`, `d3`, `lat`, `prod`, `uji`, `alat`, `btg` (diagram batang), dan `langkah` ada di `content/_bantu.js`. `id` modul berbentuk huruf lalu angka, misalnya `filter1`.
 

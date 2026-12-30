@@ -1,0 +1,118 @@
+// Alur belajar: jalur, halaman modul, buku materi, tes akhir, latihan percakapan, dan progres.
+import { DIVISI, MODUL, SKENARIO, KASUS, MOBIL, PRODUK, CARA } from './data.js';
+import { JALUR, TUJUAN, LULUS, SOALTES } from '../content/jalur.js';
+import BUKU from '../content/buku.js';
+import SIM from '../content/simulasi.js';
+import HAFAL from '../content/hafal.js';
+import { BANK, soal, acak } from './soal.js';
+import { ik } from './ikon.js';
+
+export default function belajar({ M, $, esc, img, baca, simpan, warna, S5, selesai }) {
+  const kecil = (t) => t[0].toLowerCase() + t.slice(1);
+  const mod = (id) => MODUL.find((m) => m.id === id), adaBuku = (id) => BUKU[id]?.length;
+  const tes = () => baca('cphTes', {}), sim = () => baca('cphSim', {}), jalur = () => { const j = baca('cphJalur', null); return Object.hasOwn(JALUR, j) ? j : null; };
+  const hariOk = (m) => m.hari.filter((_, i) => selesai()[`${m.id}-${i + 1}`]).length;
+  const lulus = (m) => (tes()[m.id]?.n || 0) >= LULUS, tuntas = (m) => hariOk(m) === m.hari.length && lulus(m);
+  const pelajaran = (m) => { const i = m.hari.findIndex((_, j) => !selesai()[`${m.id}-${j + 1}`]); return i < 0 ? null : { h: `${m.id}-${i + 1}`, m, i, d: m.hari[i] }; };
+  // Tugas berikutnya: lanjutkan modul yang terakhir dibuka bila ada di jalur, kalau tidak ikuti urutan jalur.
+  const tugas = (j) => {
+    const a = baca('cphAkhir', '').split('-')[0], urut = JALUR[j].m, ids = urut.includes(a) && !tuntas(mod(a)) && hariOk(mod(a)) ? [a, ...urut] : urut, m = ids.map(mod).find((x) => !tuntas(x));
+    return m && (pelajaran(m) || { m, tes: 1, h: 'tes/' + m.id });
+  };
+  const simModul = (id) => { const p = SIM.filter((s) => s.m.split('-')[0] === id); return p.length ? p : SIM.filter((s) => s.m.split('-')[0].slice(0, -1) === id.slice(0, -1)); }, bintang = (s) => { const n = sim()[s.id]; return n === undefined ? '' : `<span class="nil">${n}%</span>`; };
+  const kartuSim = (s) => `<a class="ksm" href="#simulasi/${s.id}">${img(s.img)}<span><b>${s.t}</b><small>${s.o}, ${kecil(s.j)}</small></span>${bintang(s)}</a>`;
+  const titik = (m) => `<span class="ttk6" role="img" aria-label="${hariOk(m)} dari ${m.hari.length} pelajaran selesai, tes ${lulus(m) ? 'lulus' : 'belum lulus'}">${m.hari.map((_, i) => `<i class="${selesai()[`${m.id}-${i + 1}`] ? 'ok' : ''}"></i>`).join('')}<i class="ts${lulus(m) ? ' ok' : ''}"></i></span>`;
+  const status = (m) => tuntas(m) ? 'Lulus' : hariOk(m) === m.hari.length ? 'Tinggal tes akhir' : hariOk(m) || tes()[m.id] ? `${hariOk(m)} dari ${m.hari.length} pelajaran` : 'Belum dimulai';
+  const pilihJalur = (judul) => `<div class="pjl"><h1>${judul}</h1><p class="ld">Pilihan ini hanya menentukan urutan. Semua modul tetap terbuka dan jalurnya bisa diganti kapan saja.</p><div class="pj3">${Object.entries(JALUR).map(([k, j]) => `<button type="button" data-jl="${k}"${jalur() === k ? ' aria-current="true"' : ''}>${img(j.img)}<b>${j.t}</b><span>${j.s}</span><small>${j.m.length} modul, ${j.m.length * 5} pelajaran, sekitar 15 menit per pelajaran</small></button>`).join('')}</div></div>`;
+
+  // ---------- Tes akhir: 10 dari 15 soal modul, tanpa jawaban di tengah jalan
+  let T = null;
+  const mulaiTes = (id) => { T = { id, q: acak(BANK.filter((q) => q.m.id === id)).slice(0, SOALTES).map((q) => ({ id: q.id, o: acak(q.o.map((_, i) => i)) })), j: [] }; };
+  function halTes(m) {
+    const k = T.j.length, n = T.q.length;
+    if (k < n) {
+      const q = soal(T.q[k].id);
+      M.innerHTML = `<div class="w pg soal tes" style="${warna(m.d)}"><div class="sqh"><h1>Tes Akhir ${m.t}</h1><span>Soal ${k + 1} dari ${n}</span><span class="pgs in" aria-hidden="true"><i style="--w:${k / n * 100}%"></i></span></div><div class="ts1"><h2 tabindex="-1">${q.t}</h2><div class="sqo">${T.q[k].o.map((i) => `<button type="button" data-ts="${i}">${q.o[i]}</button>`).join('')}</div><p class="fine">Jawabannya dibahas setelah soal terakhir.</p></div></div>`; return;
+    }
+    const q = T.q.map((x) => soal(x.id)), ok = q.map((x, i) => T.j[i] === x.a), v = ok.filter(Boolean).length, lls = v >= LULUS, salah = q.filter((_, i) => !ok[i]), ul = [...new Set(salah.map((x) => x.h))].sort();
+    const L = jalur() && tugas(jalur()), lain = L && L.m !== m ? L : null, kurang = m.hari.length - hariOk(m);
+    M.innerHTML = `<div class="w pg soal tes" style="${warna(m.d)}"><div class="sqh"><h1>Tes Akhir ${m.t}</h1></div><div class="hsl"><section class="skr"><div class="cin" style="--v:${v / n * 100}" role="img" aria-label="${v} dari ${n} benar"><b>${v}<small>dari ${n}</small></b></div><h2 tabindex="-1">${lls ? 'Lulus' : 'Belum Lulus'}</h2><p>${lls ? (kurang ? `Tes sudah lulus. Masih ada ${kurang} pelajaran yang belum diselesaikan di modul ini.` : 'Modul ini selesai. Soal yang salah tetap muncul lagi di latihan harian.') : `Batas lulus ${LULUS} dari ${n}. Ulangi pelajaran di samping, lalu coba lagi. Soalnya diacak lagi.`}</p><p class="sqa">${lls ? (lain ? `<a class="nx" href="#${lain.h}">Lanjut: ${lain.m.t}</a>` : '<a class="nx" href="#home">Kembali ke Belajar</a>') : `<a class="nx" href="#${ul[0]}">Ulangi pelajaran</a>`}<button type="button" data-tu>Ambil tes lagi</button></p></section><section class="slh">${salah.length ? `<h2>Yang Perlu Diulang</h2><p>${ul.map((h) => { const [, i] = h.split('-'); return `<a href="#${h}">Pelajaran ${i}: ${m.hari[i - 1].t}</a>`; }).join(', ')}</p><ul>${salah.map((x) => `<li><b>${x.t}</b><span>${x.o[x.a]}</span><p>${x.w}</p></li>`).join('')}</ul>` : '<h2>Semua Benar</h2><p>Tidak ada yang perlu diulang.</p>'}</section></div></div>`;
+  }
+
+  // ---------- Simulasi percakapan
+  let P = null;
+  function halSim() {
+    const { s, j, u } = P, k = j.length, n = s.l.length, hati = 40 + j.reduce((a, x) => a + [-15, 3, 15][x[1]], 0), nilai = j.reduce((a, x) => a + x[1], 0);
+    const riwayat = s.l.slice(0, k).map((l, i) => `<li class="P"><b>${s.o}</b><p>${l[0]}</p></li><li class="S"><b>Anda</b><p>${j[i][0]}</p></li><li class="P rx"><b>${s.o}</b><p>${j[i][2]}</p></li><li class="C v${j[i][1]}"><b>${['Sebaiknya dihindari', 'Cukup, bisa lebih baik', 'Tepat'][j[i][1]]}</b><p>${j[i][3]}</p></li>`);
+    const pct = Math.round(nilai / (2 * n) * 100), habis = k === n, lemah = s.l.map((l, i) => [l, j[i]]).filter((x) => x[1] && x[1][1] < 2);
+    M.innerHTML = `<div class="w pg smp"><div class="smk">${img(s.img)}<h1><a href="#latihan">Latihan Jual</a>${s.t}</h1><p><b>${s.o}</b>, ${kecil(s.j)}</p><p>${s.s}</p><div class="hti"><span>Kepercayaan pelanggan</span><i class="${hati < 35 ? 'k' : hati > 60 ? 'y' : ''}" style="--w:${Math.max(6, Math.min(100, hati))}%"></i></div><p class="fine">Tokoh rekaan untuk latihan.</p></div><div class="smd"><ol class="dg" aria-live="polite">${riwayat.join('')}${habis ? '' : `<li class="P" id="kini"><b>${s.o}</b><p>${s.l[k][0]}</p></li>`}</ol>${habis ? `<section class="smh" id="kini"><h2 tabindex="-1">${pct > 84 ? 'Percakapan yang Kuat' : pct > 54 ? 'Hampir, Ada yang Bisa Diperbaiki' : 'Coba Sekali Lagi'}</h2><p>Nilai <b>${pct}%</b>${lemah.length ? '' : '. Semua jawaban tepat.'}</p>${lemah.length ? `<h3>Jawaban yang Lebih Tepat</h3><ul>${lemah.map(([l]) => `<li><span>${l[0]}</span><b>${l[1].find((x) => x[1] === 2)[0]}</b></li>`).join('')}</ul>` : ''}<p class="sqa"><button type="button" class="nx" data-smu>Ulangi percakapan</button><a href="#latihan">Pilih latihan lain</a><a href="#${s.m}">Buka materinya</a></p></section>` : `<div class="smo" role="group" aria-label="Pilih jawaban Anda"><h2>Apa Jawaban Anda?</h2>${u[k].map((i) => `<button type="button" data-sm="${i}">${s.l[k][1][i][0]}</button>`).join('')}</div>`}</div></div>`;
+  }
+  const mulaiSim = (s) => { P = { s, j: [], u: s.l.map((l) => acak(l[1].map((_, i) => i))) }; };
+
+  const V = {
+    home() {
+      const j = jalur(); if (!j) { M.innerHTML = `<div class="w pg">${pilihJalur('Anda Lebih Sering Menjual ke Siapa?')}</div>`; return; }
+      const J = JALUR[j], L = tugas(j), ms = J.m.map(mod), n = ms.filter(tuntas).length, H = HAFAL[L && !L.tes ? L.h : `${(L?.m || ms[0]).id}-1`], lain = MODUL.filter((m) => !J.m.includes(m.id)), sm = (L && simModul(L.m.id)[0]) || SIM.find((s) => !(sim()[s.id] > 84)) || SIM[0], d = (L?.m || ms[0]).d;
+      M.innerHTML = `<section class="w hero hr2"><div class="ht"><h1>Hari Ini</h1><p class="jlr">Jalur ${J.t}. <button type="button" data-gj>Ganti jalur</button></p>
+${L ? `<a class="lj" href="#${L.h}" style="${warna(L.m.d)}"><span class="lj1">${L.tes ? 'Tes akhir modul' : 'Pelajaran berikutnya'}</span><b>${L.tes ? L.m.t : L.d.t}</b><small>${L.tes ? `${SOALTES} soal, lulus dengan ${LULUS} benar.` : `${L.m.t}, pelajaran ${L.i + 1} dari ${L.m.hari.length}. Sekitar 15 menit.`}</small><i class="bul">${ik('lanjut')}</i></a>` : '<div class="lj" style="--c:var(--ok);--on:#fff"><span class="lj1">Jalur selesai</span><b>Semua Modul Lulus</b><small>Jaga ingatan dengan lima soal setiap hari, atau pilih jalur lain.</small></div>'}${S5.kartu()}<a class="lj lj3" href="#simulasi/${sm.id}"><span class="lj1">Latihan percakapan</span><b>${sm.t}</b><small>Pilih jawaban Anda, lihat reaksi ${sm.o}. Sekitar 3 menit.</small><i class="bul">${ik('skenario')}</i></a></div>
+<div class="sorot" style="${warna(d)}"><div class="v3 hv" data-scene="${H.s}"${H.sel ? ` data-sel="${H.sel}"` : ''}>${img(H.i)}</div></div></section>
+<section class="w sec"><div class="sh"><h2>Jalur Anda</h2><span>${n} dari ${ms.length} modul lulus</span></div><ol class="jlu">${ms.map((m, i) => `<li class="${tuntas(m) ? 'ok' : L?.m === m ? 'kini' : ''}" style="${warna(m.d)}"><a href="#modul/${m.id}"><i class="no">${tuntas(m) ? ik('cek') : i + 1}</i><span class="mf">${img(m.img)}</span><span class="jt"><b>${m.t}</b><small>${status(m)}</small>${titik(m)}</span></a></li>`).join('')}</ol>${lain.length ? `<p class="lnm"><b>Modul lain:</b> ${lain.map((m) => m.hari[0].b ? `<a href="#modul/${m.id}">${m.t}</a>` : `<a href="#${m.id}-1">${m.t}</a>`).join(' ')}</p>` : ''}</section>`;
+    },
+    modul(id) {
+      const m = mod(id); if (!m || !m.hari[0].b) { V.home(); return; }
+      const L = pelajaran(m), t = tes()[m.id], sm = simModul(m.id), sk = SKENARIO.filter((s) => s.m?.split('-')[0] === m.id);
+      M.innerHTML = `<div class="w pg mdl" style="${warna(m.d)}"><header class="mdh"><div><p class="kt"><a href="#home">Belajar</a></p><h1>${m.t}</h1><p class="ld">${m.s}</p><h2>Setelah Modul Ini Anda Bisa</h2><ul class="tj">${TUJUAN[m.id].map((x) => `<li>${ik('cek')}${x}</li>`).join('')}</ul><a class="nx" href="#${L ? L.h : 'tes/' + m.id}">${L ? `${hariOk(m) ? 'Lanjutkan' : 'Mulai'}: ${L.d.t}` : lulus(m) ? 'Ulangi tes akhir' : 'Ambil tes akhir'}${ik('lanjut')}</a></div><div class="v3" data-scene="${HAFAL[m.id + '-1'].s}">${img(HAFAL[m.id + '-1'].i)}</div></header>
+<div class="md2"><section><h2>Pelajaran</h2><ol class="pll">${m.hari.map((h, i) => { const ok = selesai()[`${m.id}-${i + 1}`]; return `<li><a href="#${m.id}-${i + 1}"${ok ? ' class="ok"' : ''}><i>${ok ? ik('cek') : i + 1}</i><span><b>${h.t}</b><small>${h.s}</small></span></a></li>`; }).join('')}<li><a class="tsa${lulus(m) ? ' ok' : ''}" href="#tes/${m.id}"><i>${lulus(m) ? ik('cek') : ik('uji')}</i><span><b>Tes Akhir</b><small>${t ? `Nilai terbaik ${t.n} dari ${SOALTES}. ` : ''}Lulus dengan ${LULUS} benar.</small></span></a></li></ol></section>
+<section>${adaBuku(m.id) ? `<h2>Buku Materi</h2><p class="fine">Penjelasan lebih lengkap dengan gambar, satu topik per halaman.</p><ol class="bkl">${BUKU[m.id].map((b, i) => `<li><a href="#buku/${m.id}/${i + 1}"><i>${i + 1}</i>${b.t}</a></li>`).join('')}</ol>` : ''}</section>
+<section><h2>Latihan Percakapan</h2>${sm.length ? `<div class="sml">${sm.map(kartuSim).join('')}</div>` : ''}<ul class="skl">${sk.map((s) => `<li><a href="#skenario/${s.id}">${s.t}</a></li>`).join('')}</ul></section></div></div>`;
+    },
+    buku(id, i) {
+      const m = mod(id), B = BUKU[id]; if (!m || !B) { V.home(); return; }
+      const k = Math.min(Math.max((+i || 1) - 1, 0), B.length - 1), b = B[k];
+      M.innerHTML = `<div class="w pg buk" style="${warna(m.d)}"><div class="bkh"><p class="kt"><a href="#modul/${id}">${m.t}</a><span>Buku Materi, halaman ${k + 1} dari ${B.length}</span></p><nav aria-label="Halaman buku">${B.map((x, j) => `<a href="#buku/${id}/${j + 1}"${j === k ? ' aria-current="page"' : ''} aria-label="Halaman ${j + 1}: ${x.t}">${j + 1}</a>`).join('')}</nav></div>
+<article class="bka"><div class="bkg">${b.g}</div><div class="bkp"><h1>${b.t}</h1><p class="i2">${b.l}</p>${b.p}</div><section class="say"><h2>${ik('say')}Di Lapangan</h2><p>${b.f}</p></section><section class="cdr"><h2>${ik('tanya')}Cek Diri</h2><p><b>${b.c[0]}</b></p><details><summary>Lihat jawaban</summary><p>${b.c[1]}</p></details></section></article>
+<div class="lgk">${k ? `<a href="#buku/${id}/${k}">Sebelumnya</a>` : `<a href="#modul/${id}">Ke modul</a>`}${k < B.length - 1 ? `<a class="nx" href="#buku/${id}/${k + 2}">${B[k + 1].t}${ik('lanjut')}</a>` : `<a class="nx" href="#modul/${id}">Selesai, kembali ke modul${ik('lanjut')}</a>`}</div></div>`;
+    },
+    tes(id) { const m = mod(id); if (!m || !m.hari[0].b) { V.home(); return; } if (T?.id !== id || T.j.length === T.q.length) mulaiTes(id); halTes(m); },
+    latihan() {
+      const G = [...new Set(SKENARIO.map((s) => s.g))], S = sim(), n = SIM.filter((s) => s.id in S).length;
+      M.innerHTML = `<div class="w pg"><h1>Latihan Jual</h1><p class="ld">Pilih jawaban Anda dan lihat reaksi pelanggannya, atau baca contoh percakapan lengkap sebelum berkunjung.</p><div class="sh"><h2>Hadapi Pelanggan</h2><span>${n} dari ${SIM.length} dicoba</span></div><div class="smg">${SIM.map((s) => `<a href="#simulasi/${s.id}"><span class="jf">${img(s.img)}${bintang(s)}</span><span class="jt"><h3>${s.t}</h3><p>${s.o}, ${kecil(s.j)}</p></span></a>`).join('')}</div>
+<div class="sh"><h2>Baca Contoh Percakapan</h2><span>${SKENARIO.length} percakapan, ${KASUS.length} kasus lapangan CPH</span></div><div class="skg">${G.map((g) => `<details${innerWidth > 760 ? ' open' : ''}><summary><h3>${g}</h3></summary><ul>${SKENARIO.filter((s) => s.g === g).map((s) => `<li><a href="#skenario/${s.id}">${s.t}</a></li>`).join('')}</ul></details>`).join('')}<details open><summary><h3>Kasus lapangan CPH</h3></summary><ul>${KASUS.map((s) => `<li><a href="#skenario/${s.id}">${s.t}</a></li>`).join('')}</ul></details></div></div>`;
+    },
+    simulasi(id) { const s = SIM.find((x) => x.id === id); if (!s) { V.latihan(); return; } if (P?.s !== s || P.j.length === s.l.length) mulaiSim(s); halSim(); },
+    cari() {
+      const jawab = [['mobil', 'v-avanza', 'Pelanggan menyebut mobilnya', `${MOBIL.length} mobil: ukuran ban, oli, matik, dan aki.`], ['ban', 'd-ban-1000r20', 'Pelanggan menyebut ukuran ban', 'Baca kodenya, lalu lihat ban kita yang cocok.'], ['aki', 'p-aki3d', 'Akinya tekor atau minta ganti', 'Baca kode di label, lalu pilih yang cocok.'], ['unit', 'v-pc200', 'Pelanggan menyebut truk atau alat berat', 'Lihat oli dan grease per titik.'], ['hitung', 'f-tyre-tread-depth', 'Pelanggan bilang mahal', 'Hitung TCO, biaya per km, dan balik modal.'], ['skenario', 's-makassar-tire-aisle', 'Pelanggan keberatan atau mengeluh', `${SKENARIO.length} contoh percakapan.`], ['produk', 'p-mobil-delvac-modern-15w-40-super-defense', 'Pelanggan menanyakan produk', `${PRODUK.length} produk dengan manfaat dan cara menawarkannya.`], ['cara', 's-kendari-tire-racks', 'Ingin dipakai bersama pelanggan', `${CARA.length} ide memakai situs ini saat kunjungan.`]];
+      M.innerHTML = `<div class="w pg crj"><h1>Cari Jawaban</h1><p class="ld">Untuk saat Anda berdiri di depan pelanggan.</p><form class="hc" id="hc"><label for="hq">Mobil, ukuran ban, aki, unit, atau keluhan</label><div><input id="hq" type="search" autocomplete="off" placeholder="Contoh: 10.00-20 atau excavator"><button>${ik('cari')}Cari</button></div></form><p class="eg">${['Avanza', '15W-40', 'NS40ZL', 'excavator', 'ban cepat aus', 'mahal'].map((x) => `<button type="button" data-q="${x}">${x}</button>`).join('')}</p><div class="jw rata">${jawab.map(([h, i, t, s]) => `<a href="#${h}"><span class="jf">${img(i)}</span><span class="jt"><h2>${t}</h2><p>${s}</p></span></a>`).join('')}</div></div>`;
+    },
+    progres() {
+      const isi = MODUL.filter((m) => m.hari[0].b), n = isi.reduce((a, m) => a + hariOk(m), 0), tot = isi.reduce((a, m) => a + m.hari.length, 0), S = sim(), c = baca('cphSoal', {}), lemah = Object.entries(c?.s || {}).filter(([k, v]) => v?.[0] === 0 && soal(k)).map(([k]) => soal(k));
+      const per = [...lemah.reduce((a, q) => a.set(q.h, (a.get(q.h) || 0) + 1), new Map())].sort((a, b) => b[1] - a[1]).slice(0, 6), j = jalur();
+      M.innerHTML = `<div class="w pg prg"><h1>Progres Saya</h1><p class="ld">Tersimpan di perangkat ini saja. Kalau ganti HP atau menghapus data browser, catatannya mulai dari awal.</p><dl class="agk"><div><dt>Pelajaran selesai</dt><dd>${n}<small>dari ${tot}</small></dd></div><div><dt>Tes lulus</dt><dd>${isi.filter(lulus).length}<small>dari ${isi.length}</small></dd></div><div><dt>Percakapan dicoba</dt><dd>${SIM.filter((s) => s.id in S).length}<small>dari ${SIM.length}</small></dd></div><div><dt>Latihan harian</dt><dd>${S5.runtun()}<small>hari berturut-turut</small></dd></div></dl>
+<div class="pr2"><section><h2>Per Modul</h2><div class="tw"><table><thead><tr><th scope="col">Modul</th><th scope="col">Pelajaran</th><th scope="col">Tes akhir</th></tr></thead><tbody>${isi.map((m) => `<tr style="${warna(m.d)}"><th scope="row"><a href="#modul/${m.id}">${m.t}</a></th><td>${titik(m)}</td><td>${tes()[m.id] ? `${tes()[m.id].n} dari ${SOALTES}${lulus(m) ? ', lulus' : ''}` : 'Belum'}</td></tr>`).join('')}</tbody></table></div></section>
+<section><h2>Perlu Diulang</h2>${per.length ? `<ul class="ulh">${per.map(([h, x]) => { const [id, i] = h.split('-'), m = mod(id); return `<li><a href="#${h}"><b>${m.hari[i - 1].t}</b><small>${m.t}, ${x} soal pernah salah dan belum dijawab benar</small></a></li>`; }).join('')}</ul>` : '<p>Belum ada soal yang perlu diulang. Kerjakan lima soal hari ini untuk mengetahuinya.</p>'}<a class="nx" href="#soal">Lima soal hari ini</a></section></div>${j ? `<p class="jlr">Jalur ${JALUR[j].t}. <button type="button" data-gj>Ganti jalur</button></p>` : ''}</div>`;
+    },
+  };
+  const fokus = (s) => { const e = $(s); e?.focus({ preventScroll: true }); };
+  return {
+    V,
+    // Mengembalikan true bila klik sudah ditangani.
+    klik(f) {
+      let b;
+      if ((b = f('[data-jl]'))) { simpan('cphJalur', b.dataset.jl); if (location.hash && location.hash !== '#home') location.hash = 'home'; else dispatchEvent(new Event('hashchange')); return true; }
+      if (f('[data-gj]')) { M.innerHTML = `<div class="w pg">${pilihJalur('Pilih Jalur Belajar')}</div>`; scrollTo(0, 0); return true; }
+      if ((b = f('[data-ts]'))) {
+        const q = soal(T.q[T.j.length].id), a = +b.dataset.ts; T.j.push(a); S5.dariMateri(q.h, q.t, a === q.a);
+        if (T.j.length === T.q.length) { const v = T.q.filter((x, i) => soal(x.id).a === T.j[i]).length, c = tes(); c[T.id] = { n: Math.max(v, c[T.id]?.n || 0), t: Date.now() }; simpan('cphTes', c); }
+        M.className = 'diam'; halTes(mod(T.id)); scrollTo(0, 0); fokus('.tes h2'); return true;
+      }
+      if (f('[data-tu]')) { const id = T.id; mulaiTes(id); halTes(mod(id)); scrollTo(0, 0); fokus('.tes h2'); return true; }
+      if ((b = f('[data-sm]'))) {
+        const s = P.s; P.j.push(s.l[P.j.length][1][+b.dataset.sm]);
+        if (P.j.length === s.l.length) { const c = sim(); c[s.id] = Math.max(c[s.id] || 0, Math.round(P.j.reduce((a, x) => a + x[1], 0) / (2 * s.l.length) * 100)); simpan('cphSim', c); }
+        M.className = 'diam'; halSim(); const e = [...M.querySelectorAll('.dg .S')].pop(); e.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); fokus('.smo button, .smh h2'); return true;
+      }
+      if (f('[data-smu]')) { mulaiSim(P.s); halSim(); scrollTo(0, 0); fokus('.smo button'); return true; }
+      return false;
+    },
+  };
+}

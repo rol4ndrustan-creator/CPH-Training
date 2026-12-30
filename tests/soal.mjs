@@ -5,7 +5,7 @@ import { createRequire } from 'module'; import assert from 'assert';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const base = process.env.URL || 'http://localhost:8080/', b = await chromium.launch(); let bad = 0;
 const uji = async (n, f) => { try { await f(); console.log('ok', n); } catch (e) { bad++; console.log('GAGAL', n, e.message.slice(0, 400)); } };
-const masuk = (p, t) => p.addInitScript(([h, t]) => { if (location.protocol !== 'about:') localStorage.setItem('cphMasuk', JSON.stringify({ h, t })); }, [HASH, +new Date(t)]);
+const masuk = (p, t) => p.addInitScript(([h, t]) => { if (location.protocol !== 'about:') { localStorage.setItem('cphMasuk', JSON.stringify({ h, t })); localStorage.setItem('cphJalur', '"b2b"'); } }, [HASH, +new Date(t)]);
 const buka = async (w, h) => { const c = await b.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' }), p = await c.newPage(); p.on('pageerror', (e) => { bad++; console.log('GAGAL', e.message); }); await p.clock.install({ time: new Date('2027-01-04T09:00:00') }); await masuk(p, '2027-01-04T09:00:00'); await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a); }; }); return p; };
 const bagian = process.argv[2], layar = async () => Promise.all([[1440, 900], [768, 1024], [390, 844], [375, 667]].map(([w, h]) => uji(`muat di layar ${w}`, async () => {
   const x = await buka(w, h); await x.goto(base + '#home'); await x.waitForSelector('html.siap');
@@ -29,8 +29,8 @@ await uji('aturan: 300 hari, yang salah kembali, tidak berulang sebelum bank hab
   const r = await p.evaluate(async () => {
     const m = await import(new URL('app/soal.js', document.baseURI).href), e = [];
     const c = m.kosong(null); let h = '2027-01-01'; const lihat = new Set(), set = new Set();
-    for (let i = 0; i < 24; i++) { const s = m.hariIni(c, h); if (s.q.length !== 5 || new Set(s.q).size !== 5) e.push('jumlah ' + h); if (m.hariIni(c, h) !== s) e.push('berubah dalam sehari'); s.q.forEach((q) => { if (lihat.has(q)) e.push('terulang ' + h); lihat.add(q); s.j[q] = 1; m.catat(c, q, true, h); }); set.add(s.q.join()); h = m.geser(h, 1); }
-    if (lihat.size !== m.BANK.length || set.size !== 24) e.push('cakupan ' + lihat.size);
+    for (let i = 0; i < m.BANK.length / 5; i++) { const s = m.hariIni(c, h); if (s.q.length !== 5 || new Set(s.q).size !== 5) e.push('jumlah ' + h); if (m.hariIni(c, h) !== s) e.push('berubah dalam sehari'); s.q.forEach((q) => { if (lihat.has(q)) e.push('terulang ' + h); lihat.add(q); s.j[q] = 1; m.catat(c, q, true, h); }); set.add(s.q.join()); h = m.geser(h, 1); }
+    if (lihat.size !== m.BANK.length || set.size !== m.BANK.length / 5) e.push('cakupan ' + lihat.size);
     for (let i = 0; i < 276; i++) { const s = m.hariIni(c, h); if (new Set(s.q).size !== 5) e.push('jumlah2 ' + h); s.q.forEach((q) => { const ok = Math.random() > .4; s.j[q] = ok ? 1 : 0; m.catat(c, q, ok, h); }); h = m.geser(h, 1); }
     if (Object.keys(c.d).length > 32) e.push('catatan menumpuk');
     const d = m.kosong(null), q = m.BANK[0].id, urut = []; let t = '2027-01-01'; m.catat(d, q, false, t); for (let i = 0; i < 4; i++) { t = d.s[q][1]; urut.push(t); if (i < 1 && !m.pilih(d, t).includes(q)) e.push('yang salah tidak kembali'); m.catat(d, q, true, t); m.catat(d, q, true, t); } urut.push(d.s[q][1]);
@@ -54,7 +54,7 @@ await uji('besok: soal baru, yang salah kembali, hari berturut-turut', async () 
   await ke('home', '2027-01-08T08:00:00'); assert(!/berturut/.test(await p.innerText('.sl5')));
 });
 await uji('lewat tengah malam: jawaban masuk ke hari asalnya', async () => { await ke('soal', '2027-01-09T23:58:00'); for (let i = 0; i < 4; i++) { await jawab(true); await p.click('[data-sn]'); } await p.clock.setSystemTime(new Date('2027-01-10T00:03:00')); await jawab(true); await p.click('[data-sn]'); assert(/5\s*dari 5/.test(await p.innerText('.cin'))); const c = await C(); assert.equal(Object.keys(c.d['2027-01-09'].j).length, 5); });
-await uji('salah di kuis modul muncul besok', async () => { await p.evaluate(() => localStorage.removeItem('cphSoal')); await ke('ban1-1', '2027-02-01T08:00:00'); await p.locator('.q').first().locator(`[data-o]:not([data-o="${await p.locator('.q').first().getAttribute('data-a')}"])`).first().click(); const s = (await C()).s; assert.equal(Object.keys(s).length, 1); assert.deepEqual(Object.values(s)[0], [0, '2027-02-02']); await ke('soal', '2027-02-02T08:00:00'); assert((await C()).d['2027-02-02'].q.includes(Object.keys(s)[0])); });
+await uji('salah di kuis modul muncul besok', async () => { await p.evaluate(() => localStorage.removeItem('cphSoal')); await ke('ban1-1', '2027-02-01T08:00:00'); await p.click('[data-t=u]'); await p.locator('.q').first().locator(`[data-o]:not([data-o="${await p.locator('.q').first().getAttribute('data-a')}"])`).first().click(); const s = (await C()).s; assert.equal(Object.keys(s).length, 1); assert.deepEqual(Object.values(s)[0], [0, '2027-02-02']); await ke('soal', '2027-02-02T08:00:00'); assert((await C()).d['2027-02-02'].q.includes(Object.keys(s)[0])); });
 await uji('catatan rusak atau soal yang dihapus tidak merusak halaman', async () => { await p.evaluate(() => localStorage.setItem('cphSoal', JSON.stringify({ s: { 'hilang-1:x': [0, '2027-01-01'] }, d: { '2027-02-02': { q: ['hilang-1:x', 'a', 'b', 'c', 'd'], j: {} } } }))); await ke('soal'); assert(/Soal 1 dari 5/.test(await p.innerText('.sqh'))); });
 }
 await b.close(); console.log(bad ? bad + ' gagal' : 'Lulus'); process.exit(bad ? 1 : 0);
