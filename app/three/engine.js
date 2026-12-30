@@ -1,7 +1,7 @@
 // Bahan dan cahaya studio untuk model 3D. Diambil dari profil perusahaan CPH, tanpa efek pascaproses agar ringan di HP.
 import * as THREE from 'three';
-export const BG = new THREE.Color('#e9e9e7');
-export const RED = new THREE.Color('#bd1026');
+export const BG = new THREE.Color('#e2f0fd'); // diganti viewer mengikuti warna kotak di CSS
+export const RED = new THREE.Color('#d90f2f');
 
 // Uniforms shared by every patched material.
 export const G = {

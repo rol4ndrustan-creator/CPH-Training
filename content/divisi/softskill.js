@@ -1,5 +1,5 @@
 import { tb, ul, qa, foto, d3, lat, uji, K, S, R } from '../_bantu.js';
-export default { id: 'soft', n: 'Soft Skill', c: '#0d6660', on: '#fff', modul: [
+export default { id: 'soft', n: 'Soft Skill', c: '#0b7285', on: '#fff', t: '#d5f2f6', modul: [
 { id: 'soft1', t: 'Menjual B2B', s: 'Dari kunjungan pertama sampai pelanggan kembali.', img: 's-jakarta-racking-aisle', hari: [
 { t: 'Kenali Pelanggan', s: 'Plant study, inspeksi armada', b: [
 ['Inti Hari Ini', '<p>Kunjungan pertama bertujuan memahami, bukan menawarkan. Datang membawa pertanyaan dan pulang membawa data.</p>', K],

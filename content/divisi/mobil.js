@@ -1,6 +1,7 @@
+import { EV1 } from './_ev1.js';
 import { tb, ul, qa, foto, d3, lat, prod, uji, K, S, R } from '../_bantu.js';
 const ke = (h, t) => `<p><a href="#${h}">${t}</a></p>`;
-export default { id: 'mobil', n: 'Mobil dan EV', c: '#5b3a78', on: '#fff', modul: [
+export default { id: 'mobil', n: 'Mobil dan EV', c: '#0a7a4c', on: '#fff', t: '#d6f4e3', modul: [
 { id: 'mobil1', t: 'Mobil Penumpang dan EV', s: 'Ban, oli, dan aki untuk mobil yang dipakai di Sulawesi.', img: 'v-ev3d', hari: [
 { t: 'Kenali Mobil dan Pembeli', s: 'Mobil di Sulawesi, B2C dan B2B', b: [
 ['Inti Hari Ini', '<p>Nama mobil saja tidak cukup. Tanyakan model, tahun atau generasi, varian, lalu ukuran di dinding ban.</p>', K],
@@ -52,4 +53,5 @@ uji(['Mobil listrik penuh membeli oli mesin?', ['Ya', 'Tidak'], 1, 'Plug-in hybr
 ['Latihan Dialog', lat('mobil-bekas', 'ban-online', 'double-cabin')],
 ['Tugas Lapangan', ul(['Foto lima dinding ban mobil di parkiran pelanggan.', 'Cocokkan dengan halaman Mobil.', 'Laporkan ukuran yang belum ada datanya, terutama Chery Q, Rangga, dan Jaecoo J5.'])],
 uji(['Perusahaan paling menghargai?', ['Tabel jatuh tempo per unit', 'Brosur tebal'], 0, 'Keteraturan memudahkan persetujuan.'], ['Toko kecil sebaiknya menyetok?', ['Semua ukuran', 'Beberapa ukuran yang sering keluar'], 1, 'Uang tidak mengendap.'], ['Saat ganti ban, cek juga?', ['Aki', 'Cat'], 0, 'Satu kunjungan, dua kebutuhan.'])] },
-] }] };
+] },
+{ id: 'ev1', t: 'Kenali Mobil Listrik', s: 'Jenis, baterai, ban, servis, dan cara menjualnya.', img: 'm-ioniq5', hari: EV1 }] };

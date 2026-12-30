@@ -19,15 +19,18 @@ Halaman masuk hanya menahan pengunjung biasa: berkas isi dan repositori ini teta
 | `content/pasar.js` | Pasar Sulawesi: kendaraan per provinsi, daftar mobil, wawasan B2B dan B2C |
 | `content/mobil.js` | Mobil per varian: ban, oli, transmisi, aki, dan sumbernya |
 | `content/aki-info.js`, `ban-mobil.js` | Produk aki, kode aki, ban Hankook dan Laufenn untuk mobil |
+| `content/hafal.js` | Model 3D, tiga hal wajib hafal, dan bagian yang dilipat untuk tiap hari |
+| `app/alat.js` | Alat interaktif di dalam materi: tekanan, pola, bekas aus, posisi ban, beban, jenis mobil listrik |
 | `app/` | Tampilan, pencarian, dan model 3D |
 
 ## Menambah Divisi
 
-1. Salin `content/divisi/softskill.js` menjadi berkas baru, misalnya `filter.js`. Ganti `id`, `n` (nama), `c` (warna), dan isi `modul`.
+1. Salin `content/divisi/softskill.js` menjadi berkas baru, misalnya `filter.js`. Ganti `id`, `n` (nama), `c` (warna), `on` (warna tulisan di atas `c`), `t` (warna muda), `d` (bila `c` terlalu terang untuk tulisan), dan isi `modul`.
 2. Daftarkan di `content/divisi/index.js`.
-3. Taruh foto `.webp` di `assets/img/`.
+3. Isi `content/hafal.js` untuk tiap hari.
+4. Taruh foto `.webp` di `assets/img/`.
 
-Beranda, navigasi hari, kuis, dan pencarian ikut terisi. Satu hari berisi blok `[judul, html, jenis]`. Jenis: `K` inti, `S` kata ke pelanggan, `R` pengulangan. Fungsi `tb`, `ul`, `qa`, `foto`, `d3`, `lat`, `prod`, dan `uji` ada di `content/_bantu.js`. `id` modul berbentuk huruf lalu angka, misalnya `filter1`.
+Beranda, navigasi hari, kuis, dan pencarian ikut terisi. Satu hari berisi blok `[judul, html, jenis]`. Jenis: `K` inti, `S` kata ke pelanggan, `R` pengulangan. Fungsi `tb`, `ul`, `qa`, `foto`, `d3`, `lat`, `prod`, `uji`, `alat`, `btg` (diagram batang), dan `langkah` ada di `content/_bantu.js`. `id` modul berbentuk huruf lalu angka, misalnya `filter1`.
 
 ## Menjalankan dan Menguji
 
@@ -51,4 +54,4 @@ npm test
 
 ## Sumber dan Lisensi
 
-Foto kendaraan dan lokasi: lihat `content/kredit-foto.json`, ditampilkan di halaman Kredit foto. Font Archivo dan IBM Plex Mono: SIL Open Font License. Model 3D memakai three.js (MIT).
+Foto kendaraan dan lokasi: lihat `content/kredit-foto.json`, ditampilkan di halaman Kredit foto. Font Plus Jakarta Sans dan IBM Plex Mono: SIL Open Font License. Ikon Lucide: ISC. Model 3D memakai three.js (MIT).

@@ -266,7 +266,7 @@ export function axle(p, track, x, y, r = .1, diff = .24) { p.add('iron', cylZ(r,
 export function leaf(p, x, y, z, L = 1.2, n = 5) { for (let i = 0; i < n; i++) p.add('dark', tube([[x - L / 2 * (1 - i * .15), y + .09 - i * .022, z], [x, y - i * .022, z], [x + L / 2 * (1 - i * .15), y + .09 - i * .022, z]], .012, 12, 4)); }
 
 /* ---------- Machine ---------- */
-export const plate = (t) => (x, w, h) => { x.fillStyle = '#f4f4f0'; x.fillRect(0, 0, w, h); x.strokeStyle = '#111'; x.lineWidth = h * .05; x.strokeRect(h * .05, h * .05, w - h * .1, h * .9); x.fillStyle = '#111'; x.font = `700 ${h * .62}px Archivo, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t, w / 2, h * .54, w * .9); };
+export const plate = (t) => (x, w, h) => { x.fillStyle = '#f4f4f0'; x.fillRect(0, 0, w, h); x.strokeStyle = '#111'; x.lineWidth = h * .05; x.strokeRect(h * .05, h * .05, w - h * .1, h * .9); x.fillStyle = '#111'; x.font = `700 ${h * .62}px Jakarta, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t, w / 2, h * .54, w * .9); };
 export const chevron = (a = '#c81420', b = '#f2f2ee') => (x, w, h) => { x.fillStyle = b; x.fillRect(0, 0, w, h); x.fillStyle = a; for (let i = -2; i < w / h + 2; i++) { x.beginPath(); x.moveTo(i * h * 1.2, h); x.lineTo(i * h * 1.2 + h * .6, h); x.lineTo(i * h * 1.2 + h * 1.6, 0); x.lineTo(i * h * 1.2 + h, 0); x.fill(); } };
 const M4 = new THREE.Matrix4(), va = new THREE.Vector3(), vb = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
 export class Machine {
@@ -279,7 +279,7 @@ export class Machine {
     p.use = (mat, geo) => { const m = new THREE.Mesh(geo, this.mat(sys, mat)); m.castShadow = m.receiveShadow = true; o.add(m); return m; };
     // Painted lettering, number plates and warning stripes. rot faces the decal: 0 = +z side.
     p.decal = (draw, w, h, pos, rot = [0, 0, 0], px = 512) => {
-      const c = document.createElement('canvas'); c.width = px; c.height = Math.round((px * h) / w); const x = c.getContext('2d'); if (typeof draw === 'string') { x.fillStyle = '#16181a'; x.font = `800 ${c.height * .86}px Archivo, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(draw, px / 2, c.height * .54, px * .98); } else draw(x, px, c.height);
+      const c = document.createElement('canvas'); c.width = px; c.height = Math.round((px * h) / w); const x = c.getContext('2d'); if (typeof draw === 'string') { x.fillStyle = '#16181a'; x.font = `800 ${c.height * .86}px Jakarta, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(draw, px / 2, c.height * .54, px * .98); } else draw(x, px, c.height);
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const m = patch(new THREE.MeshPhysicalMaterial({ map: t, transparent: true, roughness: .5, polygonOffset: true, polygonOffsetFactor: -2, side: THREE.FrontSide }), { wear: 0, dirt: (this.dirt ||= { value: 0 }) }); m.userData.sys = sys; this.mats.set('decal' + this.mats.size, m);
       const q = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); q.position.set(...pos); q.rotation.set(...rot); q.receiveShadow = true; o.add(q); return p;
     };

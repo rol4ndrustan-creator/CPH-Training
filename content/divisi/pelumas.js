@@ -1,5 +1,5 @@
 import { tb, ul, qa, foto, d3, lat, prod, uji, K, S, R } from '../_bantu.js';
-export default { id: 'pel', n: 'Pelumas', c: '#f3b52f', on: '#17181a', modul: [
+export default { id: 'pel', n: 'Pelumas', c: '#ffc01f', on: '#12203a', t: '#fff0c2', d: '#805300', modul: [
 { id: 'pel1', t: 'Kenali Pelumas', s: 'Isi, kekentalan, dan mutu oli.', img: 'p-mobil-delvac-1-5w-40', hari: [
 { t: 'Fungsi dan Isi Oli', s: '6 fungsi, base oil, aditif', b: [
 ['Inti Hari Ini', '<p>Oli adalah base oil ditambah aditif. Base oil memberi film pelumas, aditif memberi kemampuan khusus. Harga berbeda karena isinya berbeda.</p>', K],
