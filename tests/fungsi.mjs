@@ -1,8 +1,9 @@
+import { HASH } from '../app/kunci-data.js';
 // Uji perilaku: pencarian, baca ukuran, daftar WhatsApp, kalkulator, kuis, mode latihan.
 import { createRequire } from 'module'; import assert from 'assert';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const base = process.env.URL || 'http://localhost:8080/', b = await chromium.launch(), c = await b.newContext({ viewport: { width: 1280, height: 900 } }); await c.grantPermissions(['clipboard-read', 'clipboard-write']);
-const p = await c.newPage(); await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a); }; });
+const p = await c.newPage(); await p.addInitScript((h) => localStorage.setItem('cphMasuk', h), HASH); await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a); }; });
 let bad = 0; const uji = async (n, f) => { try { await f(); console.log('ok', n); } catch (e) { bad++; console.log('GAGAL', n, e.message.slice(0, 300)); } };
 const ke = async (h) => { await p.goto(base + '#' + h); await p.waitForSelector('html.siap'); await p.waitForTimeout(60); };
 await ke('home');

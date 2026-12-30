@@ -5,7 +5,7 @@
   "scripts": {
     "build:3d": "esbuild app/three/viewer.js --bundle --minify --format=esm --outfile=app/tiga-d.js",
     "start": "python3 -m http.server 8080",
-    "test": "node tests/kabar.mjs && node tests/fungsi.mjs && node tests/situs.mjs"
+    "test": "node tests/kabar.mjs && node tests/kunci.mjs && node tests/fungsi.mjs && node tests/situs.mjs"
   },
   "devDependencies": { "esbuild": "0.28.2", "three": "0.188.0" }
 }

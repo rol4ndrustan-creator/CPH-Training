@@ -75,3 +75,7 @@ footer{background:var(--ink);color:#d8d8d4;font-size:13px}footer .w{display:flex
 @media(prefers-reduced-motion:no-preference){.jw a,.md a,.mini,.gr a,.ug a{transition:background .15s,border-color .15s}.jf img,.gr img,.ug img{transition:transform .35s}.jw a:hover img,.gr a:hover img,.ug a:hover img{transform:scale(1.04)}}
 @media print{.hd,.nv,footer,.ph{display:none}}
 .ft img[src*="d-angin"]{height:auto;aspect-ratio:300/440}
+/* pintu masuk */
+.terkunci body>:not(#kunci){display:none!important}#kunci:not([hidden]){display:grid;gap:10px;width:min(360px,100% - 40px);margin:14vh auto 40px}#kunci img{width:200px}#kunci h1{font-size:26px;margin-top:14px}#kunci p{color:var(--mu);margin:0}#kunci>label:first-of-type{font-weight:650;margin-top:8px}
+#sandi{height:46px;padding:0 12px;border:1px solid #77766f;border-radius:4px;background:#fff;font-size:16px}#sandi[aria-invalid]{border-color:var(--rd)}.lt{display:flex;gap:8px;align-items:center;min-height:32px}.lt input{width:18px;height:18px}#kunci output{color:var(--rd);min-height:1.5em}#kunci button{height:46px;border:0;border-radius:4px;background:var(--rd);color:#fff;font-weight:650}#kunci button:disabled{opacity:.6}
+#keluar{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px}

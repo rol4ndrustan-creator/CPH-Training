@@ -2,7 +2,9 @@
 
 Situs belajar dan alat bantu jual untuk tim penjualan PT Catur Putraharmonis. Isinya ban, pelumas, aki, mobil penumpang dan listrik, kabar pasar, dan soft skill. Berkas statis tanpa proses build, jadi bisa langsung dipasang di GitHub Pages.
 
-**Repositori dan situs ini publik.** Jangan memasukkan SOP, insentif, KPI, harga, atau nama pelanggan sebelum situs memakai login.
+**Repositori dan situs ini publik.** Jangan memasukkan SOP, insentif, KPI, harga, atau nama pelanggan sebelum situs memakai login sungguhan.
+
+Halaman masuk hanya menahan pengunjung biasa: berkas isi dan repositori ini tetap bisa dibuka langsung. Kata sandinya tidak disimpan di sini, hanya hash-nya. Menggantinya: `SANDI='...' node alat/sandi.mjs`, lalu commit `app/kunci-data.js`.
 
 ## Isi
 
