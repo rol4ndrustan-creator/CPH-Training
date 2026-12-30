@@ -15,4 +15,15 @@ for (const w of [1440, 390, 375]) {
   }
   assert.deepEqual(salah, []); await p.close();
 }
+// Keluar otomatis: jam palsu, sesi dibuat dari hash
+{
+  const { HASH } = await import('../app/kunci-data.js'), c = await b.newContext(), mulai = Date.now(), menit = 60000;
+  const buat = async (umur) => { const p = await c.newPage(); await p.clock.install({ time: mulai }); await p.goto(base + 'assets/img/logo.png'); await p.evaluate(([h, t]) => localStorage.setItem('cphMasuk', JSON.stringify({ h, t })), [HASH, mulai - umur]); await p.goto(base + '#kabar'); return p; };
+  let p = await buat(61 * menit); await p.waitForSelector('#sandi'); assert(!await p.isVisible('main'), 'sesi lama harus ditolak'); await p.close();
+  p = await buat(0); await p.waitForSelector('html.siap');
+  await p.clock.fastForward(50 * menit); await p.keyboard.press('Shift'); await p.clock.fastForward(50 * menit); assert(await p.isVisible('main'), 'aktivitas harus memperpanjang sesi');
+  const lain = await c.newPage(); await lain.clock.install({ time: mulai + 100 * menit }); await lain.goto(base); await lain.waitForSelector('html.siap');
+  await p.clock.fastForward(61 * menit); await p.waitForSelector('#sandi'); await p.waitForFunction(() => /otomatis/.test(document.getElementById('ks').textContent)); assert(!await p.isVisible('main') && p.url().endsWith('#kabar'));
+  await lain.waitForSelector('#sandi'); await c.close();
+}
 await b.close(); console.log(process.env.SANDI ? 'Lulus' : 'Lulus, tanpa uji kata sandi benar');

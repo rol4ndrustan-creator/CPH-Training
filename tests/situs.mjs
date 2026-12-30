@@ -7,7 +7,7 @@ const base = process.env.URL || 'http://localhost:8080/', W = process.argv.slice
 const b = await chromium.launch(); let bad = 0;
 const fail = (...a) => { bad++; console.log('GAGAL', ...a); };
 await Promise.all(W.map(async (w) => {
-  const p = await b.newPage({ viewport: { width: w, height: w < 700 ? 844 : 900 } }); await p.addInitScript((h) => localStorage.setItem('cphMasuk', h), HASH);
+  const p = await b.newPage({ viewport: { width: w, height: w < 700 ? 844 : 900 } }); await p.addInitScript((h) => localStorage.setItem('cphMasuk', JSON.stringify({ h, t: Date.now() })), HASH);
   await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a); }; }); // 3D diuji terpisah
   let at = ''; p.on('console', (m) => m.type() === 'error' && fail(w, at, m.text())); p.on('pageerror', (e) => fail(w, at, e.message)); p.on('response', (r) => r.status() > 399 && fail(w, at, r.status(), r.url()));
   await p.goto(base); await p.waitForSelector('html.siap');

@@ -4,7 +4,7 @@ Situs belajar dan alat bantu jual untuk tim penjualan PT Catur Putraharmonis. Is
 
 **Repositori dan situs ini publik.** Jangan memasukkan SOP, insentif, KPI, harga, atau nama pelanggan sebelum situs memakai login sungguhan.
 
-Halaman masuk hanya menahan pengunjung biasa: berkas isi dan repositori ini tetap bisa dibuka langsung. Kata sandinya tidak disimpan di sini, hanya hash-nya. Menggantinya: `SANDI='...' node alat/sandi.mjs`, lalu commit `app/kunci-data.js`.
+Halaman masuk hanya menahan pengunjung biasa: berkas isi dan repositori ini tetap bisa dibuka langsung. Pengguna keluar otomatis setelah satu jam tanpa aktivitas (`BATAS` di `app/kunci.js`). Kata sandinya tidak disimpan di sini, hanya hash-nya. Menggantinya: `SANDI='...' node alat/sandi.mjs`, lalu commit `app/kunci-data.js`.
 
 ## Isi
 
