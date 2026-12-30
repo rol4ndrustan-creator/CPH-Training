@@ -3,7 +3,8 @@ import DIVISI from '../content/divisi/index.js';
 import { INFO, TAMBAHAN, GRUP } from '../content/pelumas-info.js';
 import { INFOBAN, GRUPBAN as GB, POLA } from '../content/ban-info.js';
 import { BANMOBIL, INFOMOBIL, GRUPMOBIL } from '../content/ban-mobil.js';
-import { AKI, INFOAKI, GRUPAKI, TIPEAKI, bacaAki } from '../content/aki-info.js';
+import { TABEL } from '../content/aki-katalog.js';
+import { AKI, INFOAKI, GRUPAKI, TIPEAKI, SERING, bacaAki, cariUnit } from '../content/aki-info.js';
 import { MOBIL, JENIS } from '../content/mobil.js';
 import { PROV, TOP, WAWASAN, SUMBER, SBPS, CEK } from '../content/pasar.js';
 import { UNIT } from '../content/unit.js';
@@ -14,7 +15,7 @@ import BUKU from '../content/buku.js';
 const SKENARIO = [...DASAR, ...LAPANGAN];
 const [katalog, kredit, KABAR] = await Promise.all(['katalog', 'kredit-foto', 'kabar'].map((f) => fetch(new URL(`../content/${f}.json`, import.meta.url)).then((r) => { if (!r.ok) throw Error(f); return r.json(); })));
 const GRUPBAN = { ...GB, ...GRUPMOBIL };
-export { DIVISI, GRUP, GRUPBAN, GRUPAKI, UNIT, SKENARIO, KASUS, CARA, kredit, KABAR, MOBIL, JENIS, PROV, TOP, WAWASAN, SUMBER, SBPS, CEK, TIPEAKI, bacaAki };
+export { DIVISI, GRUP, GRUPBAN, GRUPAKI, UNIT, SKENARIO, KASUS, CARA, kredit, KABAR, MOBIL, JENIS, PROV, TOP, WAWASAN, SUMBER, SBPS, CEK, TIPEAKI, SERING, TABEL, bacaAki, cariUnit };
 export const hariIni = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
 const MEREK = { mobil: 'Mobil', champoil: 'Champoil', westlake: 'Westlake', maxam: 'Maxam', hankook: 'Hankook', dunlop: 'Dunlop', mrf: 'MRF', apollo: 'Apollo', laufenn: 'Laufenn', 'gs-astra': 'GS Astra', incoe: 'Incoe' };
 export const PRODUK = [...katalog, ...TAMBAHAN.map((x) => ({ cat: 'pel', brand: 'mobil', sizes: [], apps: [], feat: [], img: null, ...x })), ...BANMOBIL, ...AKI].map((p) => {
@@ -63,7 +64,7 @@ for (const s of SKENARIO) add({ h: 'skenario/' + s.id, t: s.t, k: 'Skenario', s:
 for (const s of KASUS) add({ h: 'skenario/' + s.id, t: s.t, k: 'Kasus lapangan', s: s.w, i: s.f[0], b: 1 }, s.t, [s.w, ...s.x, s.h, s.s, s.j].join(' '));
 for (const m of MODUL) m.hari.forEach((d, i) => { const k = `${m.t}, pelajaran ${i + 1}`, h = `${m.id}-${i + 1}`; if (d.b) d.b.forEach((b, j) => b[1] === 'QUIZ' || add({ h, j, t: b[0], k, s: d.t }, b[0] + ' ' + d.t, teks(b[1]))); else add({ h, t: d.t, k, s: d.s }, d.t, d.s + ' sop'); });
 for (const c of MOBIL) add({ h: 'mobil/' + c.id, t: c.n, k: 'Mobil', s: [...new Set(c.ban.flatMap((b) => b[1]))].join(', ') || 'Ukuran ban belum ada data', i: c.img, b: 5 }, c.n, `mobil ban oli aki ${c.j === 'ev' ? 'listrik ev' : ''} ${c.ban.flat(2).join(' ')} ${c.oli?.t || ''} ${c.aki?.t || ''} ${c.tip}`);
-for (const t of TIPEAKI) add({ h: 'aki/' + t.k, t: 'Aki ' + t.k, k: 'Aki', s: t.u, i: 'p-aki3d', b: 2 }, `aki ${t.k} ${t.j || ''}`, t.u);
+for (const t of TIPEAKI) add({ h: 'aki/' + encodeURIComponent(t.k), t: 'Aki ' + t.k, k: 'Aki', s: t.u || `${t.ah} Ah`, i: t.baris[0] && 'p-' + t.p[0], b: 2 }, `aki ${t.k} ${t.j || ''}`, t.u);
 for (const k of KABAR.kabar) if (k.sampai >= hariIni()) add({ h: 'kabar/' + k.id, t: k.t, k: 'Kabar', s: k.r, i: null, b: 1 }, k.t, `kabar terbaru ${k.wil} ${k.top.join(' ')} ${k.seg.join(' ')} ${k.r} ${k.a}`);
 add({ h: 'pasar', t: 'Pasar Sulawesi', k: 'Pasar', s: 'Mobil terlaris, truk, dan wawasan B2B dan B2C', i: 'v-innova', b: 4 }, 'pasar sulawesi mobil terlaris', WAWASAN.map((x) => x.t + ' ' + x.f + ' ' + x.a).join(' ') + PROV.map((p) => p[0]).join(' '));
 add({ h: 'soal', t: 'Lima Soal Hari Ini', k: 'Latihan', s: 'Lima soal acak setiap hari, yang salah muncul lagi', i: 'p-ah30', b: 6 }, 'lima soal hari ini kuis harian latihan', 'quiz ujian tes ulang acak pertanyaan');

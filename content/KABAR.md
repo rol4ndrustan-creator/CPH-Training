@@ -10,7 +10,7 @@ Harus menjawab satu pertanyaan: apa yang berubah pada cara kita menjual ban, pel
 2. Aturan: ODOL, biodiesel, SNI, limbah B3, pajak dan insentif kendaraan.
 3. Penjualan mobil dan mobil listrik, nasional dan Sulawesi. SPKLU di Sulawesi.
 4. Tambang, nikel, konstruksi, dan logistik di Sulawesi.
-5. Merek kita: Mobil, Champoil, Hankook, Laufenn, Dunlop, Westlake, Maxam, MRF, Apollo, GS Astra, Incoe, Liqui Moly.
+5. Merek kita: Mobil, Champoil, Hankook, Laufenn, Dunlop, Westlake, Maxam, MRF, Apollo, GS Astra, Incoe.
 6. Oli, ban, atau aki palsu.
 
 Lewati kabar politik, kecelakaan, gosip merek, dan promosi pesaing.

@@ -67,7 +67,7 @@ const KALK = {
   proyeksi: kalkulator('proyeksi', [
     ['Ban sekarang', [['ha', 'Harga per ban', '3.000.000', 'Rp'], ['ba', 'Telapak baru', '16', 'mm'], ['sa', 'Sisa telapak', '10', 'mm'], ['ka', 'Sudah jalan', '24.000', 'km atau jam']]],
     ['Ban pilihan kita', [['hb', 'Harga per ban', '4.200.000', 'Rp'], ['bb', 'Telapak baru', '18', 'mm'], ['sb', 'Sisa telapak', '14', 'mm'], ['kb', 'Sudah jalan', '24.000', 'km atau jam']]],
-    ['Aturan', [['bt', 'Batas lepas', '3', 'mm, ikuti aturan armada']]]], [], (v) => {
+    ['Aturan', [['bt', 'Batas lepas', '3', 'mm, batas truk dan bus kita']]]], [], (v) => {
     const h = (p, b, s, k) => { const u = k / (b - s) * (b - v.bt); return { mm: k / (b - s), u, c: p / u }; };
     if (v.sa >= v.ba || v.sb >= v.bb) return '<p>Sisa telapak harus lebih kecil dari telapak baru.</p>'; if (v.bt >= Math.min(v.sa, v.sb)) return '<p>Batas lepas harus lebih kecil dari sisa telapak. Ban ini sudah waktunya diganti.</p>';
     const a = h(v.ha, v.ba, v.sa, v.ka), b = h(v.hb, v.bb, v.sb, v.kb), im = Math.ceil(v.hb / a.c), ok = b.c < a.c;

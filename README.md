@@ -21,7 +21,8 @@ Halaman masuk hanya menahan pengunjung biasa: berkas isi dan repositori ini teta
 | `content/kabar.json` | Kabar pasar. Aturan memperbaruinya di `content/KABAR.md` |
 | `content/pasar.js` | Pasar Sulawesi: kendaraan per provinsi, daftar mobil, wawasan B2B dan B2C |
 | `content/mobil.js` | Mobil per varian: ban, oli, transmisi, aki, dan sumbernya |
-| `content/aki-info.js`, `ban-mobil.js` | Produk aki, kode aki, ban Hankook dan Laufenn untuk mobil |
+| `content/aki-info.js`, `ban-mobil.js` | Produk aki, pembaca kode aki, ban Hankook dan Laufenn untuk mobil |
+| `content/aki-katalog.js` | Tabel tipe aki dan daftar kendaraan, disalin dari katalog pabrikan |
 | `content/hafal.js` | Model 3D, tiga hal wajib hafal, dan bagian yang dilipat untuk tiap pelajaran |
 | `app/belajar.js` | Alur belajar: beranda, halaman modul, buku, tes akhir, latihan, dan progres |
 | `app/alat.js` | Alat interaktif di dalam materi: kalkulator TCO, umur ban, balik modal, diskon, tekanan, pola, bekas aus, posisi ban, beban, jenis mobil listrik |
@@ -50,14 +51,19 @@ npm test
 
 ## Perlu Diperiksa Tim Teknis
 
-- Semua baris di `content/mobil.js` dan `content/aki-info.js`. Datanya dari cuplikan pencarian, belum dari buku manual.
-- Nama Incoe Hybrid di katalog dan Gold di situs Incoe: pastikan produk yang sama.
+- Ukuran ban, oli, dan transmisi di `content/mobil.js`. Datanya dari cuplikan pencarian, belum dari buku manual.
+- Kendaraan keluaran 2021 ke atas dan aki GS MF ukuran N100 ke atas. Katalog aki yang dipakai adalah GS Astra 2020 dan Incoe 2019.
 - Syarat garansi GS Astra dan Incoe, serta pengambilan aki bekas.
-- Batas sisa telapak: materi memuat 3,0 dan 3,2 mm untuk truk dan bus.
 - Contoh perhitungan, kalimat jual, dan percakapan ditulis untuk latihan, bukan data pelanggan.
 - Rekomendasi pelumas per titik berasal dari materi CPH yang menyebutnya rekomendasi umum.
 - Perbaikan terhadap materi lama: speed symbol V adalah 240 km/jam (tertulis 189), dan tabel API diperbarui sampai CL-4 dan FB-4 (lisensi pertama 1 Januari 2027).
 
+## Keputusan CPH
+
+- Batas sisa telapak ban truk dan bus: 3,0 mm.
+- Liqui Moly belum masuk ke situs ini.
+- Incoe Gold adalah lini hybrid Incoe, sesuai katalognya.
+
 ## Sumber dan Lisensi
 
-Foto kendaraan dan lokasi: lihat `content/kredit-foto.json`, ditampilkan di halaman Kredit foto. Font Plus Jakarta Sans dan IBM Plex Mono: SIL Open Font License. Ikon Lucide: ISC. Model 3D memakai three.js (MIT).
+Foto aki berasal dari katalog produk CPH, katalog GS Astra 2020, dan katalog Incoe 2019. Foto kendaraan dan lokasi: lihat `content/kredit-foto.json`, ditampilkan di halaman Kredit foto. Font Plus Jakarta Sans dan IBM Plex Mono: SIL Open Font License. Ikon Lucide: ISC. Model 3D memakai three.js (MIT).
