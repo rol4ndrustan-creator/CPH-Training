@@ -5,6 +5,7 @@ import * as machines from './machines/index.js';
 import tire from './scenes/tire.js';
 import * as lube from './scenes/lube.js';
 import * as grease from './scenes/grease.js';
+import { aki, ev } from './scenes/listrik.js';
 
 const MESIN = { engine: 'Mesin', hydraulic: 'Hidrolik', drive: 'Penggerak', grease: 'Titik grease', tire: 'Ban' };
 const RAD = { 'radial:tread': 'Telapak', 'radial:belt': 'Sabuk baja', 'radial:casing': 'Kasing baja', 'radial:liner': 'Inner liner', 'radial:bead': 'Bead' };
@@ -21,6 +22,8 @@ const S = {
   'grease:structure': { f: grease.structure, parts: { thickener: 'Pengental', oil: 'Oli', additive: 'Aditif' }, g: { on: 'Beri beban', off: 'Lepas beban' } },
   'grease:compare': { f: grease.compare, parts: { lithium: 'Lithium', calcium: 'Kalsium' } },
   'grease:bearing': { f: grease.bearing, parts: { ring: 'Ring', roller: 'Roller', cage: 'Sangkar', grease: 'Grease' }, x: { on: 'Buka bearing', off: 'Pasang lagi' } },
+  'aki:sel': { f: aki, parts: { term: 'Terminal', lid: 'Tutup', strap: 'Penghubung sel', pos: 'Plat positif', neg: 'Plat negatif', sep: 'Separator', case: 'Kotak, 6 sel' }, x: { on: 'Buka aki', off: 'Tutup lagi' }, only: 1 },
+  'ev:rangka': { f: ev, parts: { tire: 'Ban', pack: 'Baterai traksi', motor: 'Motor listrik', gear: 'Gigi reduksi', cool: 'Pendingin', aki: 'Aki 12V' }, x: { on: 'Buka komponen', off: 'Pasang lagi' } },
 };
 for (const k in machines) S['m:' + k] = { f: machines[k], parts: MESIN, x: { on: 'Buka komponen', off: 'Pasang lagi' }, machine: 1 };
 
@@ -61,7 +64,7 @@ function loop(t) {
   R.render(scene, cam);
   const w = cv.clientWidth, h = cv.clientHeight;
   const taken = [];
-  for (const [s, l] of c.labels) { const o = M.anchors[s]; const show = o && (c.d.machine ? c.sel === s : (!c.d.late || k > .75)); l.hidden = !show; if (!show) continue; o.getWorldPosition(v3).project(cam); const lw = l.offsetWidth, X = Math.min(w - lw - 4, Math.max(4, (v3.x + 1) / 2 * w - lw / 2)); let Y = Math.min(h - 78, Math.max(4, (1 - v3.y) / 2 * h - 12));
+  for (const [s, l] of c.labels) { const o = M.anchors[s]; const show = o && (c.d.machine ? c.sel === s : c.d.only ? c.sel === s || k > .75 : (!c.d.late || k > .75)); l.hidden = !show; if (!show) continue; o.getWorldPosition(v3).project(cam); const lw = l.offsetWidth, X = Math.min(w - lw - 4, Math.max(4, (v3.x + 1) / 2 * w - lw / 2)); let Y = Math.min(h - 78, Math.max(4, (1 - v3.y) / 2 * h - 12));
     for (let i = 0; i < 6; i++) { const t = taken.find((q) => Math.abs(q[1] - Y) < 27 && X < q[0] + q[2] + 4 && q[0] < X + lw + 4); if (!t) break; Y = t[1] + 28; }
     taken.push([X, Y, lw]); l.style.transform = `translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)`; }
 }

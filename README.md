@@ -1,6 +1,6 @@
 # Pengetahuan Produk CPH
 
-Situs belajar dan alat bantu jual untuk tim penjualan PT Catur Putraharmonis. Isinya ban, pelumas, dan soft skill. Berkas statis tanpa proses build, jadi bisa langsung dipasang di GitHub Pages.
+Situs belajar dan alat bantu jual untuk tim penjualan PT Catur Putraharmonis. Isinya ban, pelumas, aki, mobil penumpang dan listrik, kabar pasar, dan soft skill. Berkas statis tanpa proses build, jadi bisa langsung dipasang di GitHub Pages.
 
 **Repositori dan situs ini publik.** Jangan memasukkan SOP, insentif, KPI, harga, atau nama pelanggan sebelum situs memakai login.
 
@@ -13,15 +13,19 @@ Situs belajar dan alat bantu jual untuk tim penjualan PT Catur Putraharmonis. Is
 | `content/pelumas-info.js`, `ban-info.js` | Manfaat, kenapa cocok, cara menawarkan, keberatan, batas pakai |
 | `content/unit.js` | Unit pelanggan dan pelumas per titik |
 | `content/skenario.js` | Percakapan contoh, kasus lapangan, cara pakai |
+| `content/kabar.json` | Kabar pasar. Aturan memperbaruinya di `content/KABAR.md` |
+| `content/pasar.js` | Pasar Sulawesi: kendaraan per provinsi, daftar mobil, wawasan B2B dan B2C |
+| `content/mobil.js` | Mobil per varian: ban, oli, transmisi, aki, dan sumbernya |
+| `content/aki-info.js`, `ban-mobil.js` | Produk aki, kode aki, ban Hankook dan Laufenn untuk mobil |
 | `app/` | Tampilan, pencarian, dan model 3D |
 
 ## Menambah Divisi
 
-1. Salin `content/divisi/softskill.js` menjadi berkas baru, misalnya `aki.js`. Ganti `id`, `n` (nama), `c` (warna), dan isi `modul`.
+1. Salin `content/divisi/softskill.js` menjadi berkas baru, misalnya `filter.js`. Ganti `id`, `n` (nama), `c` (warna), dan isi `modul`.
 2. Daftarkan di `content/divisi/index.js`.
 3. Taruh foto `.webp` di `assets/img/`.
 
-Beranda, navigasi hari, kuis, dan pencarian ikut terisi. Satu hari berisi blok `[judul, html, jenis]`. Jenis: `K` inti, `S` kata ke pelanggan, `R` pengulangan. Fungsi `tb`, `ul`, `qa`, `foto`, `d3`, `lat`, `prod`, dan `uji` ada di `content/_bantu.js`. `id` modul berbentuk huruf lalu angka, misalnya `aki1`.
+Beranda, navigasi hari, kuis, dan pencarian ikut terisi. Satu hari berisi blok `[judul, html, jenis]`. Jenis: `K` inti, `S` kata ke pelanggan, `R` pengulangan. Fungsi `tb`, `ul`, `qa`, `foto`, `d3`, `lat`, `prod`, dan `uji` ada di `content/_bantu.js`. `id` modul berbentuk huruf lalu angka, misalnya `filter1`.
 
 ## Menjalankan dan Menguji
 
@@ -35,6 +39,9 @@ npm test
 
 ## Perlu Diperiksa Tim Teknis
 
+- Semua baris di `content/mobil.js` dan `content/aki-info.js`. Datanya dari cuplikan pencarian, belum dari buku manual.
+- Nama Incoe Hybrid di katalog dan Gold di situs Incoe: pastikan produk yang sama.
+- Syarat garansi GS Astra dan Incoe, serta pengambilan aki bekas.
 - Batas sisa telapak: materi memuat 3,0 dan 3,2 mm untuk truk dan bus.
 - Contoh perhitungan, kalimat jual, dan percakapan ditulis untuk latihan, bukan data pelanggan.
 - Rekomendasi pelumas per titik berasal dari materi CPH yang menyebutnya rekomendasi umum.

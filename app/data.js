@@ -1,15 +1,21 @@
 // Menggabungkan semua konten menjadi satu data untuk tampilan dan pencarian.
 import DIVISI from '../content/divisi/index.js';
 import { INFO, TAMBAHAN, GRUP } from '../content/pelumas-info.js';
-import { INFOBAN, GRUPBAN, POLA } from '../content/ban-info.js';
+import { INFOBAN, GRUPBAN as GB, POLA } from '../content/ban-info.js';
+import { BANMOBIL, INFOMOBIL, GRUPMOBIL } from '../content/ban-mobil.js';
+import { AKI, INFOAKI, GRUPAKI, TIPEAKI, bacaAki } from '../content/aki-info.js';
+import { MOBIL, JENIS } from '../content/mobil.js';
+import { PROV, TOP, WAWASAN, SUMBER, SBPS, CEK } from '../content/pasar.js';
 import { UNIT } from '../content/unit.js';
 import { SKENARIO, KASUS, CARA } from '../content/skenario.js';
-const [katalog, kredit] = await Promise.all(['katalog', 'kredit-foto'].map((f) => fetch(new URL(`../content/${f}.json`, import.meta.url)).then((r) => { if (!r.ok) throw Error(f); return r.json(); })));
-export { DIVISI, GRUP, GRUPBAN, UNIT, SKENARIO, KASUS, CARA, kredit };
-const MEREK = { mobil: 'Mobil', champoil: 'Champoil', westlake: 'Westlake', maxam: 'Maxam', hankook: 'Hankook', dunlop: 'Dunlop', mrf: 'MRF', apollo: 'Apollo' };
-export const PRODUK = [...katalog, ...TAMBAHAN.map((x) => ({ cat: 'pel', brand: 'mobil', sizes: [], apps: [], feat: [], img: null, ...x }))].map((p) => {
-  const ban = p.cat === 'ban', g = ban ? INFOBAN[p.group] : INFO[p.id], brand = MEREK[p.brand] || p.brand;
-  return { ...p, brand, g, pola: POLA[p.id], nama: p.n.toLowerCase().startsWith(brand.toLowerCase()) || /^(mobil|jenbacher)/i.test(p.n) ? p.n : `${brand} ${p.n}`, kelas: ban ? GRUPBAN[p.group] : GRUP[p.group] };
+const [katalog, kredit, KABAR] = await Promise.all(['katalog', 'kredit-foto', 'kabar'].map((f) => fetch(new URL(`../content/${f}.json`, import.meta.url)).then((r) => { if (!r.ok) throw Error(f); return r.json(); })));
+const GRUPBAN = { ...GB, ...GRUPMOBIL };
+export { DIVISI, GRUP, GRUPBAN, GRUPAKI, UNIT, SKENARIO, KASUS, CARA, kredit, KABAR, MOBIL, JENIS, PROV, TOP, WAWASAN, SUMBER, SBPS, CEK, TIPEAKI, bacaAki };
+export const hariIni = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const MEREK = { mobil: 'Mobil', champoil: 'Champoil', westlake: 'Westlake', maxam: 'Maxam', hankook: 'Hankook', dunlop: 'Dunlop', mrf: 'MRF', apollo: 'Apollo', laufenn: 'Laufenn', 'gs-astra': 'GS Astra', incoe: 'Incoe' };
+export const PRODUK = [...katalog, ...TAMBAHAN.map((x) => ({ cat: 'pel', brand: 'mobil', sizes: [], apps: [], feat: [], img: null, ...x })), ...BANMOBIL, ...AKI].map((p) => {
+  const ban = p.cat === 'ban', g = ban ? INFOBAN[p.group] || INFOMOBIL[p.group] : INFO[p.id] || INFOAKI[p.id], brand = MEREK[p.brand] || p.brand;
+  return { ...p, brand, g, pola: POLA[p.id], nama: p.n.toLowerCase().startsWith(brand.toLowerCase()) || /^(mobil|jenbacher)/i.test(p.n) ? p.n : `${brand} ${p.n}`, kelas: { ban: GRUPBAN, pel: GRUP, aki: GRUPAKI }[p.cat][p.group] };
 });
 export const produk = (id) => PRODUK.find((p) => p.id === id);
 export const skenario = (id) => SKENARIO.find((s) => s.id === id) || KASUS.find((s) => s.id === id);
@@ -40,18 +46,23 @@ export const kunci = (s) => (s.toUpperCase().replace(/\s+/g, '').replace(/,/g, '
 export const cocokUkuran = (k) => PRODUK.filter((p) => p.cat === 'ban' && p.sizes.some((s) => kunci(s) === k));
 
 // ---- Pencarian: sinonim dan toleransi salah ketik
-const SIN = { oli: 'pelumas', oil: 'oli', lube: 'pelumas', tyre: 'ban', tire: 'ban', gemuk: 'grease', stempet: 'grease', gris: 'grease', gardan: 'gear', hidrolik: 'hydraulic', hidraulik: 'hidrolik', pressure: 'tekanan', angin: 'tekanan', velg: 'pelek', persneling: 'transmisi', beko: 'excavator', becho: 'excavator', dozer: 'bulldozer', doser: 'bulldozer', mahal: 'harga', komplain: 'keluhan', gundul: 'aus', botak: 'aus', radiator: 'coolant', laher: 'bearing', kembangan: 'pola', kembang: 'pola', overheat: 'coolant', garansi: 'klaim', kekentalan: 'viskositas', viskositas: 'kekentalan' };
+const SIN = { accu: 'aki', baterai: 'aki', battery: 'aki', setrum: 'tekor', ev: 'listrik', berita: 'kabar', news: 'kabar', oli: 'pelumas', oil: 'oli', lube: 'pelumas', tyre: 'ban', tire: 'ban', gemuk: 'grease', stempet: 'grease', gris: 'grease', gardan: 'gear', hidrolik: 'hydraulic', hidraulik: 'hidrolik', pressure: 'tekanan', angin: 'tekanan', velg: 'pelek', persneling: 'transmisi', beko: 'excavator', becho: 'excavator', dozer: 'bulldozer', doser: 'bulldozer', mahal: 'harga', komplain: 'keluhan', gundul: 'aus', botak: 'aus', radiator: 'coolant', laher: 'bearing', kembangan: 'pola', kembang: 'pola', overheat: 'coolant', garansi: 'klaim', kekentalan: 'viskositas', viskositas: 'kekentalan' };
 const STOP = new Set(['dan', 'di', 'untuk', 'apa', 'yang', 'ke', 'dari', 'saya', 'pak', 'itu', 'ini']);
 export const n = (s) => s.toLowerCase().replace(/[^a-z0-9 ]/g, '');
 const dekat = (a, b) => { if (a.length < 4 || Math.abs(a.length - b.length) > 1 || /\d/.test(a)) return false; let i = 0; while (i < a.length && a[i] === b[i]) i++; const x = a.slice(i), y = b.slice(i); return x.slice(1) === y.slice(1) || x.slice(1) === y || x === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2)); };
 const teks = (h) => h.replace(/<svg.*?<\/svg>/gs, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 const IDX = [];
 const add = (o, judul, isi) => IDX.push({ ...o, x: ' ' + n(judul), w: ' ' + n(isi) });
-for (const p of PRODUK) add({ h: 'produk/' + p.id, t: p.nama, k: p.cat === 'ban' ? 'Ban' : 'Pelumas', s: p.label, i: p.img, b: 3 }, p.nama + ' ' + p.label, [p.kelas, p.pola, ...p.sizes, ...p.sizes.map(kunci), ...p.apps, ...p.feat, ...Object.values(p.spec || {}), p.g?.i, p.g?.c, ...(p.g?.m || []).flat()].join(' '));
+for (const p of PRODUK) add({ h: 'produk/' + p.id, t: p.nama, k: { ban: 'Ban', pel: 'Pelumas', aki: 'Aki' }[p.cat], s: p.label, i: p.img, b: 3 }, p.nama + ' ' + p.label, [p.kelas, p.pola, ...p.sizes, ...p.sizes.map(kunci), ...p.apps, ...p.feat, ...Object.values(p.spec || {}), p.g?.i, p.g?.c, ...(p.g?.m || []).flat()].join(' '));
 for (const u of UNIT) { add({ h: 'unit/' + u.id, t: u.n, k: 'Unit', s: u.m.join(', '), i: u.img, b: 4 }, u.n + ' ' + u.m.join(' '), u.g + ' ' + u.ctx + ' alat berat'); u.p.forEach((q, i) => add({ h: `unit/${u.id}/${i}`, t: `${q[1]}, ${u.n}`, k: 'Unit', s: q[2], i: u.img }, q[1] + ' ' + u.n, q[2] + ' ' + q[3])); }
 for (const s of SKENARIO) add({ h: 'skenario/' + s.id, t: s.t, k: 'Skenario', s: s.s, i: s.img, b: 1 }, s.t, s.s + ' ' + s.g + ' ' + s.d.flat().join(' ') + ' ' + s.a);
 for (const s of KASUS) add({ h: 'skenario/' + s.id, t: s.t, k: 'Kasus lapangan', s: s.w, i: s.f[0], b: 1 }, s.t, [s.w, ...s.x, s.h, s.s, s.j].join(' '));
 for (const m of MODUL) m.hari.forEach((d, i) => { const k = `${m.t}, hari ${i + 1}`, h = `${m.id}-${i + 1}`; if (d.b) d.b.forEach((b, j) => b[1] === 'QUIZ' || add({ h, j, t: b[0], k, s: d.t }, b[0] + ' ' + d.t, teks(b[1]))); else add({ h, t: d.t, k, s: d.s }, d.t, d.s + ' sop'); });
+for (const c of MOBIL) add({ h: 'mobil/' + c.id, t: c.n, k: 'Mobil', s: [...new Set(c.ban.flatMap((b) => b[1]))].join(', ') || 'Ukuran ban belum ada data', i: c.img, b: 5 }, c.n, `mobil ban oli aki ${c.j === 'ev' ? 'listrik ev' : ''} ${c.ban.flat(2).join(' ')} ${c.oli?.t || ''} ${c.aki?.t || ''} ${c.tip}`);
+for (const t of TIPEAKI) add({ h: 'aki/' + t.k, t: 'Aki ' + t.k, k: 'Aki', s: t.u, i: 'p-aki3d', b: 2 }, `aki ${t.k} ${t.j || ''}`, t.u);
+for (const k of KABAR.kabar) if (k.sampai >= hariIni()) add({ h: 'kabar/' + k.id, t: k.t, k: 'Kabar', s: k.r, i: null, b: 1 }, k.t, `kabar terbaru ${k.wil} ${k.top.join(' ')} ${k.seg.join(' ')} ${k.r} ${k.a}`);
+add({ h: 'pasar', t: 'Pasar Sulawesi', k: 'Pasar', s: 'Mobil terlaris, truk, dan wawasan B2B dan B2C', i: 'v-innova', b: 4 }, 'pasar sulawesi mobil terlaris', WAWASAN.map((x) => x.t + ' ' + x.f + ' ' + x.a).join(' ') + PROV.map((p) => p[0]).join(' '));
+add({ h: 'ev', t: 'Mobil Listrik', k: 'EV', s: 'Yang bisa dijual, ukuran ban, dan kabar terkait', i: 'v-ev3d', b: 6 }, 'mobil listrik ev', 'kendaraan listrik hybrid byd jaecoo chery ban aki coolant');
 let KOSA;
 export function cari(q, max = 12) {
   KOSA ||= new Set([...Object.keys(SIN), ...IDX.flatMap((r) => (r.x + r.w).split(' '))]);
