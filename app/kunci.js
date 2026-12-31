@@ -16,12 +16,12 @@ const buka = () => {
   for (const n of ['pointerdown', 'keydown', 'scroll', 'hashchange']) addEventListener(n, aktif, { capture: true, passive: true });
   for (const n of ['focus', 'pageshow', 'storage']) addEventListener(n, periksa);
   document.addEventListener('visibilitychange', periksa); setInterval(periksa, 15000);
-  return import('./main.js').catch((e) => { console.error(e); document.getElementById('m').innerHTML = '<p class="w pg">Isi belum bisa dimuat. Periksa koneksi, lalu muat ulang halaman ini.</p>'; });
+  return import('./main.js').catch((e) => { console.error(e); document.getElementById('m').innerHTML = '<p class="w pg">Konten tidak dapat dimuat. Periksa koneksi internet, lalu muat ulang halaman ini.</p>'; });
 };
 document.getElementById('keluar').onclick = () => keluar(false);
 if (berlaku()) buka();
 else {
-  try { if (sessionStorage.getItem('cphHabis')) { o.textContent = 'Anda keluar otomatis setelah 1 jam tanpa aktivitas. Masuk lagi untuk melanjutkan.'; sessionStorage.removeItem('cphHabis'); } } catch { /* penyimpanan dimatikan */ }
+  try { if (sessionStorage.getItem('cphHabis')) { o.textContent = 'Anda keluar otomatis setelah 1 jam tanpa aktivitas. Silakan masuk kembali.'; sessionStorage.removeItem('cphHabis'); } } catch { /* penyimpanan dimatikan */ }
   f.hidden = false; i.focus();
   document.getElementById('lihat').onchange = (e) => { i.type = e.target.checked ? 'text' : 'password'; };
   f.onsubmit = async (e) => {
@@ -29,7 +29,7 @@ else {
     try {
       if (await hash(i.value.trim(), GARAM) === HASH) { await buka(); document.getElementById('m').focus(); return; }
       o.textContent = 'Kata sandi salah. Periksa huruf besar dan simbolnya.'; i.setAttribute('aria-invalid', 'true'); i.select();
-    } catch (x) { console.error(x); o.textContent = 'Browser ini tidak bisa memeriksa kata sandi. Coba Chrome atau Safari terbaru.'; }
+    } catch (x) { console.error(x); o.textContent = 'Browser ini tidak mendukung pemeriksaan kata sandi. Gunakan Chrome atau Safari versi terbaru.'; }
     b.disabled = false;
   };
 }

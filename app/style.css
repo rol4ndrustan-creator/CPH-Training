@@ -235,3 +235,14 @@ h1,.h1{font-size:22px}.ld{font-size:14px;margin:.25em 0 10px}.dfg,.dfg.tiga{grid
 .bkg .v3{margin:-10px -10px 10px}
 @media(max-width:760px){.mb h1{white-space:normal;line-height:1.2}.mb h1 a{flex:none;padding-left:12px}}
 @media(max-width:640px){.bt{width:38px;margin-right:6px}.bt3 td{padding-right:5px}}
+/* Ilustrasi topik, foto profil percakapan, dan daftar contoh percakapan */
+.lsg{width:62px;height:52px}.ls a{min-height:60px}
+:is(.pj3,.smk,.sc,.mf,.ksm,.cr,.mini,#res) img[src*="/a-"]{object-fit:cover;padding:0}
+.pj3 img[src*="/a-"]{height:170px}
+.dg li{position:relative}.dg li>img{position:absolute;top:0;left:-46px;width:38px;height:38px;border-radius:50%;object-fit:cover}.dg .S>img{left:auto;right:-46px}.dg .P{margin-left:46px}.dg .S{margin-right:46px}
+.skg details{padding:10px 16px 8px}.skg summary{gap:12px;list-style:none;min-height:56px}.skg summary::-webkit-details-marker{display:none}.skg summary>img{width:62px;height:52px;border-radius:11px;object-fit:cover;flex:none}.skg h3{margin:0;font-size:16.5px}.skg h3 small{display:block;color:var(--mu);font-size:13px;font-weight:500}.skg .ls{margin:4px 0 0;box-shadow:none;padding:0;background:none}.skg .ls a{padding-inline:0}
+@media(min-width:761px){.skg summary>img{display:none}.skg summary{min-height:44px}}
+@media(max-width:760px){.pj3 img[src*="/a-"]{height:100%;width:84px}.dg li{max-width:calc(100% - 46px)}.dg .C{max-width:100%}.dg li>img{width:34px;height:34px;left:-42px}.dg .S>img{right:-42px}.dg .P{margin-left:42px}.dg .S{margin-right:42px}}
+@media(max-width:760px){.pj3 button{grid-template-columns:96px 1fr;padding:12px 16px 12px 12px;column-gap:14px}.pj3 button img[src*="/a-"]{width:96px;height:80px;min-height:0;border-radius:14px;align-self:center}.pj3 b{padding-top:0}.pj3 small{padding-bottom:0}
+.mdr summary{grid-template-columns:auto minmax(0,1fr) 60px auto}.mdr .mf{display:block;width:60px;height:50px;grid-column:3;grid-row:1/3}.mdr .mj{grid-column:2;grid-row:1}.mdr summary>.ik{grid-column:4}.sq .sqf img[src*="/a-"]{object-fit:cover;padding:0}}
+@media(min-width:761px){.sc img[src*="/a-"],.ksm img[src*="/a-"]{height:auto;aspect-ratio:6/5}}

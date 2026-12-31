@@ -10,6 +10,6 @@ async function cek() {
   if (!baru) return;
   let lalu = 0; try { lalu = +sessionStorage.getItem('cphVersi'); } catch { /* abaikan */ }
   if (Date.now() - awal < 12000 && scrollY < 80 && Date.now() - lalu > 60000) { muat(); return; }
-  const d = document.createElement('div'); d.className = 'vbr'; d.setAttribute('role', 'status'); d.innerHTML = 'Ada versi baru. <button type="button">Muat ulang</button>'; d.querySelector('button').onclick = muat; document.body.append(d);
+  const d = document.createElement('div'); d.className = 'vbr'; d.setAttribute('role', 'status'); d.innerHTML = 'Versi baru tersedia. <button type="button">Muat ulang</button>'; d.querySelector('button').onclick = muat; document.body.append(d);
 }
 setTimeout(cek, 1500); setInterval(cek, 660000); document.addEventListener('visibilitychange', () => { if (!document.hidden) cek(); });

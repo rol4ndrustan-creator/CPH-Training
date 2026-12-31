@@ -1,16 +1,29 @@
-# Panduan bahasa: situs belajar sales CPH (ban, oli, aki)
+# Panduan Bahasa: Pusat Belajar Sales CPH
 
-Dipakai untuk semua isi situs. Pembaca: sales lapangan yang membaca di HP. Target: bahasa kerja sehari-hari di bengkel, toko ban, dan workshop tambang. Tetap sopan dan rapi. Bukan bahasa gaul Jakarta (jangan "gue, lo, banget, nggak, kok gitu" di materi; di percakapan boleh "nggak", "kok", "dong", "sih", "kan", "lho" secukupnya bila orangnya wajar bicara begitu).
+Standar: bahasa modul pelatihan perusahaan di Indonesia (seperti materi training Astra, Pertamina, atau lembaga pelatihan kerja). Semi-baku, sopan, jelas, dan wajar diucapkan instruktur di depan kelas. Pembaca: sales lapangan yang belajar lewat HP.
 
-## Cara menulis
-- Tulis seperti senior sales menjelaskan ke anak baru sambil berdiri di samping truk. Kalau dibaca keras terdengar aneh, tulis ulang.
-- Kalimat pendek, langsung ke gunanya. Satu kalimat satu hal. Pakai "kita", "pelanggan", "sopir", "mekanik".
-- Pakai "bukan/tidak", "biasanya", "kalau", "supaya", "soalnya", "jadi", "dulu", "langsung". Hindari "bila, apabila, umumnya, merupakan, tersebut, dikarenakan, terhadap, sehingga" (kecuali perlu).
-- Hindari kalimat puitis atau hasil terjemahan: "memikul beban", "memvonis", "membuka data", "suasana hatinya", "dibayar dengan", "dari mulutnya sendiri", "alasan membeli", "membeli kepastian", "bahan jual terkuat", "barang kembali ke gudang".
-- Jangan memakai em dash, jangan pola "bukan X, melainkan Y" berulang.
-- Judul Title Case bahasa Indonesia (kata sambung kecil). Isi huruf biasa.
+## Gaya Materi (pelajaran, buku, soal, halaman produk, antarmuka)
+- Sapa pembaca dengan "Anda". Sebut pihak lain "pelanggan", "sopir", "mekanik". Jangan pakai "kita" untuk pembaca, kecuali berarti CPH ("produk kita" boleh).
+- Kalimat lengkap: ada subjek dan predikat, kata kerja berimbuhan yang benar (memeriksa, menjelaskan, menawarkan, menyebabkan). Satu gagasan per kalimat. Umumnya 8 sampai 18 kata.
+- Pakai kata sambung baku yang lazim: karena, sehingga, agar, jika, saat, sebelum, setelah, misalnya, yaitu, sedangkan. Boleh "merupakan", "umumnya", "tersebut" bila wajar.
+- JANGAN bahasa obrolan di materi: soalnya, makanya, bikin, cuma, gampang, kasih, biar, kayak, habis itu, bareng, duluan, tahu-tahu, dia (untuk pelanggan), nggak, kok, sih, "kelihatan" berlebihan.
+- JANGAN rasa terjemahan. Tanda-tandanya: subjek benda mati yang bertindak ("angkanya bicara", "ban menggigit"), kalimat putus gaya iklan ("Satu pertanyaan. Satu janji."), kiasan Inggris ("membeli waktu", "membuka pintu", "pemenangnya", "di atas meja"), pola "bukan X, tapi Y" berulang, kata ganti "-nya" bertumpuk, "Lihat ..., pilih ..." tanpa objek jelas. Susun ulang kalimatnya dari gagasannya, jangan hanya mengganti kata.
+- Judul pelajaran, bagian, dan tombol memakai pola yang lazim di modul pelatihan: "Mengenal Fungsi Ban", "Penyebab Ban Cepat Aus", "Cara Membaca Kode Ban", "Contoh Kalimat untuk Pelanggan", "Langkah Pemeriksaan", "Rangkuman". Hindari judul yang samar atau puitis.
+- Poin daftar: bentuknya sejajar (semua kata kerja atau semua kata benda).
+- Soal: pertanyaan utuh yang jelas tanpa membaca pelajarannya. Pilihan jawaban sejajar. Pembahasan satu atau dua kalimat lengkap.
+- Istilah asing yang lazim di industri tetap dipakai: tubeless, load index, tread, overheat, follow up, stok, unit, workshop, downtime, TCO.
 
-## Istilah lapangan. Pertama kali muncul di satu pelajaran: istilah lapangan (istilah resmi). Selanjutnya cukup istilah lapangan. Istilah resmi wajib tetap muncul minimal sekali, karena ada di brosur dan label.
+## Gaya Percakapan (skenario, simulasi, contoh kalimat dalam tanda kutip)
+- Bahasa lisan sales Indonesia yang sopan dan alami. Sales memakai "saya", "Pak/Bu", "kami" untuk CPH. Pelanggan boleh lebih santai (nggak, kok, sih, dong) sesuai tokohnya.
+- Kalimat harus terdengar seperti orang Indonesia sungguhan berbicara, tidak seperti naskah film yang diterjemahkan. Jangan terlalu pendek dan ketus. Sales menyapa, menanggapi, baru bertanya.
+- Narasi situasi, reaksi, alasan, dan catatan pelatih memakai gaya materi.
+
+## Kapital dan Tanda Baca
+- Judul: Title Case Indonesia (dan, atau, di, ke, dari, yang, untuk, dengan, pada, per, oleh, bagi, serta huruf kecil). Isi: huruf biasa.
+- Jangan memakai em dash. Persen, satuan, dan kode produk tidak diubah.
+
+## Istilah Lapangan
+Pakai istilah umum yang dikenal pelanggan dan tertulis di brosur. Sebutan lapangan ditulis dalam kurung saat pertama kali muncul di satu pelajaran, misalnya "ban radial (ban kawat)", "grease (gemuk)", "bearing (lahar)". Di percakapan, tokoh boleh langsung memakai sebutan lapangan. Tanda panah di bawah hanya padanan, bukan perintah mengganti.
 Ban:
 - tapak ban, telapak -> kembang ban / tapak ban. Sisa telapak -> sisa kembang
 - pola lug -> kembang kasar (lug). Pola rib -> kembang cacing / ban cacing (rib), kembang halus untuk aspal. Rib-lug -> kembang campuran (rib-lug). Blok -> kembang kotak-kotak / tahu (block)
@@ -45,15 +58,18 @@ Bisnis: B2B -> armada/proyek; B2C -> toko/pemakai. objection -> keberatan. follo
 JANGAN pakai "tapak tiga": artinya belum dikonfirmasi.
 
 ## Batas
-- Fakta, angka, tipe, dan sumber tidak berubah karena bahasa.
-- Kalimat pertama blok "Inti Hari Ini" tampil besar, jadi harus pendek dan berisi pelajaran.
-- Awal judul blok seperti "Kesalahan", "Pertanyaan P", "Menjawab", "Kasus", dan "Produk untuk" dipakai kode untuk menata halaman. Jangan diganti.
+- Fakta, angka, tipe, dan sumber tidak berubah karena bahasa. Jangan menambah klaim baru.
+- Kalimat pertama blok "Inti Hari Ini" tampil besar, jadi harus pendek dan berisi pelajaran utamanya.
+- Awal judul blok ini dipakai kode untuk menata halaman, jangan diganti: "Inti Hari Ini", "Ingat Lagi", "Kesalahan", "Tanya D", "Pertanyaan P", "Pertanyaan B", "Menjawab", "Latihan", "Kasus", "Produk untuk", "Catat", "SPIN untuk", "Uji Ingatan".
 - Istilah baru ditambahkan juga di `istilah.js`, supaya bisa dicari.
 
 ## Contoh
-Kaku: "Pola dipilih dari jalan, bukan dari selera. Aspal butuh alur memanjang. Tanah dan batu butuh blok atau cakar melintang."
-Enak: "Lihat jalannya dulu, baru pilih kembangnya. Jalan aspal pakai kembang cacing (rib). Jalan tanah dan batu pakai kembang kasar (lug)."
-Kaku: "Satu ban memikul beban temannya."
-Enak: "Ban yang anginnya penuh jadi menahan muatan sendirian."
-Kaku: "Salah satu saja keliru, barang kembali ke gudang."
-Enak: "Salah satu saja, akinya pasti dikembalikan pelanggan."
+Salah (obrolan): "Yang menahan muatan itu angin, bannya cuma wadah. Makanya kalau ban pelanggan cepat rusak, cek anginnya dulu."
+Benar: "Muatan kendaraan ditahan oleh tekanan angin di dalam ban. Karena itu, jika ban pelanggan cepat rusak, periksa tekanan anginnya terlebih dahulu."
+Salah (terjemahan): "Harga dan kilometernya biar pelanggan yang sebut. Dia lebih percaya hasilnya, soalnya itu angka dia sendiri."
+Benar: "Minta pelanggan menyebutkan harga dan jarak tempuh bannya. Hasil perhitungan akan lebih mudah diterima karena memakai data pelanggan sendiri."
+Salah: "Bilang karetnya yang menahan muatan." Benar: "Menjelaskan bahwa karet yang menahan muatan."
+Judul salah: "Kata ke Pelanggan". Benar: "Contoh Kalimat untuk Pelanggan".
+Judul salah: "Yang Penting Bulat" untuk nama latihan. Benar: "Pelanggan Mencari Ban Termurah".
+Percakapan salah: "Siap, Pak. Unit mana yang paling banyak makan oli?"
+Percakapan benar: "Baik, Pak, saya langsung saja. Unit mana yang pemakaian olinya paling banyak?"

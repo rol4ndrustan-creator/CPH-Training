@@ -1,4 +1,4 @@
-# Pengetahuan Produk CPH
+# Pusat Pelatihan Sales CPH
 
 Situs belajar dan alat bantu jual untuk tim penjualan PT Catur Putraharmonis. Isinya ban, pelumas, aki, mobil penumpang dan listrik, kabar pasar, dan soft skill. Berkas statis tanpa proses build, jadi bisa langsung dipasang di GitHub Pages.
 
@@ -16,6 +16,7 @@ Halaman masuk hanya menahan pengunjung biasa: berkas isi dan repositori ini teta
 | `content/unit.js` | Unit pelanggan dan pelumas per titik |
 | `content/jalur.js` | Tiga jalur belajar beserta tahapnya, tujuan tiap modul, dan batas lulus tes. Modul baru: tambahkan ID-nya ke tahap yang sesuai |
 | `content/buku.js` | Buku Materi: lima halaman bergambar per modul. Gambar garisnya di `content/_gambar.js` |
+| `content/adegan.js` | Ilustrasi untuk percakapan, modul, dan menu. Setelah diubah, jalankan `alat/adegan.mjs` (petunjuk ada di berkasnya) |
 | `content/skenario.js`, `skenario-lapangan.js` | Percakapan contoh, kasus lapangan, cara pakai. `C` adalah catatan pelatih. Tokohnya rekaan |
 | `content/simulasi.js` | Latihan percakapan: tiga pilihan per langkah dengan nilai 0, 1, atau 2 |
 | `content/kabar.json` | Kabar pasar. Aturan memperbaruinya di `content/KABAR.md` |
@@ -40,6 +41,7 @@ Halaman masuk hanya menahan pengunjung biasa: berkas isi dan repositori ini teta
 3. Isi `content/hafal.js` untuk tiap hari.
 4. Taruh foto `.webp` di `assets/img/`.
 5. Tambahkan tujuan dan urutannya di `content/jalur.js`. Lima halaman di `content/buku.js` boleh menyusul.
+| `content/adegan.js` | Ilustrasi untuk percakapan, modul, dan menu. Setelah diubah, jalankan `alat/adegan.mjs` (petunjuk ada di berkasnya) |
 
 Beranda, navigasi hari, kuis, dan pencarian ikut terisi. Satu hari berisi blok `[judul, html, jenis]`. Jenis: `K` inti, `S` kata ke pelanggan, `R` pengulangan. Fungsi `tb`, `ul`, `qa`, `foto`, `d3`, `lat`, `prod`, `uji`, `alat`, `btg` (diagram batang), dan `langkah` ada di `content/_bantu.js`. `id` modul berbentuk huruf lalu angka, misalnya `filter1`.
 

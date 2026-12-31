@@ -13,7 +13,10 @@ import LAPANGAN from '../content/skenario-lapangan.js';
 import SIMULASI from '../content/simulasi.js';
 import { ISTILAH } from '../content/istilah.js';
 import BUKU from '../content/buku.js';
-const SKENARIO = [...DASAR, ...LAPANGAN];
+import ADEGAN from '../content/adegan.js';
+// Gambar ilustrasi dan foto profil tokoh mengikuti topiknya (lihat content/adegan.js).
+export const adegan = (s) => ({ ...s, img: 'a-' + s.id, tokoh: 'o-' + ADEGAN[s.id][1] });
+const SKENARIO = [...DASAR, ...LAPANGAN].map(adegan);
 const [katalog, kredit, KABAR] = await Promise.all(['katalog', 'kredit-foto', 'kabar'].map((f) => fetch(new URL(`../content/${f}.json`, import.meta.url)).then((r) => { if (!r.ok) throw Error(f); return r.json(); })));
 const GRUPBAN = { ...GB, ...GRUPMOBIL };
 export { DIVISI, GRUP, GRUPBAN, GRUPAKI, UNIT, SKENARIO, KASUS, CARA, kredit, KABAR, MOBIL, JENIS, PROV, TOP, WAWASAN, SUMBER, SBPS, CEK, TIPEAKI, ISTILAH, SERING, TABEL, bacaAki, cariUnit };
@@ -25,7 +28,7 @@ export const PRODUK = [...katalog, ...TAMBAHAN.map((x) => ({ cat: 'pel', brand: 
 });
 export const produk = (id) => PRODUK.find((p) => p.id === id);
 export const skenario = (id) => SKENARIO.find((s) => s.id === id) || KASUS.find((s) => s.id === id);
-export const MODUL = DIVISI.flatMap((d) => d.modul.map((m) => ({ ...m, d })));
+export const MODUL = DIVISI.flatMap((d) => d.modul.map((m) => ({ ...m, img: ADEGAN[m.id] ? 'a-' + m.id : m.img, d })));
 
 // ---- Kode ukuran ban
 const LI = { 82: 475, 84: 500, 85: 515, 86: 530, 87: 545, 88: 560, 89: 580, 90: 600, 91: 615, 92: 630, 93: 650, 94: 670, 95: 690, 96: 710, 97: 730, 98: 750, 99: 775, 100: 800, 102: 850, 103: 875, 104: 900, 106: 950, 108: 1000, 109: 1030, 110: 1060, 112: 1120, 113: 1150, 115: 1215, 116: 1250, 118: 1320, 119: 1360, 120: 1400, 121: 1450, 122: 1500, 123: 1550, 124: 1600, 125: 1650, 126: 1700, 128: 1800, 143: 2725, 144: 2800, 145: 2900, 146: 3000, 147: 3075, 148: 3150, 149: 3250, 150: 3350, 152: 3550, 154: 3750 };
@@ -61,20 +64,20 @@ const IDX = [];
 const add = (o, judul, isi) => IDX.push({ ...o, x: ' ' + n(judul), w: ' ' + n(isi) });
 for (const p of PRODUK) add({ h: 'produk/' + p.id, t: p.nama, k: { ban: 'Ban', pel: 'Pelumas', aki: 'Aki' }[p.cat], s: p.label, i: p.img, b: 3 }, p.nama + ' ' + p.label, [p.kelas, p.pola, ...p.sizes, ...p.sizes.map(kunci), ...p.apps, ...p.feat, ...Object.values(p.spec || {}), p.g?.i, p.g?.c, ...(p.g?.m || []).flat()].join(' '));
 for (const u of UNIT) { add({ h: 'unit/' + u.id, t: u.n, k: 'Unit', s: u.m.join(', '), i: u.img, b: 4 }, u.n + ' ' + u.m.join(' '), u.g + ' ' + u.ctx + ' alat berat'); u.p.forEach((q, i) => add({ h: `unit/${u.id}/${i}`, t: `${q[1]}, ${u.n}`, k: 'Unit', s: q[2], i: u.img }, q[1] + ' ' + u.n, q[2] + ' ' + q[3])); }
-for (const s of SKENARIO) add({ h: 'skenario/' + s.id, t: s.t, k: 'Skenario', s: s.s, i: s.img, b: 1 }, s.t, s.s + ' ' + s.g + ' ' + s.d.flat().join(' ') + ' ' + s.a);
-for (const s of KASUS) add({ h: 'skenario/' + s.id, t: s.t, k: 'Kasus lapangan', s: s.w, i: s.f[0], b: 1 }, s.t, [s.w, ...s.x, s.h, s.s, s.j].join(' '));
+for (const s of SKENARIO) add({ h: 'skenario/' + s.id, t: s.t, k: 'Contoh percakapan', s: s.s, i: s.img, b: 1 }, s.t, s.s + ' ' + s.g + ' ' + s.d.flat().join(' ') + ' ' + s.a);
+for (const s of KASUS) add({ h: 'skenario/' + s.id, t: s.t, k: 'Studi kasus', s: s.w, i: s.f[0], b: 1 }, s.t, [s.w, ...s.x, s.h, s.s, s.j].join(' '));
 for (const m of MODUL) m.hari.forEach((d, i) => { const k = `Modul ${m.t}`, h = `${m.id}-${i + 1}`; if (d.b) d.b.forEach((b, j) => b[1] === 'QUIZ' || add({ h, j, t: b[0], k, s: d.t }, b[0] + ' ' + d.t, teks(b[1]))); else add({ h, t: d.t, k, s: d.s }, d.t, d.s + ' sop'); });
-for (const c of MOBIL) add({ h: 'mobil/' + c.id, t: c.n, k: 'Mobil', s: [...new Set(c.ban.flatMap((b) => b[1]))].join(', ') || 'Ukuran ban belum ada data', i: c.img, b: 5 }, c.n, `mobil ban oli aki ${c.j === 'ev' ? 'listrik ev' : ''} ${c.ban.flat(2).join(' ')} ${c.oli?.t || ''} ${c.aki?.t || ''} ${c.tip}`);
+for (const c of MOBIL) add({ h: 'mobil/' + c.id, t: c.n, k: 'Mobil', s: [...new Set(c.ban.flatMap((b) => b[1]))].join(', ') || 'Data ukuran ban belum tersedia', i: c.img, b: 5 }, c.n, `mobil ban oli aki ${c.j === 'ev' ? 'listrik ev' : ''} ${c.ban.flat(2).join(' ')} ${c.oli?.t || ''} ${c.aki?.t || ''} ${c.tip}`);
 for (const t of TIPEAKI) add({ h: 'aki/' + encodeURIComponent(t.k), t: 'Aki ' + t.k, k: 'Aki', s: t.u || `${t.ah} Ah`, i: t.baris[0] && 'p-' + t.p[0], b: 2 }, `aki ${t.k} ${t.j || ''}`, t.u);
-for (const k of KABAR.kabar) if (k.sampai >= hariIni()) add({ h: 'kabar/' + k.id, t: k.t, k: 'Kabar', s: k.r, i: null, b: 1 }, k.t, `kabar terbaru ${k.wil} ${k.top.join(' ')} ${k.seg.join(' ')} ${k.r} ${k.a}`);
+for (const k of KABAR.kabar) if (k.sampai >= hariIni()) add({ h: 'kabar/' + k.id, t: k.t, k: 'Berita', s: k.r, i: null, b: 1 }, k.t, `kabar terbaru ${k.wil} ${k.top.join(' ')} ${k.seg.join(' ')} ${k.r} ${k.a}`);
 add({ h: 'pasar', t: 'Pasar Sulawesi', k: 'Pasar', s: 'Mobil terlaris, truk, dan wawasan B2B dan B2C', i: 'v-innova', b: 4 }, 'pasar sulawesi mobil terlaris', WAWASAN.map((x) => x.t + ' ' + x.f + ' ' + x.a).join(' ') + PROV.map((p) => p[0]).join(' '));
-add({ h: 'soal', t: 'Lima Soal Hari Ini', k: 'Latihan', s: 'Lima soal acak setiap hari, yang salah muncul lagi', i: 'p-ah30', b: 6 }, 'lima soal hari ini kuis harian latihan', 'quiz ujian tes ulang acak pertanyaan');
-add({ h: 'ev', t: 'Mobil Listrik', k: 'EV', s: 'Yang bisa dijual, ukuran ban, dan kabar terkait', i: 'v-ev3d', b: 6 }, 'mobil listrik ev', 'kendaraan listrik hybrid byd jaecoo chery ban aki coolant');
-for (const s of SIMULASI) add({ h: 'simulasi/' + s.id, t: s.t, k: 'Latihan jual', s: `${s.o}, ${s.j}`, i: s.img, b: 1 }, s.t + ' latihan simulasi', s.s + ' ' + s.l.map((l) => l[0]).join(' '));
+add({ h: 'soal', t: 'Latihan Soal Harian', k: 'Latihan', s: 'Lima soal acak setiap hari untuk menguji pemahaman', i: 'p-ah30', b: 6 }, 'latihan soal harian lima soal hari ini kuis', 'quiz ujian tes ulang acak pertanyaan');
+add({ h: 'ev', t: 'Mobil Listrik', k: 'EV', s: 'Peluang penjualan, ukuran ban, dan berita terkait', i: 'v-ev3d', b: 6 }, 'mobil listrik ev', 'kendaraan listrik hybrid byd jaecoo chery ban aki coolant');
+for (const s of SIMULASI) add({ h: 'simulasi/' + s.id, t: s.t, k: 'Simulasi', s: `${s.o}, ${s.j}`, i: 'a-' + s.id, b: 1 }, s.t + ' latihan simulasi', s.s + ' ' + s.l.map((l) => l[0]).join(' '));
 for (const m of MODUL) (BUKU[m.id] || []).forEach((b, i) => add({ h: `buku/${m.id}/${i + 1}`, t: b.t, k: 'Buku Materi', s: m.t }, b.t, teks(b.g + ' ' + b.l + ' ' + b.p + ' ' + b.f + ' ' + b.c.join(' '))));
-for (const [h, t, s] of [['pelumas', 'Hitung TCO Pelumas', 'Oli, filter, upah, dan berhenti setahun'], ['ban', 'Hitung Umur Ban', 'Perkiraan dari sisa kembang ban'], ['nilai', 'Hitung Balik Modal dan Diskon', 'Berapa bulan balik modal dan akibat diskon']]) add({ h: 'hitung/' + h, t, k: 'Alat', s, i: 'f-tyre-tread-depth', b: 4 }, t + ' kalkulator', s);
+for (const [h, t, s] of [['pelumas', 'Hitung TCO Pelumas', 'Biaya oli, filter, tenaga kerja, dan downtime per tahun'], ['ban', 'Hitung Umur Ban', 'Perkiraan umur ban berdasarkan sisa tapak'], ['nilai', 'Hitung Balik Modal dan Diskon', 'Lama pengembalian biaya dan pengaruh diskon']]) add({ h: 'hitung/' + h, t, k: 'Alat', s, i: 'f-tyre-tread-depth', b: 4 }, t + ' kalkulator', s);
 for (const [g, , a] of ISTILAH) for (const [l, r, k] of a) add({ h: 'istilah', t: `${l} = ${r}`, k: 'Istilah', s: k, i: { Ban: 'p-ah30', Aki: 'p-gs-hybrid', 'Oli dan Gemuk': 'p-mobil-delvac-modern-15w-40-super-defense' }[g] || 'v-giga', b: 5 }, `${l} ${r}`, k);
-add({ h: 'istilah', t: 'Bahasa Lapangan', k: 'Istilah', s: 'Sebutan sopir, mekanik, dan toko ban', i: 'v-giga', b: 6 }, 'bahasa lapangan istilah kamus sebutan', 'arti jargon bengkel');
+add({ h: 'istilah', t: 'Kamus Istilah Lapangan', k: 'Istilah', s: 'Istilah yang dipakai sopir, mekanik, dan toko ban', i: 'v-giga', b: 6 }, 'bahasa lapangan istilah kamus sebutan', 'arti jargon bengkel');
 let KOSA;
 export function cari(q, max = 12) {
   KOSA ||= new Set([...Object.keys(SIN), ...IDX.flatMap((r) => (r.x + r.w).split(' '))]);

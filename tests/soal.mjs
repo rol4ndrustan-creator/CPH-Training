@@ -42,12 +42,12 @@ await uji('aturan: 300 hari, yang salah kembali, tidak berulang sebelum bank hab
 let salah1, set1;
 await uji('mengerjakan lima soal, dilanjutkan setelah ditutup', async () => {
   await p.evaluate(() => localStorage.removeItem('cphSoal')); await ke('home'); await p.click('.sl5'); await p.waitForSelector('.sq'); set1 = (await C()).d['2027-01-04'].q;
-  salah1 = await jawab(false); assert(/Belum tepat/.test(await p.innerText('.sqj'))); assert.equal(await p.locator('.sqo .y').count(), 1); assert.equal(await p.evaluate(() => document.activeElement.textContent), 'Soal berikutnya');
-  await p.keyboard.press('Enter'); await jawab(true); await ke('home'); assert(/Lanjut dari soal 3/.test(await p.innerText('.sl5'))); await ke('soal'); assert(/Soal 3 dari 5/.test(await p.innerText('.sqh')));
+  salah1 = await jawab(false); assert(/Kurang tepat/.test(await p.innerText('.sqj'))); assert.equal(await p.locator('.sqo .y').count(), 1); assert.equal(await p.evaluate(() => document.activeElement.textContent), 'Soal berikutnya');
+  await p.keyboard.press('Enter'); await jawab(true); await ke('home'); assert(/Lanjutkan dari soal 3/.test(await p.innerText('.sl5'))); await ke('soal'); assert(/Soal 3 dari 5/.test(await p.innerText('.sqh')));
   for (let i = 0; i < 3; i++) { await jawab(true); await p.click('[data-sn]'); }
   assert(/4\s*dari 5/.test(await p.innerText('.cin'))); assert.equal(await p.locator('.slh li').count(), 1); await ke('home'); assert(/4 dari 5 benar/.test(await p.innerText('.sl5')));
 });
-await uji('latihan tambahan berbeda dan tidak mengubah nilai', async () => { await ke('soal'); await p.click('[data-sl]'); const id = await p.getAttribute('.sqj', 'data-id'); assert(!set1.includes(id)); for (let i = 0; i < 5; i++) { await jawab(true); await p.click('[data-sn]'); } assert(/tidak mengubah/.test(await p.innerText('.skr'))); const c = await C(); assert.equal(Object.values(c.d['2027-01-04'].j).reduce((a, x) => a + x), 4); assert.equal(c.r[0], 1); });
+await uji('latihan tambahan berbeda dan tidak mengubah nilai', async () => { await ke('soal'); await p.click('[data-sl]'); const id = await p.getAttribute('.sqj', 'data-id'); assert(!set1.includes(id)); for (let i = 0; i < 5; i++) { await jawab(true); await p.click('[data-sn]'); } assert(/tidak memengaruhi/.test(await p.innerText('.skr'))); const c = await C(); assert.equal(Object.values(c.d['2027-01-04'].j).reduce((a, x) => a + x), 4); assert.equal(c.r[0], 1); });
 await uji('besok: soal baru, yang salah kembali, hari berturut-turut', async () => {
   await ke('home', '2027-01-05T08:00:00'); await ke('soal'); const q = (await C()).d['2027-01-05'].q; assert(q.includes(salah1)); assert.equal(q.filter((x) => set1.includes(x)).length, 1);
   for (let i = 0; i < 5; i++) { await jawab(true); await p.click('[data-sn]'); } assert(/2 hari berturut-turut/.test(await p.innerText('.skr'))); assert.equal(await p.locator('.pkn .ok').count(), 2);

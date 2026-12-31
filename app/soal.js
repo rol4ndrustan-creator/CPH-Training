@@ -57,11 +57,11 @@ export default function halamanSoal({ M, $, esc, img, baca, simpan, warna, ik, g
   }
   function tanya(s, id) {
     const q = soal(id), n = s.q.indexOf(id) + 1;
-    M.innerHTML = `<div class="w pg soal" style="${warna(q.m.d)}"><div class="sqh"><h1>${latih ? 'Latihan Tambahan' : 'Lima Soal Hari Ini'}</h1><span>Soal ${n} dari ${s.q.length}</span>${titik(s, id)}</div><section class="sq"><div class="sqf">${img(gambar(q.h))}</div><div class="sqt"><p class="dv">${q.m.t}</p><h2 tabindex="-1">${q.t}</h2><div class="sqo">${acak(q.o.map((o, j) => [o, j])).map(([o, j]) => `<button type="button" data-sq="${j}">${o}</button>`).join('')}</div><div class="sqj" role="status" data-id="${id}"></div></div></section></div>`;
+    M.innerHTML = `<div class="w pg soal" style="${warna(q.m.d)}"><div class="sqh"><h1>${latih ? 'Latihan Tambahan' : 'Latihan Soal Harian'}</h1><span>Soal ${n} dari ${s.q.length}</span>${titik(s, id)}</div><section class="sq"><div class="sqf">${img(gambar(q.h))}</div><div class="sqt"><p class="dv">${q.m.t}</p><h2 tabindex="-1">${q.t}</h2><div class="sqo">${acak(q.o.map((o, j) => [o, j])).map(([o, j]) => `<button type="button" data-sq="${j}">${o}</button>`).join('')}</div><div class="sqj" role="status" data-id="${id}"></div></div></section></div>`;
   }
   function hasil(c, h, s) {
     const v = nilai(s), salah = s.q.filter((id) => !s.j[id]).map(soal), r = runtun(c, h);
-    M.innerHTML = `<div class="w pg soal"><div class="sqh"><h1>${latih ? 'Latihan Tambahan' : 'Lima Soal Hari Ini'}</h1>${titik(s)}</div><div class="hsl"><section class="skr"><div class="cin" style="--v:${v / s.q.length * 100}" role="img" aria-label="${v} dari ${s.q.length} benar"><b>${v}<small>dari ${s.q.length}</small></b></div><h2 tabindex="-1">${v === s.q.length ? 'Semua Benar' : v > 2 ? 'Tinggal Sedikit Lagi' : 'Yang Salah Kita Ulang'}</h2><p>${latih ? 'Latihan tambahan tidak mengubah nilai hari ini.' : r > 1 ? `${r} hari berturut-turut. Besok ada lima soal acak lagi.` : 'Besok ada lima soal acak lagi.'}</p>${pekan(c, h)}<p class="sqa"><button type="button" class="nx" data-sl>Latihan 5 soal lain</button><a href="#home">Kembali ke Belajar</a></p></section><section class="slh">${salah.length ? `<h2>Baca Lagi</h2><p>Soal ini muncul lagi mulai besok, sampai Anda mengingatnya.</p><ul>${salah.map(kunci).join('')}</ul>` : `<h2>Kunci Hari Ini</h2><ul>${s.q.map(soal).map(kunci).join('')}</ul>`}</section></div></div>`;
+    M.innerHTML = `<div class="w pg soal"><div class="sqh"><h1>${latih ? 'Latihan Tambahan' : 'Latihan Soal Harian'}</h1>${titik(s)}</div><div class="hsl"><section class="skr"><div class="cin" style="--v:${v / s.q.length * 100}" role="img" aria-label="${v} dari ${s.q.length} benar"><b>${v}<small>dari ${s.q.length}</small></b></div><h2 tabindex="-1">${v === s.q.length ? 'Semua Jawaban Benar' : v > 2 ? 'Hasil Cukup Baik' : 'Perlu Dipelajari Kembali'}</h2><p>${latih ? 'Latihan tambahan tidak memengaruhi nilai hari ini.' : r > 1 ? `Anda telah berlatih ${r} hari berturut-turut. Lima soal baru tersedia besok.` : 'Lima soal baru tersedia besok.'}</p>${pekan(c, h)}<p class="sqa"><button type="button" class="nx" data-sl>Kerjakan 5 soal lain</button><a href="#home">Kembali ke daftar modul</a></p></section><section class="slh">${salah.length ? `<h2>Pembahasan</h2><p>Soal berikut akan muncul kembali mulai besok sampai Anda menjawabnya dengan benar.</p><ul>${salah.map(kunci).join('')}</ul>` : `<h2>Kunci Hari Ini</h2><ul>${s.q.map(soal).map(kunci).join('')}</ul>`}</section></div></div>`;
   }
   function tampil(pindah) {
     const { c, h, s: hari } = data();
@@ -78,7 +78,7 @@ export default function halamanSoal({ M, $, esc, img, baca, simpan, warna, ik, g
       if (!latih && beres(s)) tutup(c, hariTampil); taruh(c);
       for (const x of M.querySelectorAll('[data-sq]')) { x.disabled = true; if (+x.dataset.sq === q.a) x.className = 'y'; } if (!benar) b.className = 'n';
       const t = $('.ttk .kini'); if (t) t.className = benar ? 'ok' : 'no';
-      o.innerHTML = `<p><b>${benar ? 'Benar.' : 'Belum tepat.'}</b> ${q.w}</p>${benar ? '' : '<p class="fine">Soal ini muncul lagi mulai besok.</p>'}<p class="sqa"><button type="button" class="nx" data-sn>${beres(s) ? 'Lihat hasil' : 'Soal berikutnya'}</button>${sumber(q)}</p>`;
+      o.innerHTML = `<p><b>${benar ? 'Benar.' : 'Kurang tepat.'}</b> ${q.w}</p>${benar ? '' : '<p class="fine">Soal ini akan muncul kembali mulai besok.</p>'}<p class="sqa"><button type="button" class="nx" data-sn>${beres(s) ? 'Lihat hasil' : 'Soal berikutnya'}</button>${sumber(q)}</p>`;
       $('[data-sn]').focus({ preventScroll: true }); o.scrollIntoView({ block: 'nearest' });
     },
     // Hasil hari yang baru lewat tengah malam tetap ditampilkan sebelum set baru dibuat.
@@ -89,7 +89,7 @@ export default function halamanSoal({ M, $, esc, img, baca, simpan, warna, ik, g
     basi: () => hariTampil && hariTampil !== tanggal(),
     kartu() {
       const { c, h, s } = data(), n = Object.keys(s.j).length, r = runtun(c, h);
-      return `<a class="lj sl5" href="#soal"><span class="lj1">Lima soal hari ini</span><b>${beres(s) ? `${nilai(s)} dari ${s.q.length} benar` : n ? `Lanjut dari soal ${n + 1}` : 'Mulai, sekitar 2 menit'}</b><small>${beres(s) ? 'Besok diacak lagi.' : 'Diacak setiap hari.'}${r > 1 ? ` ${r} hari berturut-turut.` : ''}</small><i class="bul">${ik(beres(s) ? 'cek' : 'uji')}</i>${titik(s)}</a>`;
+      return `<a class="lj sl5" href="#soal"><span class="lj1">Latihan soal harian</span><b>${beres(s) ? `${nilai(s)} dari ${s.q.length} benar` : n ? `Lanjutkan dari soal ${n + 1}` : 'Kerjakan 5 Soal'}</b><small>${beres(s) ? 'Lima soal baru tersedia besok.' : 'Sekitar 2 menit, soal berganti setiap hari.'}${r > 1 ? ` ${r} hari berturut-turut.` : ''}</small><i class="bul">${ik(beres(s) ? 'cek' : 'uji')}</i>${titik(s)}</a>`;
     },
   };
 }
