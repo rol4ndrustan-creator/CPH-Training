@@ -1,7 +1,7 @@
 // Menggabungkan semua konten menjadi satu data untuk tampilan dan pencarian.
 import DIVISI from '../content/divisi/index.js';
 import { INFO, TAMBAHAN, GRUP } from '../content/pelumas-info.js';
-import { INFOBAN, GRUPBAN as GB, POLA } from '../content/ban-info.js';
+import { INFOBAN, GRUPBAN as GB } from '../content/ban-info.js';
 import { BANMOBIL, INFOMOBIL, GRUPMOBIL } from '../content/ban-mobil.js';
 import { TABEL } from '../content/aki-katalog.js';
 import { AKI, INFOAKI, GRUPAKI, TIPEAKI, SERING, bacaAki, cariUnit } from '../content/aki-info.js';
@@ -11,6 +11,7 @@ import { UNIT } from '../content/unit.js';
 import { SKENARIO as DASAR, KASUS, CARA } from '../content/skenario.js';
 import LAPANGAN from '../content/skenario-lapangan.js';
 import SIMULASI from '../content/simulasi.js';
+import { POLA, KEMBANG } from '../content/kembang.js';
 import { ISTILAH } from '../content/istilah.js';
 import { susun } from '../content/susunan.js';
 import BUKU from '../content/buku.js';
@@ -83,6 +84,8 @@ for (const m of MODUL) (BUKU[m.id] || []).forEach((b, i) => add({ h: `buku/${m.i
 for (const [h, t, s] of [['pelumas', 'Hitung TCO Pelumas', 'Biaya oli, filter, tenaga kerja, dan downtime per tahun'], ['ban', 'Hitung Umur Ban', 'Perkiraan umur ban berdasarkan sisa tapak'], ['nilai', 'Hitung Balik Modal dan Diskon', 'Lama pengembalian biaya dan pengaruh diskon']]) add({ h: 'hitung/' + h, t, k: 'Alat', s, i: 'f-tyre-tread-depth', b: 4 }, t + ' kalkulator', s);
 for (const [g, , a] of ISTILAH) for (const [l, r, k] of a) add({ h: 'istilah', t: `${l} = ${r}`, k: 'Istilah', s: k, i: { Ban: 'p-ah30', Aki: 'p-gs-hybrid', 'Oli dan Gemuk': 'p-mobil-delvac-modern-15w-40-super-defense' }[g] || 'v-giga', b: 5 }, `${l} ${r}`, k);
 add({ h: 'istilah', t: 'Kamus Istilah Lapangan', k: 'Istilah', s: 'Istilah yang dipakai sopir, mekanik, dan toko ban', i: 'v-giga', b: 6 }, 'bahasa lapangan istilah kamus sebutan', 'arti jargon bengkel');
+for (const g of KEMBANG) for (const x of g.a) add({ h: 'kembang/' + g.id, t: `${x[1]} (${x[2].toLowerCase()})`, k: 'Kembang ban', s: `${g.t}. ${x[6]}`, i: x[7][0] && produk(x[7][0]).img || 'a-c-ban', b: 5 }, `${x[1]} ${x[2]} kembang tapak pola`, `${x[3]} ${x[6]}`);
+add({ h: 'tanya', t: 'Checklist Kunjungan', k: 'Alat bantu', s: 'Pilih pertanyaan untuk pelanggan, lalu cetak', i: 'a-w-1', b: 6 }, 'checklist ceklis daftar pertanyaan kunjungan cetak print', 'tanya sebelum menawarkan survei');
 let KOSA;
 export function cari(q, max = 12) {
   KOSA ||= new Set([...Object.keys(SIN), ...IDX.flatMap((r) => (r.x + r.w).split(' '))]);

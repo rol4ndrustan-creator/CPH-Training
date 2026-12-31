@@ -95,5 +95,18 @@ await uji('panggung setiap materi produk bekerja', async () => {
   await ke('materi/gs-astra'); await p.locator('[data-g=rwp] button').nth(5).click(); await ada('#rwh', /OEM/i); await geser('#gab', 9); assert.equal(await p.locator('#akg .bh').count(), 1);
   await ke('materi/incoe'); await ada('#kbt', /tidak sampai/); await p.locator('[data-g=kba] button').nth(0).click(); await ada('#kbt', /Kabel sampai/); await p.locator('[data-g=vlr] button').nth(1).click(); await ada('#vlt', /200 Ah/);
 });
+await uji('panduan kembang dipisah per kendaraan', async () => {
+  await ke('kembang/lv'); const lv = await p.innerText('.kgr'); assert(/HT/.test(lv) && /AT/.test(lv) && /MT/.test(lv)); assert(!/CR926|M77/.test(lv));
+  await p.click('[data-al="kembang:truk"]'); const tr = await p.innerText('.kgr'); assert(!/Dynapro|Grandtrek/.test(tr)); assert(/cangkul/i.test(tr));
+  await ke('ban2-1'); assert.equal(await p.locator('[data-alat=kembang] article').count(), 6);
+});
+await uji('checklist kunjungan: paket, pilih, tambah, dan cetak', async () => {
+  await ke('tanya'); await p.click('[data-pkt=armada]'); const n = await p.locator('.ckl li').count(); assert(n > 15);
+  await p.click('#g-ban-truk summary'); await p.locator('[data-ck^="ban-truk|"]').first().uncheck(); assert.equal(await p.locator('.ckl li').count(), n - 1);
+  await p.fill('#ckq', 'Uji <b>tanda</b>'); await p.click('#ckf button'); assert(/Uji <b>tanda/.test(await p.innerText('.ckl')));
+  await ke('home'); await ke('tanya/aki'); assert.equal(await p.locator('.ckl li').count(), n); assert(await p.locator('#g-aki').evaluate((e) => e.open));
+  await p.emulateMedia({ media: 'print' }); assert(await p.locator('.ckl').isVisible()); assert(!(await p.locator('.ckk').isVisible()) && !(await p.locator('.hd').isVisible())); await p.emulateMedia({ media: 'screen' });
+  await p.click('#ckx'); assert.equal(await p.locator('.ckl').count(), 0); assert(await p.isDisabled('#ckc'));
+});
 await uji('semua gambar termuat', async () => { for (const h of ['home', 'materi', 'materi/westlake', 'materi/gs-astra', 'produk', 'unit', 'cara', 'latihan', 'cari', 'modul/tco1', 'buku/ban2', 'buku/pel2', 'praktik/pel2/2', 'modul/ban1', 'simulasi/mahal', 'ban2-1', 'ban2-2', 'ban2-4', 'pel2-4', 'aki1-1', 'mobil1-1', 'mobil', 'ev', 'ev1-3']) { await ke(h); const r = await p.evaluate(async () => { const a = [...document.images]; a.forEach((i) => { i.loading = 'eager'; }); await Promise.all(a.map((i) => i.decode().catch(() => {}))); return a.filter((i) => !i.naturalWidth).map((i) => i.src); }); assert.deepEqual(r, [], h); } });
 await b.close(); console.log(bad ? bad + ' gagal' : 'Lulus'); process.exit(bad ? 1 : 0);

@@ -1,4 +1,4 @@
-import { tb, ul, qa, foto, d3, lat, prod, uji, K, S, R } from '../_bantu.js';
+import { tb, ul, qa, foto, d3, lat, prod, uji, K, S, R, cek } from '../_bantu.js';
 export default { id: 'pel', n: 'Pelumas', c: '#ffc01f', on: '#12203a', t: '#fff0c2', d: '#805300', modul: [
 { id: 'pel1', t: 'Dasar-Dasar Pelumas', s: 'Kandungan, kekentalan, dan mutu oli.', img: 'p-mobil-delvac-1-5w-40', hari: [
 { t: 'Fungsi dan Kandungan Oli', s: '6 fungsi oli, base oil, aditif', b: [
@@ -31,7 +31,7 @@ export default { id: 'pel', n: 'Pelumas', c: '#ffc01f', on: '#12203a', t: '#fff0
   ['Kode Lain pada Label', tb(0, [['JASO DH-1', 'Mesin diesel Jepang tanpa DPF. Penting untuk Hino, Isuzu, Fuso, UD'], ['JASO DH-2', 'Mesin diesel besar Jepang dengan DPF'], ['ACEA', 'Standar pabrikan Eropa'], ['Volvo VDS, Mack EO, Cat ECF', 'Persetujuan atau syarat dari pabrikan mesin'], ['Allison TES-295, Cat TO-4', 'Standar untuk transmisi, tidak sama dengan standar oli mesin']])],
   ['Contoh Membaca Label Produk', foto(['p-mobil-delvac-modern-15w-40-super-defense', 'Delvac Modern 15W-40 Super Defense']) + '<p>Lembar data Mobil mencantumkan API CI-4 dan CH-4, JASO DH-1, serta Volvo VDS-3. Dengan standar tersebut, oli ini cocok untuk banyak truk Jepang dan Eropa di Sulawesi. Jika unit pelanggan meminta CK-4, tawarkan produk lain.</p>' + prod('mobil-delvac-modern-15w-40-super-defense')],
   ['Contoh Kalimat untuk Pelanggan', '<p>“Dua drum ini sama-sama 15W-40, Pak, tetapi mutunya berbeda. Yang satu CF-4, yang satu lagi CI-4. Jarak kedua standar itu dua belas tahun, jadi yang kedua dibuat untuk mesin yang lebih baru.”</p>', S],
-  ['Tanya Dulu Sebelum Menawarkan', ul(['Apa tipe mesinnya dan tahun berapa?', 'Kode API atau JASO apa yang tertulis di buku manual?', 'Apakah mesinnya memakai EGR atau DPF?', 'Jenis solar apa yang dipakai?'])],
+  ['Tanya Dulu Sebelum Menawarkan', ul(['Apa tipe mesinnya dan tahun berapa?', 'Kode API atau JASO apa yang tertulis di buku manual?', 'Apakah mesinnya memakai EGR atau DPF?', 'Jenis solar apa yang dipakai?'])+cek('oli-mesin')],
   ['Kesalahan Umum', ul(['Menawarkan oli hanya dengan menyebut “15W-40”.', 'Menawarkan FA-4 karena kodenya terkesan lebih baru.', 'Menyatakan oli memenuhi CK-4 tanpa memeriksa lembar data.'])],
   uji(['Apa arti huruf C pada kode API CI-4?', ['Car', 'Diesel', 'Bensin'], 1, 'Huruf C menunjukkan oli untuk mesin diesel, sedangkan huruf S untuk mesin bensin.'], ['Kode apa yang umumnya diminta truk Jepang tanpa DPF?', ['JASO DH-1', 'TES-295'], 0, 'TES-295 merupakan standar untuk transmisi Allison.'], ['Apakah dua oli 15W-40 pasti memiliki mutu yang sama?', ['Ya, karena SAE-nya sama', 'Tidak, kode API perlu diperiksa'], 1, 'Kode SAE hanya menunjukkan kekentalan oli.'])] },
 { t: 'Membaca Lembar Data dan Mengenal Bahan Oli', s: 'TBN, flash point, mineral, sintetik', b: [

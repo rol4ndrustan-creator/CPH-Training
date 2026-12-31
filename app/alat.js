@@ -1,6 +1,7 @@
 // Alat kecil di dalam materi. Pasang dengan alat('nama') dari content/_bantu.js.
 import { ukuran, cocokUkuran, produk } from './data.js';
 import { ik } from './ikon.js';
+import { KEMBANG, KODETRA } from '../content/kembang.js';
 const pil = (k, o, v, l) => `<div class="pil" role="group" aria-label="${l}">${o.map(([a, t]) => `<button type="button" data-al="${k}:${a}" aria-pressed="${a === v}">${t}</button>`).join('')}</div>`;
 const NF = (x) => Math.round(x).toLocaleString('id-ID');
 // Tabel load index standar, kg per ban, index 80 sampai 170
@@ -15,16 +16,16 @@ const teksAngin = (v) => v < 94 ? ['Kurang angin', 'Ban lebih banyak bertumpu pa
 
 // ---- Pola telapak
 const POLA = {
-  rib: ['Kembang cacing (rib)', [40, 72, 104, 136].map((x) => `<path d="M${x} 0l5 20-5 20 5 20-5 20 5 20-5 20" class="a"/>`).join('')],
+  rib: ['Kembang cacing (rib zig-zag)', [40, 72, 104, 136].map((x) => `<path d="M${x} 0l5 20-5 20 5 20-5 20 5 20-5 20" class="a"/>`).join('')],
   mix: ['Kembang campuran (rib-lug)', '<path d="M66 0l4 30-4 30 4 30-4 30M110 0l-4 30 4 30-4 30 4 30" class="a"/>' + [10, 50, 90].map((y) => `<path d="M12 ${y}l34 10M164 ${y}l-34 10" class="b"/>`).join('')],
   lug: ['Kembang kasar (lug)', [0, 40, 80].map((y) => `<path d="M10 ${y + 30}l60-22M166 ${y + 10}l-60-22" class="c"/>`).join('')],
-  blok: ['Kembang kotak (block)', [0, 60].map((y) => `<path d="M12 ${y + 6}h40l10 14h52l10-14h40M12 ${y + 36}h30l14-10h64l14 10h30M56 ${y + 26}v34M120 ${y + 26}v34M88 ${y - 10}v30" class="b"/>`).join('')],
+  blok: ['Kembang tahu (blok)', [0, 60].map((y) => `<path d="M12 ${y + 6}h40l10 14h52l10-14h40M12 ${y + 36}h30l14-10h64l14 10h30M56 ${y + 26}v34M120 ${y + 26}v34M88 ${y - 10}v30" class="b"/>`).join('')],
 };
 const MEDAN = {
-  aspal: ['Aspal', 'rib', 'Alurnya memanjang lurus, sehingga kendaraan mudah dikendalikan, suara ban halus, dan keausan lebih merata.', 'Mudah selip di jalan berlumpur.', 'cr926-plus'],
-  campuran: ['Aspal dan jalan rusak', 'mix', 'Bagian tengah kembang nyaman di aspal, sedangkan bagian pinggirnya memberi traksi di jalan rusak.', 'Untuk rute yang seluruhnya aspal atau seluruhnya tanah, tersedia jenis kembang lain yang lebih sesuai.', 'cb972'],
-  batu: ['Batu dan tanjakan', 'lug', 'Kembangnya melintang dan dalam, sehingga traksinya kuat di tanah, batu, dan tanjakan.', 'Bersuara bising di aspal dan dapat aus bergerigi.', 'mrf-m77'],
-  lumpur: ['Lumpur, pickup 4x4', 'blok', 'Celah kembangnya lebar, sehingga lumpur mudah terbuang dan traksi ban tetap terjaga.', 'Cepat aus jika sering dipakai di aspal.', 'dynapro-mt2-rt05'],
+  aspal: ['Aspal', 'rib', 'Alurnya memanjang, sehingga kendaraan mudah dikendalikan, suara ban halus, dan keausan lebih merata.', 'Mudah selip di jalan berlumpur.', 'ah30'],
+  campuran: ['Aspal dan jalan rusak', 'mix', 'Bagian tengah kembang nyaman di aspal, sedangkan bagian pinggirnya memberi traksi di jalan rusak.', 'Untuk rute yang seluruhnya aspal atau seluruhnya tanah, tersedia jenis kembang lain yang lebih sesuai.', 'm8087'],
+  batu: ['Batu dan tanjakan', 'lug', 'Kembangnya melintang dan dalam, sehingga traksinya kuat di tanah, batu, dan tanjakan.', 'Bersuara bising di aspal dan dapat aus bergerigi.', 'cb332'],
+  proyek: ['Proyek dan hauling', 'blok', 'Tapaknya terbagi menjadi kotak-kotak terpisah, sehingga traksi dan pengeremannya kuat di jalan rusak.', 'Lebih cepat aus dan lebih bising jika sering dipakai di aspal.', 'cb972'],
 };
 const telapak = (k) => `<svg class="gl" viewBox="0 0 176 170" role="img" aria-label="${POLA[k][0]}"><defs><clipPath id="kt"><rect x="8" width="160" height="170" rx="26"/></clipPath></defs><g clip-path="url(#kt)"><rect x="8" width="160" height="170" fill="#26324a"/><g class="rl">${[-120, 0, 120].map((y) => `<g transform="translate(0 ${y})">${POLA[k][1]}</g>`).join('')}</g><rect x="8" width="22" height="170" fill="#0b1426" opacity=".35"/><rect x="146" width="22" height="170" fill="#0b1426" opacity=".35"/></g></svg>`;
 
@@ -92,7 +93,23 @@ const KALK = {
   }),
 };
 
+// ---- Panduan kembang: gambar pengganti untuk jenis yang tidak punya foto produk
+const GK = {
+  polos: '',
+  ht: [44, 74, 102, 132].map((x) => `<path d="M${x} 0V170" class="a"/>`).join('') + Array.from({ length: 12 }, (_, i) => `<path d="M14 ${i * 15}l22 6M140 ${i * 15 + 6}l22-6M52 ${i * 15}l14 4M82 ${i * 15}h12M110 ${i * 15 + 4}l14-4" class="t"/>`).join(''),
+  simetris: [58, 118].map((x) => `<path d="M${x} 0V170" class="a"/>`).join('') + Array.from({ length: 7 }, (_, i) => `<path d="M12 ${i * 26}l36 10M164 ${i * 26}l-36 10M68 ${i * 26 + 6}h40" class="b"/>`).join(''),
+  asimetris: '<path d="M46 0V170M78 0V170" class="a"/><path d="M116 0V170" class="b"/>' + Array.from({ length: 9 }, (_, i) => `<path d="M12 ${i * 20}l26 8" class="t"/>`).join('') + [0, 1, 2, 3].map((i) => `<path d="M126 ${i * 48 + 16}h38" class="b"/>`).join(''),
+  searah: '<path d="M88 0V170" class="a"/>' + Array.from({ length: 7 }, (_, i) => `<path d="M14 ${i * 32 - 20}L78 ${i * 32 + 16}M162 ${i * 32 - 20}L98 ${i * 32 + 16}" class="b"/>`).join(''),
+};
+const gambarKembang = (k, t) => `<svg class="gkb" viewBox="8 0 160 170" role="img" aria-label="Ilustrasi kembang ${t}"><rect x="8" width="160" height="170" rx="22" fill="#26324a"/>${GK[k]}</svg>`;
+export const panduan = (v) => {
+  const g = KEMBANG.find((x) => x.id === v) || KEMBANG[0];
+  return `<p class="kbs1">${g.s}</p>${g.id === 'alat' ? `<p class="tra">${KODETRA.map(([a, b, c]) => `<span><b>${a}</b>${b}<small>tebal ${c}</small></span>`).join('')}</p>` : ''}<div class="kgr">${g.a.map(([, t, l, c, y, n, u, ids, sv]) => { const f = ids.map(produk).find((p) => p.img); return `<article>${f ? `<a class="kbf" href="#produk/${f.id}"><img src="assets/img/${f.img}.webp" alt="Contoh kembang ${t}, ${f.nama}" loading="lazy"></a>` : `<span class="kbf">${gambarKembang(sv, t)}</span>`}<div><h3>${t}</h3><p class="lok">${l}</p><p>${c}</p><p class="utk">${u}</p><ul><li class="y">${y}</li><li class="n">${n}</li></ul>${ids.length ? `<details><summary>${ids.length} produk CPH</summary><p>${ids.map((i) => `<a href="#produk/${i}">${produk(i).nama}</a>`).join('')}</p></details>` : g.id === 'mobil' ? '' : '<p class="fine">Tidak ada contoh pada foto katalog kita.</p>'}</div></article>`; }).join('')}</div><p class="fine">Sebutan lapangan dapat berbeda di setiap daerah. “Kembang tahu”, misalnya, ada yang memakainya untuk blok dan ada yang untuk lug. Pastikan dengan foto.</p>`;
+};
+export const pilKembang = (v) => pil('kembang', KEMBANG.map((g) => [g.id, g.t]), v, 'Jenis kendaraan');
+
 const A = {
+  kembang: { awal: 'truk', html: (v) => pilKembang(v) + '<div class="ko" aria-live="polite"></div>', isi(e, v) { e.querySelector('.ko').innerHTML = panduan(v); } },
   ...KALK,
   kode: { awal: '265/75R16LT', html: (v) => `<label for="s2">Ketik kode di dinding ban</label><input class="f" id="s2" data-ali="kode" autocomplete="off" autocapitalize="characters" value="${v}"><div class="chip">${['195/55R16 87V', '10.00-20 16PR', '11R22.5 148/145K', '265/65R17 112S'].map((x) => `<button type="button" data-al="kode:${x}">${x}</button>`).join('')}</div><div class="ko" aria-live="polite"></div>`, isi(e, v) { const r = ukuran(v); e.querySelector('.ko').innerHTML = r ? `<div class="uz">${r.bagian.map(([a, b, c]) => `<div><b>${a}</b><span>${b}</span><small>${c}</small></div>`).join('')}</div><p><a href="#ban/${encodeURIComponent(v)}">${cocokUkuran(r.kunci).length} ban CPH tersedia dalam ukuran ini</a></p>` : '<p>Kode belum dikenali. Contoh penulisan: 195/55R16 atau 10.00-20 16PR.</p>'; } },
   angin: { awal: '70', html: (v) => `<div class="ko" aria-live="polite"></div><label for="sa">Geser untuk mengubah tekanan angin</label><input id="sa" type="range" min="60" max="140" step="2" value="${v}" data-ali="angin"><div class="rg"><span>Kurang</span><span>Sesuai</span><span>Berlebih</span></div>`, isi(e, v) { const [t, s, c] = teksAngin(+v); e.querySelector('.ko').innerHTML = `${banAngin(+v)}<p class="hs2 ${c}"><b>${t}, ${v}% dari yang dianjurkan</b>${s}</p>`; } },
@@ -102,6 +119,6 @@ const A = {
   beban: { awal: '10000:4', html(v) { const [a, b] = v.split(':'); return `<div class="hg"><label for="sb">Beban per as (kg)<input class="f" id="sb" inputmode="numeric" data-ali="beban" value="${NF(+a)}"></label><label for="sc">Jumlah ban pada as tersebut<select class="f" id="sc" data-ali="beban"><option value="2">2 ban, tunggal</option><option value="4"${b === '4' ? ' selected' : ''}>4 ban, dobel</option></select></label></div><div class="ko" aria-live="polite"></div>`; }, nilai: (e) => `${e.querySelector('#sb').value.replace(/\D/g, '')}:${e.querySelector('#sc').value}`, isi(e, v) { const [a, b] = v.split(':').map(Number), p = a / b, i = LI.findIndex((x) => x >= p), o = e.querySelector('.ko'); o.innerHTML = !a ? '<p>Isi beban per as terlebih dahulu.</p>' : i < 0 ? '<p>Beban ini melebihi batas tabel. Hubungi tim ban CPH.</p>' : p < 300 ? '<p>Periksa kembali angkanya. Beban per ban terlalu kecil untuk truk.</p>' : `<p class="besar"><b>${80 + i}</b><span>kode beban (load index) minimum, lihat ${b === 4 ? 'angka kedua untuk ban dobel' : 'angka pertama untuk ban tunggal'}</span></p><p>${NF(a)} kg dibagi ${b} ban = <b>${NF(p)} kg per ban</b>. Kode ${80 + i} mampu menahan ${NF(LI[i])} kg jika tekanan anginnya sesuai. Gunakan hasil timbangan, bukan angka di surat jalan.</p>`; } },
   jenisev: { awal: 'bev', html: (v) => pil('jenisev', Object.entries(JENIS).map(([k, x]) => [k, x[0]]), v, 'Jenis mobil') + '<div class="ko" aria-live="polite"></div>', isi(e, v) { const [, s, b] = JENIS[v]; e.querySelector('.ko').innerHTML = `<p>${s}</p><ul class="it">${ITEM.map((t, i) => `<li class="${b[i] === '1' ? 'y' : 'n'}">${ik(b[i] === '1' ? 'cek' : 'silang')}<span>${t}</span><small>${b[i] === '1' ? (i === 8 ? 'ditangani bengkel resmi' : 'ada') : 'tidak ada'}</small></li>`).join('')}</ul>`; } },
 };
-export const pasangAlat = (root) => root.querySelectorAll('[data-alat]').forEach((e) => { const a = A[e.dataset.alat]; e.innerHTML = a.html(a.awal); a.isi(e, a.awal); });
+export const pasangAlat = (root) => root.querySelectorAll('[data-alat]').forEach((e) => { const a = A[e.dataset.alat]; const v = KEMBANG.some((g) => g.id === e.dataset.awal) ? e.dataset.awal : a.awal; e.innerHTML = a.html(v); a.isi(e, v); });
 export function tekanAlat(b) { const [k, ...r] = b.dataset.al.split(':'), v = r.join(':'), e = b.closest('[data-alat]'); if (k === 'kode') e.querySelector('#s2').value = v; else b.parentNode.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); A[k].isi(e, v); }
 export function ketikAlat(i) { const e = i.closest('[data-alat]'), a = A[i.dataset.ali]; a.isi(e, a.nilai ? a.nilai(e) : i.value); }

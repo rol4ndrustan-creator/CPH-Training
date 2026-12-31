@@ -1,6 +1,7 @@
 // Lima soal acak setiap hari. Soal yang salah kembali besok, lalu berjarak makin panjang sampai diingat.
 // Catatan disimpan di perangkat ini saja: cphSoal = { s: { idSoal: [tahap, tanggalMuncul] }, d: { tanggal: { q: [idSoal], j: { idSoal: 1|0 } } }, r: [runtun, tanggalTerakhir] }
 import { MODUL, UNITMATERI, DIVISI } from './data.js';
+import { GAMBARSOAL } from '../content/gambar-soal.js';
 import { kode } from '../content/jalur.js';
 export const JUMLAH = 5;
 const JARAK = [1, 3, 7, 14, 30], HAFAL = JARAK.length - 1;
@@ -10,6 +11,8 @@ const sidik = (t) => { let h = 5381; for (const c of t) h = (h * 33 ^ c.charCode
 const KEL = Object.fromEntries(DIVISI.map((d) => [d.id, { id: 'materi-' + d.id, t: `Materi Produk ${d.n}`, d }]));
 export const BANK = [...MODUL.flatMap((m) => m.hari.flatMap((d, i) => (d.b || []).filter((b) => b[1] === 'QUIZ').flatMap((b) => b[3].map(([t, o, a, w]) => ({ id: `${d.id}:${sidik(t)}`, h: d.id, n: i + 1, m, t, o, a, w }))))), ...UNITMATERI.flatMap((u) => u.q.map(([t, o, a, w]) => ({ id: `materi/${u.id}:${sidik(t)}`, h: 'materi/' + u.id, u, m: KEL[u.c], t, o, a, w })))];
 export const judul = (q) => q.u ? q.u.t : `${kode(q.m.id, q.n)}. ${q.m.hari[q.n - 1].t}`;
+// Gambar per soal, menurut urutan soal di pelajaran atau materinya.
+for (const h of new Set(BANK.map((q) => q.h))) BANK.filter((q) => q.h === h).forEach((q, i) => { q.g = GAMBARSOAL[h]?.[i]; });
 const PETA = new Map(BANK.map((q) => [q.id, q]));
 export const soal = (id) => PETA.get(id);
 export const idSoal = (h, t) => `${h}:${sidik(t)}`;
@@ -60,7 +63,7 @@ export default function halamanSoal({ M, $, esc, img, baca, simpan, warna, ik, g
   }
   function tanya(s, id) {
     const q = soal(id), n = s.q.indexOf(id) + 1;
-    M.innerHTML = `<div class="w pg soal" style="${warna(q.m.d)}"><div class="sqh"><h1>${latih ? 'Latihan Tambahan' : 'Latihan Soal Harian'}</h1><span>Soal ${n} dari ${s.q.length}</span>${titik(s, id)}</div><section class="sq"><div class="sqf">${img(q.u ? q.u.img : gambar(q.h))}</div><div class="sqt"><p class="dv">${q.m.t}</p><h2 tabindex="-1">${q.t}</h2><div class="sqo">${acak(q.o.map((o, j) => [o, j])).map(([o, j]) => `<button type="button" data-sq="${j}">${o}</button>`).join('')}</div><div class="sqj" role="status" data-id="${id}"></div></div></section></div>`;
+    M.innerHTML = `<div class="w pg soal" style="${warna(q.m.d)}"><div class="sqh"><h1>${latih ? 'Latihan Tambahan' : 'Latihan Soal Harian'}</h1><span>Soal ${n} dari ${s.q.length}</span>${titik(s, id)}</div><section class="sq"><div class="sqf">${img(q.g || (q.u ? q.u.img : gambar(q.h)))}</div><div class="sqt"><p class="dv">${q.m.t}</p><h2 tabindex="-1">${q.t}</h2><div class="sqo">${acak(q.o.map((o, j) => [o, j])).map(([o, j]) => `<button type="button" data-sq="${j}">${o}</button>`).join('')}</div><div class="sqj" role="status" data-id="${id}"></div></div></section></div>`;
   }
   function hasil(c, h, s) {
     const v = nilai(s), salah = s.q.filter((id) => !s.j[id]).map(soal), r = runtun(c, h);

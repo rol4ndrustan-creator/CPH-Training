@@ -12,3 +12,4 @@ export const alat = (n) => `<div class="al" data-alat="${n}"></div>`;
 // Baris dengan isian keempat = 1 ditonjolkan, sisanya diredam.
 export const btg = (a, m = Math.max(...a.map((x) => x[1]))) => `<div class="btg${a.some((x) => x[3]) ? ' pilih' : ''}">${a.map(([t, v, s, u]) => `<div${u ? ' class="u"' : ''}><span>${t}</span><b>${s || v + '%'}</b><i style="--w:${((v / m) * 100).toFixed(1)}%"></i></div>`).join('')}</div>`;
 export const langkah = (a) => `<ol class="lk">${a.map(([t, s]) => `<li><b>${t}</b><span>${s}</span></li>`).join('')}</ol>`;
+export const cek = (id) => `<p class="mtu"><a href="#tanya/${id}">Pilih dan cetak pertanyaan ini</a></p>`;
