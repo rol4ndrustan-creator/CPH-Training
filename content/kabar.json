@@ -1,114 +1,924 @@
 {
-"diperiksa": "2026-12-30",
-"kabar": [
-{"id": "odol-2027", "utama": true, "tgl": "2026-12-28", "sampai": "2027-04-30", "seg": ["b2b"], "top": ["ban", "aturan"], "wil": "Nasional", "bukti": "berita",
- "t": "Penindakan Truk ODOL Dimulai 1 Januari 2027",
- "r": "Masa peringatan berakhir pada akhir Desember 2026. Penindakan memakai tilang elektronik di sekitar 51 titik, sedangkan operasi gabungan direncanakan mulai 6 Januari. Truk dengan ukuran bak yang tidak sesuai diberi waktu normalisasi sampai akhir Juni 2027. Denda Rp50 juta masih berupa usulan.",
- "a": "Muatan per perjalanan akan turun ke batas legal. Akibatnya, pelanggan perlu menghitung ulang biaya per ton, jumlah rit, dan jumlah unit. Awali pembicaraan dari kode beban (load index) dan tekanan angin yang benar.",
- "k": "“Mulai Januari muatannya harus disesuaikan, Pak. Bagaimana kalau kita hitung ulang biaya ban per kilometer dengan muatan yang baru, supaya tarif angkutnya tetap menguntungkan?”",
- "h": "Jangan membantu pelanggan mencari ban untuk muatan di atas batas. Jangan menyampaikan denda Rp50 juta sebagai aturan yang sudah berlaku.",
- "p": ["ah30", "cr926-plus", "cb332"],
- "l": [["CNBC Indonesia, 28 Des 2026", "https://www.cnbcindonesia.com/news/20261228113706-4-797668/kemenhub-beberkan-pr-kesiapan-ri-jelang-zero-odol-per-1-januari-2027"], ["Kabar Bisnis", "https://www.kabarbisnis.com/read/28138485/mulai-1-januari-2027-truk-odol-dikenakan-tilang-etle-di-51-titik"], ["Katadata: denda masih usulan", "https://katadata.co.id/berita/industri/6ac07fbcb2b66/berlaku-2027-kemenhub-usul-denda-rp-50-juta-bagi-truk-pelanggar-odol"]]},
-{"id": "harga-ban-truk", "utama": true, "tgl": "2026-12-29", "sampai": "2027-02-28", "seg": ["b2b"], "top": ["ban", "pasar"], "wil": "Nasional", "bukti": "satu sumber",
- "t": "Harga Ban Truk Naik 20 sampai 30% Sejak April",
- "r": "Menurut pengusaha truk anggota Aptrindo, harga ban truk naik 20 sampai 30% sejak April 2026. Sementara itu, ongkos angkut hanya dapat naik 10 sampai 15%.",
- "a": "Pelanggan semakin sensitif terhadap harga, tetapi juga lebih terbuka untuk membahas umur ban. Jelaskan selisih harga antarmerek melalui biaya per kilometer dan pemeriksaan tekanan angin secara rutin.",
- "k": "“Harga ban memang sedang naik semua, Pak. Yang masih bisa kita usahakan itu jarak tempuhnya. Boleh saya cek angin dan sisa kembang di lima unit dulu?”",
- "h": "Angka ini berasal dari pengusaha truk, bukan data resmi. Cocokkan dengan daftar harga CPH sebelum membahasnya dengan pelanggan.",
- "p": ["ah30", "cb972", "as868"],
- "l": [["Demokratis, 29 Des 2026", "https://demokratis.co.id/pengusaha-truk-hadapi-kenaikan-harga-ban"]]},
-{"id": "harga-oli", "tgl": "2026-12-15", "sampai": "2027-02-28", "seg": ["b2b", "b2c"], "top": ["pelumas", "pasar"], "wil": "Nasional", "bukti": "berita",
- "t": "Harga Oli Naik Bertahap Sepanjang 2026",
- "r": "Bengkel di Jakarta melaporkan harga oli motor naik 50 sampai 70% sejak Lebaran. Motul Indonesia menyebut biaya produksinya naik 80 sampai 120%. Perusahaan tersebut sudah tiga kali menaikkan harga dengan total sekitar 32%.",
- "a": "Pelanggan dapat beralih ke oli yang mutunya lebih rendah atau tidak jelas asalnya. Hitung bersama pelanggan jumlah penggantian oli dalam setahun, lalu tunjukkan bukti keaslian produk CPH.",
- "k": "“Kalau harga oli sedang naik, yang kita hemat sebaiknya frekuensi gantinya, Pak, bukan mutunya. Kita buktikan dulu lewat cek sampel oli di satu unit, bagaimana?”",
- "h": "Angka tersebut berasal dari merek lain dan bengkel di Jakarta. Jangan memakainya sebagai alasan kenaikan harga CPH.",
- "p": ["mobil-delvac-1-5w-40", "mobil-delvac-modern-15w-40-super-fleet", "car-super-aiop"],
- "l": [["Kompas, 4 Des 2026", "https://otomotif.kompas.com/read/2026/12/04/074200715/harga-oli-motor-naik-hingga-70-persen-sejak-lebaran-2026"], ["Jawa Pos, 15 Des 2026", "https://www.jawapos.com/otomotif/2612150287/biaya-produksi-oli-melonjak-120-persen-ini-strategi-motul-hadapi-krisis?page=all"]]},
-{"id": "b50", "tgl": "2026-12-11", "sampai": "2027-06-30", "seg": ["b2b", "b2c"], "top": ["pelumas", "aturan"], "wil": "Nasional", "bukti": "berita",
- "t": "B50 Sudah Berlaku dan Dilanjutkan pada 2027",
- "r": "Solar dengan 50% biodiesel wajib dipakai sejak 1 Juli 2026. Pada 11 Desember, pemerintah menyatakan B50 dilanjutkan pada 2027. Mitsubishi Fuso menyarankan penggantian filter solar dan water separator setiap 10.000 km. Pendapat pabrikan mengenai umur filter masih berbeda-beda.",
- "a": "Aturan ini berdampak pada semua pelanggan diesel. Tawarkan tiga hal, yaitu pembuangan air di separator secara rutin, stok filter, dan cek sampel oli untuk mengetahui apakah ada solar yang masuk ke oli.",
- "k": "“Sejak pakai B50, filter solarnya diganti setiap berapa kilometer, Pak? Kalau boleh, kami ambil satu sampel oli untuk memastikan ada solar yang masuk atau tidak.”",
- "h": "Kami belum menemukan jadwal ganti oli khusus untuk B50. Jangan menyarankan jadwal yang lebih cepat atau lebih lama tanpa buku manual atau hasil laboratorium.",
- "p": ["mobil-delvac-modern-15w-40-super-fleet", "mobil-delvac-modern-15w-40-super-defense"],
- "l": [["CNBC Indonesia, 1 Jul 2026", "https://www.cnbcindonesia.com/news/20260701080925-4-747027/resmi-mandatori-bbm-biodiesel-b50-berlaku-1-juli-2026-ini-aturannya"], ["Suara, 11 Des 2026", "https://www.suara.com/bisnis/2026/12/11/143822/pemerintah-batal-ke-b60-airlangga-pastikan-b50-tetap-jalan-pada-2027"], ["Warta Ekonomi: saran Fuso", "https://wartaekonomi.co.id/read626266/biodiesel-b50-berlaku-ini-tips-merawat-mesin-diesel-dari-mitsubishi-fuso"]]},
-{"id": "ev-nasional", "utama": true, "tgl": "2026-12-26", "sampai": "2027-02-15", "seg": ["b2c", "b2b"], "top": ["ev", "pasar"], "wil": "Nasional", "bukti": "berita",
- "t": "Hampir 1 dari 5 Mobil Baru Merupakan Mobil Listrik Penuh",
- "r": "Pada Januari sampai November 2026 terjual 150.666 mobil listrik, atau 17,8% dari pasar. Pangsa pasarnya setahun sebelumnya 11,6%. Dua model terlaris adalah BYD Atto 1 (33.683) dan Jaecoo J5 (32.982).",
- "a": "Mobil listrik tidak memerlukan oli mesin, tetapi tetap memerlukan ban dan aki 12V. Hafalkan ukuran ban EV terlaris agar Anda siap menjawab pertanyaan pelanggan.",
- "k": "“Mobil listrik bobotnya lebih berat dan tarikannya langsung terasa, Bu. Jadi, kode beban di dinding ban harus sama atau lebih tinggi dari ban bawaannya.”",
- "h": null, "p": ["ion-evo", "ventus-prime4"],
- "l": [["CNBC Indonesia, 26 Des 2026", "https://www.cnbcindonesia.com/news/20261226092353-4-797289/bukan-jaecoo-j5-aira-ev-mobil-listrik-ini-sah-jadi-raja-jalanan-ri"]]},
-{"id": "ev-sulawesi", "tgl": "2026-11-10", "sampai": "2027-04-30", "seg": ["b2c", "b2b"], "top": ["ev", "pasar"], "wil": "Sulawesi", "bukti": "berita",
- "t": "Kendaraan Listrik di Sulselrabar Naik 53,7% dalam Enam Bulan",
- "r": "PLN mencatat 3.441 kendaraan listrik di Sulawesi Selatan, Tenggara, dan Barat per 9 Oktober 2026. Jumlah SPKLU mencapai 84 unit, yaitu 65 di Sulsel, 12 di Sultra, dan 7 di Sulbar.",
- "a": "Jumlahnya masih kecil dibandingkan ratusan ribu mobil biasa, tetapi sebagian besar berada di Makassar. Prioritaskan kunjungan ke toko dan bengkel di sekitar SPKLU.",
- "k": "“Apakah sudah ada pelanggan mobil listrik yang datang ke bengkel Bapak? Saya bisa bawakan daftar ukuran bannya, supaya Bapak tidak perlu menolak pelanggan.”",
- "h": "Artikel tersebut menyebut kendaraan listrik, sehingga belum tentu semuanya mobil.",
- "p": ["ventus-prime4", "ion-evo", "gs-mf"],
- "l": [["Republika", "https://news.republika.co.id/berita/tn6b8r1130000/kendaraan-listrik-di-sulselrabar-tumbuh-537-persen-pln-operasikan-84-spklu"], ["Rakyat Sulsel, 10 Nov 2026", "https://rakyatsulsel.fajar.co.id/2026/11/10/mobil-listrik-tak-lagi-terbatas-di-perkotaan/"]]},
-{"id": "ev-insentif", "tgl": "2026-12-29", "sampai": "2027-02-28", "seg": ["b2c"], "top": ["ev", "aturan"], "wil": "Nasional", "bukti": "satu sumber",
- "t": "Insentif Mobil Listrik 2027 Belum Pasti",
- "r": "Insentif dari pemerintah pusat sudah berakhir. Sampai akhir Desember, aturan penggantinya belum terbit. Informasi mengenai rencananya masih berbeda-beda di setiap media.",
- "a": "Penjualan EV pada awal 2027 dapat turun atau naik tajam. Jangan menimbun ukuran ban khusus EV. Untuk sementara, pesan barang sesuai permintaan.",
- "k": "“Untuk aturan pajaknya, sebaiknya kita tunggu pengumuman resmi dulu, Pak. Kalau soal bannya, saya bisa bantu dari sekarang.”",
- "h": "Jangan menjanjikan potongan pajak apa pun.", "p": ["ion-evo"],
- "l": [["Journalarta, 29 Des 2026", "https://journalarta.com/news/2026/12/29/kendaraan-bermotor-listrik-insentif-2027/"]]},
-{"id": "toyota-sulawesi", "utama": true, "tgl": "2026-11-12", "sampai": "2027-03-31", "seg": ["b2c", "b2b"], "top": ["pasar", "ban", "pelumas"], "wil": "Sulawesi", "bukti": "berita",
- "t": "Sekitar 4 dari 10 Mobil Baru di Sulawesi adalah Toyota",
- "r": "Kalla Toyota menjual 12.558 unit sampai Juli 2026 di Sulsel, Sulbar, Sulteng, dan Sultra dengan pangsa pasar 37,3%. Penjualan Oktober mencapai 2.075 unit. Rush terjual 2.509 unit sampai Juli. Hilux 4x4 terjual 850 unit pada semester pertama dengan pangsa 83,9%.",
- "a": "Hafalkan data Rush, Avanza, Calya, Innova, dan Hilux terlebih dahulu. Pelanggan Hilux juga dapat menjadi awal hubungan dengan perusahaan tambang dan kontraktor.",
- "k": "“Unit Hilux di sini ada berapa, Pak? Untuk unit yang masuk tambang dan yang hanya dipakai antarkantor, bannya sebaiknya dibedakan.”",
- "h": "Semua angka berasal dari rilis dealer.", "p": ["dynapro-at2-xtreme-rf12", "dynapro-mt2-rt05", "car-super-aiop"],
- "l": [["Berita Pedoman, 12 Agu 2026", "https://beritapedoman.com/2026/08/12/kalla-toyota-kembali-rajai-pasar-otomotif-di-sulawesi-bukukan-pertumbuhan-114-persen/"], ["Klik Sulteng, 26 Jul 2026", "https://kliksulteng.id/2026/07/26/toyota-hadirkan-new-hilux-mesin-1gd-lebih-tangguh-kuasai-market-share-839-persen-di-wilayah-kalla-toyota/"], ["Kendari News, 12 Nov 2026", "https://kendarinews.com/2026/11/12/rekor-penjualan-oktober-2026-kalla-toyota-dan-kalla-toyota-trust-catat-lonjakan-pesat-penjualan-kendaraan-di-kawasan-sulawesi/"]]},
-{"id": "nikel-rkab", "tgl": "2026-12-11", "sampai": "2027-03-31", "seg": ["b2b"], "top": ["pasar", "pelumas", "ban"], "wil": "Sulawesi", "bukti": "berita",
- "t": "Kuota Bijih Nikel 2027 Direncanakan Turun Lagi",
- "r": "Kuota bijih nikel tercatat 379 juta ton pada 2025 dan sekitar 290 sampai 300 juta ton pada 2026. Untuk 2027, kuotanya direncanakan sekitar 250 juta ton. Kami belum menemukan keputusan finalnya.",
- "a": "Volume pekerjaan dan kelancaran pembayaran kontraktor tambang dapat berubah. Tanyakan RKAB yang sudah disetujui dan jam kerja unit sebelum memberikan tempo panjang.",
- "k": "“Rencana produksi untuk tahun depan sudah keluar, Pak? Kalau sudah ada gambarannya, stok ban dan oli bisa saya siapkan, jadi Bapak tidak perlu menumpuk barang.”",
- "h": "Keputusan batas kredit tetap berada pada atasan dan bagian keuangan.", "p": ["mobil-dte-20-ultra", "mobilgrease-xhp"],
- "l": [["CNBC Indonesia, 11 Des 2026", "https://www.cnbcindonesia.com/news/20261211135531-4-793321/biar-gak-banjir-produksi-nikel-dalam-rkab-2027-dibatasi-250-juta-ton"], ["Katadata, Okt 2026", "https://katadata.co.id/berita/energi/6ae329099752e/esdm-rampungkan-revisi-rkab-nikel-2026-kuota-produksi-naik-30-juta-ton"]]},
-{"id": "truk-listrik-tambang", "tgl": "2026-11-23", "sampai": "2027-05-31", "seg": ["b2b"], "top": ["ev", "ban", "pelumas"], "wil": "Sulawesi", "bukti": "berita",
- "t": "Truk Listrik Sudah Beroperasi di Kawasan Nikel",
- "r": "Sebanyak 37 dump truck listrik beroperasi di Morosi, Konawe, dengan sistem tukar baterai. Kawasan IMIP di Morowali melaporkan 502 kendaraan listrik pada akhir 2025, dan lebih dari 200 di antaranya adalah dump truck.",
- "a": "Unit listrik tidak lagi memerlukan oli mesin. Namun, ban, gemuk (grease), oli hidrolik, oli gardan, dan coolant masih dibutuhkan. Tawarkan paket perawatan tanpa oli mesin.",
- "k": "“Untuk unit listriknya, kebutuhan gemuk dan oli hidrolik ditangani siapa, Pak? Kalau berkenan, saya buatkan daftarnya.”",
- "h": "Jumlah unit berbeda di setiap laporan. Coolant dan oli transmisi harus sesuai spesifikasi pabrikan unit.", "p": ["mobilgrease-xhp", "mobil-dte-20-ultra", "cb332"],
- "l": [["Liputan6, 23 Nov 2026", "https://www.liputan6.com/otomotif/read/8340771/tekan-biaya-operasional-gotion-operasikan-37-truk-listrik-di-tambang-nikel"], ["Media Indonesia", "https://mediaindonesia.com/nusantara/840768/dukung-net-zero-emission-pt-imip-operasikan-502-unit-kendaraan-listrik-di-morowali"]]},
-{"id": "oli-palsu", "tgl": "2026-12-15", "sampai": "2027-06-30", "seg": ["b2c", "b2b"], "top": ["pelumas"], "wil": "Nasional", "bukti": "berita",
- "t": "Oli Palsu Dibongkar di Jakarta, Karawang, dan Denpasar",
- "r": "Terdapat tiga penggerebekan pada September sampai Desember 2026. Di Karawang, 3.952 botol disita, dan sebagian produknya sudah dijual ke bengkel serta toko online. Di Denpasar, jumlahnya 1.530 botol. Tidak ada laporan yang menyebut merek Mobil.",
- "a": "Tunjukkan bukti keaslian barang berupa faktur, kode produksi, dan foto segel saat serah terima. Bukti ini paling dibutuhkan oleh bengkel kecil.",
- "k": "“Setiap pengiriman, segel dan kode produksinya saya foto lalu saya kirim ke Bapak. Jadi, kalau ada pelanggan yang bertanya, Bapak punya buktinya.”",
- "h": "Jangan menuduh toko lain menjual barang palsu.", "p": ["car-super-aiop", "mobil-delvac-modern-15w-40-super-defense"],
- "l": [["Pojoksatu, Nov 2026", "https://pojoksatu.id/karawang/polresta-karawang-bongkar-bisnis-oli-palsu-dipasarkan-ke-bengkel-hingga-online"], ["Gridoto, Des 2026", "https://www.gridoto.com/read/224443025/gudang-oli-palsu-di-denpasar-bali-diobrak-abrik-polisi-ditemukan-tiga-merek-terkenal-ini"], ["Metro TV, Sep 2026", "https://www.metrotvnews.com/read/b2lC6x0r-oli-palsu-di-jakbar-dijual-seharga-oli-asli"]]},
-{"id": "aki-besar-mf", "tgl": "2026-07-27", "sampai": "2027-07-31", "seg": ["b2b"], "top": ["aki"], "wil": "Nasional", "bukti": "resmi",
- "t": "GS Astra Punya Aki Bebas Perawatan untuk Truk dan Alat Berat",
- "r": "Tipenya adalah MF N120 (120 Ah, CCA 820 A), N150 (150 Ah, 1.000 A), dan N200 (200 Ah, 1.100 A). Pabrikan menyebut penggunaannya untuk truk Fuso, bus Hino, excavator kelas PC300 dan PC400, serta HD465 dan HD785.",
- "a": "Tawarkan aki ini kepada pelanggan armada yang akinya sering kering karena jarang diperiksa. Untuk unit 24V, tawarkan per pasang.",
- "k": "“Yang biasa mengecek air aki di site siapa, Pak? Kalau belum ada petugasnya, sekarang ada aki kering (MF) untuk ukuran truk. Bisa kita coba di satu unit dulu, dua aki sekaligus.”",
- "h": "Cocokkan ukuran dudukan dan posisi kepala aki. Tanyakan stok CPH sebelum menawarkan.", "p": ["gs-mf"],
- "l": [["GS Astra, 27 Jul 2026", "https://www.gs.astra.co.id/news/gs-battery-strengthens-its-product-portfolio-with-the-launch-of-mf-big-type-n120-n150-and-n200/"]]},
-{"id": "limbah-b3", "tgl": "2026-12-29", "sampai": "2027-03-31", "seg": ["b2b"], "top": ["aki", "pelumas", "aturan"], "wil": "Nasional", "bukti": "satu sumber",
- "t": "Aturan Limbah B3 Dilaporkan Berganti",
- "r": "Satu konsultan menulis bahwa Permen LH 19/2026 menggantikan Permen LHK 6/2021 sejak 28 Desember 2026. Aki bekas dan oli bekas tetap termasuk limbah B3.",
- "a": "Pelanggan armada dan bengkel kemungkinan akan menanyakan hal ini. Sampaikan bahwa aturannya dilaporkan berganti, lalu sarankan pemakaian jasa pengelola limbah berizin.",
- "k": "“Aki dan oli bekasnya selama ini disimpan di mana dan diambil siapa, Pak? Sebaiknya pastikan pengelolanya berizin dan dokumennya ada.”",
- "h": "Kami belum membaca naskah resminya. Jangan menjanjikan bahwa CPH akan mengambil aki bekas sebelum perusahaan memastikan izinnya.", "p": ["gs-premium", "incoe-premium"],
- "l": [["CR Enviro, 29 Des 2026", "https://cr-enviro.com/2026/12/29/permen-lh-19-2026-limbah-b3-apa-beda-dengan-permen-6-2021/"]]},
-{"id": "api-cl4", "tgl": "2026-12-29", "sampai": "2027-06-30", "seg": ["b2b"], "top": ["pelumas"], "wil": "Global", "bukti": "berita",
- "t": "Kode Oli Diesel Baru: API CL-4 dan FB-4",
- "r": "Lisensi pertama berlaku mulai 1 Januari 2027. CL-4 dirancang agar dapat dipakai pada mesin yang saat ini memerlukan CK-4 atau kode yang lebih lama. FB-4 terutama ditujukan untuk mesin baru yang memintanya.",
- "a": "Pelanggan tidak perlu terburu-buru mengganti oli. Pahami perbedaan kode ini agar Anda dapat menjawab pertanyaan kepala bengkel.",
- "k": "“Kode barunya memang sudah keluar, Pak. Untuk unit Bapak yang sekarang, olinya tetap mengikuti yang tertulis di buku manual.”",
- "h": "Jangan mengisi oli FB-4 ke mesin lama. Tanggal peluncuran produknya di Indonesia belum tersedia.", "p": ["mobil-delvac-1-5w-40"],
- "l": [["Lubes'n'Greases", "https://www.lubesngreases.com/lubereport-americas/10_51/api-moves-pc-12-hdeo-category-toward-2027-licensing/"], ["Chevron: kecocokan mesin", "https://www.chevronlubricants.com/en_us/home/learning/from-chevron/heavy-duty-diesel-vehicles-and-equipment/the-road-ahead-is-clear-for-pc-12.html"]]},
-{"id": "sni-ban", "tgl": "2026-09-17", "sampai": "2027-06-30", "seg": ["b2b", "b2c"], "top": ["ban", "aturan"], "wil": "Nasional", "bukti": "berita",
- "t": "Aturan SNI Ban Diperbarui",
- "r": "Permenperin 9/2025 menggantikan aturan SNI ban yang lama. Aturan tersebut kemudian diubah melalui Permenperin 24/2026 yang berlaku 17 September 2026. SNI pelumas kini diatur dalam Permenperin 8/2025.",
- "a": "Informasi ini berguna untuk tender dan pengadaan perusahaan. Siapkan salinan sertifikat dari prinsipal sebelum pelanggan memintanya.",
- "k": "“Untuk kelengkapan berkas pengadaannya, sertifikat SNI dari prinsipal akan saya kirim bersama surat penawaran, Pak.”",
- "h": "Kami belum membaca rincian pasalnya. Minta dokumen terbaru dari prinsipal.", "p": [],
- "l": [["BPK: Permenperin 9/2025", "https://peraturan.bpk.go.id/Details/321105/permenperin-no-9-tahun-2025"], ["Veritask: perubahan 24/2026", "https://veritask.ai/id/artikel/pelonggaran-persyaratan-peralatan-uji-dalam-sertifikasi-sni-ban-melalui-permenperin-24-2026"]]}
-]}
+ "diperiksa": "2026-12-31",
+ "agenda": [
+  [
+   "2027-01-01",
+   "Penindakan truk ODOL dimulai",
+   "odol-2027"
+  ],
+  [
+   "2027-01-01",
+   "Lisensi oli API CL-4 berlaku",
+   "api-cl4"
+  ],
+  [
+   "2027-01-06",
+   "Operasi gabungan truk ODOL",
+   "odol-2027"
+  ],
+  [
+   "2027-06-30",
+   "Batas penyesuaian ukuran bak truk",
+   "odol-2027"
+  ]
+ ],
+ "kabar": [
+  {
+   "id": "truk-naik",
+   "utama": 3,
+   "tgl": "2026-12-09",
+   "sampai": "2027-02-28",
+   "seg": [
+    "b2b"
+   ],
+   "top": [
+    "pasar",
+    "ban",
+    "pelumas"
+   ],
+   "wil": "Nasional",
+   "bukti": "berita",
+   "t": "Penjualan Truk Baru Naik Hampir 60 Persen",
+   "i": "Truk baru perlu servis pertama dan ban pengganti. Datangi pemiliknya lebih awal.",
+   "n": [
+    "84.661",
+    "truk terjual Januari sampai November, naik 59,74%"
+   ],
+   "img": "n-truk-canter",
+   "cap": "Mitsubishi Fuso Canter di pameran GIICOMVEC, 2026. Foto: Sulthan Naufal, CC BY-SA 4.0",
+   "r": "Data GAIKINDO menunjukkan penjualan retail truk mencapai 84.661 unit pada Januari sampai November 2026. Pada periode yang sama tahun lalu jumlahnya 52.999 unit. Mitsubishi Fuso menjual 6.030 unit pada November saja, naik 17,2% dari Oktober. Penjualan Hino pada bulan yang sama 3.517 unit.",
+   "a": "Armada pelanggan bertambah, sehingga kebutuhan oli, filter, dan ban pengganti ikut naik dalam beberapa bulan ke depan. Catat pelanggan yang baru menambah unit, beserta tipe dan ukuran bannya.",
+   "k": "“Saya dengar Bapak baru menambah unit. Boleh saya catat tipe dan ukuran bannya? Jadi saat waktunya servis atau ganti ban, barangnya sudah saya siapkan.”",
+   "h": "Angka ini berlaku untuk seluruh Indonesia. Data khusus Sulawesi belum kami temukan.",
+   "p": [
+    "mobil-delvac-modern-15w-40-super-defense",
+    "cb972",
+    "ah30"
+   ],
+   "l": [
+    [
+     "Demokratis: truk jadi penopang utama",
+     "https://demokratis.co.id/penjualan-mobil-truk-komersial-2026"
+    ],
+    [
+     "Sultra Media: data GAIKINDO",
+     "https://www.sultramedia.id/gaikindo-penjualan-mobil-truk-2026"
+    ],
+    [
+     "VIVA: penjualan truk November 2026",
+     "https://www.viva.co.id/otomotif/1949689-penjualan-truk-november-2026-melonjak-mitsubishi-fuso-tembus-6000-unit"
+    ]
+   ]
+  },
+  {
+   "id": "bbm-2027",
+   "tgl": "2026-12-29",
+   "sampai": "2027-01-31",
+   "seg": [
+    "b2b",
+    "b2c"
+   ],
+   "top": [
+    "pasar",
+    "aturan"
+   ],
+   "wil": "Nasional",
+   "bukti": "berita",
+   "t": "Harga Solar Subsidi 2027 Belum Diputuskan",
+   "i": "Siapkan hitungan biaya per kilometer. Jangan menyebut harga baru sebagai kepastian.",
+   "n": [
+    "Rp6.800",
+    "harga Biosolar per liter pada akhir 2026"
+   ],
+   "img": "n-spbu-solar",
+   "cap": "Pompa BBM di SPBU Pertamina, 2022. Foto: Henri Aja, CC BY-SA 4.0",
+   "r": "Sampai akhir Desember 2026, pemerintah belum menetapkan harga BBM subsidi untuk 2027. Harga Biosolar masih Rp6.800 per liter. Angka Rp8.800 yang beredar di media baru sebatas skenario.",
+   "a": "Solar merupakan biaya terbesar armada. Jika harganya naik, pelanggan akan mencari penghematan lain. Tekanan angin yang benar dan ban yang tepat menjadi bahan pembicaraan yang relevan.",
+   "k": "“Harga solar memang belum pasti, Pak. Yang bisa kita kendalikan sekarang tekanan anginnya. Boleh saya bantu cek beberapa unit minggu ini?”",
+   "h": "Periksa pengumuman resmi Pertamina atau Kementerian ESDM sebelum menyebut harga. Jangan menjanjikan persentase penghematan solar.",
+   "p": [
+    "ah30",
+    "cr926-plus"
+   ],
+   "l": [
+    [
+     "Warta Bela Negara: belum diputuskan",
+     "https://wartabelanegara.com/harga-bbm-1-januari-2027-belum-diputuskan-pertalite-masih-rp10-000/"
+    ],
+    [
+     "Afu: daftar harga per 29 Desember",
+     "https://afu.id/ekonomi/benarkah-bbm-naik-1-januari-2027-ini-pernyataan-terbaru-airlangga-dan-daftar-lengkap-harga-bbm-per-29-desember"
+    ]
+   ]
+  },
+  {
+   "id": "alat-berat-turun",
+   "tgl": "2026-12-27",
+   "sampai": "2027-02-28",
+   "seg": [
+    "b2b"
+   ],
+   "top": [
+    "pasar",
+    "pelumas",
+    "ban"
+   ],
+   "wil": "Nasional",
+   "bukti": "berita",
+   "t": "Penjualan Alat Berat Komatsu Turun 17,7 Persen",
+   "i": "Pelanggan cenderung merawat unit lama. Tawarkan cek oli dan gemuk.",
+   "n": [
+    "3.570 unit",
+    "Komatsu terjual sampai November, turun 17,7%"
+   ],
+   "img": "s-quarry",
+   "cap": "Excavator Komatsu di lokasi tambang batu. Rincian foto ada di halaman Kredit Gambar",
+   "r": "United Tractors menjual 3.570 unit alat berat Komatsu sampai November 2026, turun 17,7% dibandingkan tahun sebelumnya. Penjualan pada November tercatat 245 unit. Porsi pertambangan dalam penjualan turun menjadi sekitar 50%.",
+   "a": "Menurut kami, lebih sedikit unit baru berarti unit lama dipakai lebih lama. Unit seperti ini memerlukan cek sampel oli, gemuk yang tepat, dan pemeriksaan ban secara rutin.",
+   "k": "“Kalau unitnya masih mau dipakai beberapa tahun lagi, Pak, bagaimana kalau kita ambil sampel olinya dulu? Dari situ kelihatan bagian mana yang perlu diperhatikan.”",
+   "h": "Data ini hanya untuk Komatsu melalui United Tractors dan berlaku nasional. Merek lain bisa berbeda.",
+   "p": [
+    "mobil-dte-20-ultra",
+    "mobilgrease-xhp",
+    "mobil-delvac-legend-15w-40"
+   ],
+   "l": [
+    [
+     "Bisnis.com, 27 Des 2026",
+     "https://market.bisnis.com/read/20261227/192/2032320/penjualan-alat-berat-united-tractors-untr-terkoreksi-per-november-2026"
+    ],
+    [
+     "Bisnis Indonesia, 29 Des 2026",
+     "https://epaper.bisnis.com/articles/read/20261229/441/2032591/untr-jual-3570-unit-alat-berat"
+    ]
+   ]
+  },
+  {
+   "id": "jalan-sulsel",
+   "tgl": "2026-12-20",
+   "sampai": "2027-06-30",
+   "seg": [
+    "b2b"
+   ],
+   "top": [
+    "pasar",
+    "ban",
+    "pelumas"
+   ],
+   "wil": "Sulawesi",
+   "bukti": "berita",
+   "t": "Proyek Jalan Sulsel Berlanjut sampai Akhir 2027",
+   "i": "Kontraktor jalan di Sidrap, Pinrang, Enrekang, dan Soppeng layak dikunjungi.",
+   "n": [
+    "254,85 km",
+    "jalan pada Paket 3, selesai 45,18%"
+   ],
+   "img": "n-perbaikan-jalan",
+   "cap": "Ilustrasi perbaikan jalan, Kebumen. Foto: SATELIT BM, CC BY-SA 4.0",
+   "r": "Paket 3 program jalan tahun jamak Sulawesi Selatan mencapai 45,18% pada Desember 2026, di atas target 42,09%. Paket ini mencakup 15 ruas di Sidrap, Pinrang, Enrekang, dan Soppeng, dengan target selesai Desember 2027. Beberapa paket lain masih di bawah target.",
+   "a": "Proyek jalan memakai dump truck, grader, compactor, dan excavator setiap hari. Tawarkan ban, oli mesin, oli hidrolik, dan gemuk kepada kontraktor serta pemilik unit sewaan di sekitar lokasi.",
+   "k": "“Unit di proyek ini jalan setiap hari ya, Pak? Kalau jadwal servisnya boleh saya lihat, stok oli dan gemuknya bisa saya siapkan supaya alatnya tidak menunggu.”",
+   "h": "Pastikan siapa yang membeli barang: kontraktor utama, subkontraktor, atau pemilik unit sewaan.",
+   "p": [
+    "mobil-delvac-modern-15w-40-super-defense",
+    "mobil-dte-20-ultra",
+    "mobilgrease-xhp"
+   ],
+   "l": [
+    [
+     "Suara Sulsel, 20 Des 2026",
+     "https://sulsel.suara.com/read/2026/12/20/154124/anggaran-infrastruktur-terus-digelontorkan-bagaimana-nasib-jalan-rusak-di-sulsel"
+    ],
+    [
+     "Rakyat Sulsel, 6 Des 2026",
+     "https://rakyatsulsel.fajar.co.id/2026/12/06/pemprov-sulsel-klaim-paket-3-myp-jalan-lampaui-target/"
+    ],
+    [
+     "detikSulsel: cakupan Paket 3",
+     "https://www.detik.com/sulsel/berita/d-8580925/bumi-karsa-raih-apresiasi-dprd-sulsel-atas-progres-positif-myp-paket-3"
+    ]
+   ]
+  },
+  {
+   "id": "hujan-sulawesi",
+   "tgl": "2026-12-30",
+   "sampai": "2027-02-28",
+   "seg": [
+    "b2c",
+    "b2b"
+   ],
+   "top": [
+    "ban",
+    "aki"
+   ],
+   "wil": "Sulawesi",
+   "bukti": "berita",
+   "t": "Puncak Musim Hujan di Sulsel Diperkirakan Januari",
+   "i": "Ajak pelanggan memeriksa sisa kembang ban dan kondisi aki.",
+   "n": [
+    "Januari",
+    "perkiraan puncak hujan di Sulawesi Selatan"
+   ],
+   "img": "n-jalan-banjir",
+   "cap": "Ilustrasi jalan setelah banjir, Aceh Tamiang, 2025. Foto: BNPB, domain publik",
+   "r": "BMKG memperkirakan puncak musim hujan di Sulawesi Selatan terjadi pada Januari 2027. BMKG juga meminta warga Sulawesi Tenggara mewaspadai hujan disertai petir sampai 3 Januari.",
+   "a": "Ban dengan kembang tipis lebih mudah selip di jalan basah. Musim ini tepat untuk menawarkan pemeriksaan ban, wiper, lampu, dan aki kepada pemilik mobil. Untuk tambang dan proyek, tanyakan jalan yang berlumpur.",
+   "k": "“Sebelum hujannya makin sering, boleh saya ukur dulu sisa kembang bannya, Bu? Cuma sebentar, dan tidak ada biaya.”",
+   "h": "Jangan menakut-nakuti pelanggan. Tunjukkan hasil pengukuran kembang bannya.",
+   "p": [
+    "ventus-prime4",
+    "dynapro-at2-xtreme-rf12",
+    "gs-mf"
+   ],
+   "l": [
+    [
+     "Metro TV: prakiraan BMKG",
+     "https://www.metrotvnews.com/read/ba4CvYlm-prakiraan-bmkg-puncak-musim-hujan-diprediksi-desember-hingga-februari-2027"
+    ],
+    [
+     "ANTARA: peringatan untuk Sultra",
+     "https://www.antaranews.com/berita/5942675/bmkg-waspadai-hujan-disertai-petir-hingga-3-januari-2027-di-sultra"
+    ]
+   ]
+  },
+  {
+   "id": "pelabuhan-makassar",
+   "tgl": "2026-09-21",
+   "sampai": "2027-03-31",
+   "seg": [
+    "b2b"
+   ],
+   "top": [
+    "pasar",
+    "ban"
+   ],
+   "wil": "Sulawesi",
+   "bukti": "berita",
+   "t": "Peti Kemas Makassar New Port Naik 24,2 Persen",
+   "i": "Perusahaan trailer dan ekspedisi pelabuhan menjadi sasaran kunjungan.",
+   "n": [
+    "317.219 TEUs",
+    "Januari sampai Agustus 2026"
+   ],
+   "img": "n-pelabuhan-makassar",
+   "cap": "Pelabuhan Soekarno-Hatta Makassar, 2020. Foto: RianHS, CC BY-SA 4.0",
+   "r": "Arus peti kemas di Makassar New Port mencapai 317.219 TEUs pada Januari sampai Agustus 2026, naik 24,2% dari 255.378 TEUs. Hasil pertanian dan nikel menjadi pendorongnya. Kendari juga naik 15,7% dan Parepare 16,3%.",
+   "a": "Lebih banyak peti kemas berarti lebih banyak perjalanan trailer dari dan ke pelabuhan. Data perusahaan trailer di Makassar, Kendari, dan Parepare, lalu tanyakan ukuran ban kepala truk dan trailernya.",
+   "k": "“Unit trailernya sekarang lebih sering ke pelabuhan ya, Pak? Ban trailer biasanya aus karena sering berbelok. Boleh saya lihat dulu pola ausnya?”",
+   "h": "Data terbaru yang kami temukan baru sampai Agustus 2026.",
+   "p": [
+    "ah30",
+    "cr926-plus"
+   ],
+   "l": [
+    [
+     "Bisnis Sulawesi, 21 Sep 2026",
+     "https://sulawesi.bisnis.com/read/20260921/539/2005698/arus-peti-kemas-di-pelabuhan-sulsel-tumbuh-dua-digit-berkat-distribusi-hasil-tani-dan-nikel"
+    ],
+    [
+     "Media Nikel Indonesia, 23 Sep 2026",
+     "https://nikel.co.id/2026/09/23/nikel-dan-hasil-pertanian-dongkrak-arus-peti-kemas-makassar-new-port-hingga-24/"
+    ]
+   ]
+  },
+  {
+   "id": "spklu-nataru",
+   "tgl": "2026-12-26",
+   "sampai": "2027-01-10",
+   "seg": [
+    "b2c"
+   ],
+   "top": [
+    "ev",
+    "aki",
+    "ban"
+   ],
+   "wil": "Sulawesi",
+   "bukti": "berita",
+   "t": "100 SPKLU Siaga di Sulsel, Sultra, dan Sulbar",
+   "i": "Pemilik mobil listrik bepergian jauh. Tawarkan cek ban dan aki 12V.",
+   "n": [
+    "100 SPKLU",
+    "84 untuk mobil dan 16 untuk roda dua"
+   ],
+   "img": "n-ev-colok",
+   "cap": "Ilustrasi pengisian mobil listrik. Foto: Shixart1985, CC BY 2.0",
+   "r": "PLN menyiagakan 100 SPKLU di Sulawesi Selatan, Tenggara, dan Barat selama libur Natal dan Tahun Baru. Sebanyak 84 unit melayani mobil di 61 lokasi, sedangkan 16 unit melayani kendaraan roda dua.",
+   "a": "Setelah perjalanan jauh, ban dan aki 12V mobil listrik perlu diperiksa. Bengkel dan toko di sekitar SPKLU dapat menawarkan layanan ini.",
+   "k": "“Habis perjalanan jauh, tekanan bannya sebaiknya dicek, Pak. Mobil listrik lebih berat, jadi tekanan yang kurang lebih cepat terasa di ban.”",
+   "h": "Gunakan tekanan angin pada label pintu mobil.",
+   "p": [
+    "ion-evo",
+    "gs-mf"
+   ],
+   "l": [
+    [
+     "ANTARA: 100 SPKLU di tiga provinsi",
+     "https://www.antaranews.com/berita/5936990/libur-nataru-pln-siagakan-100-spklu-di-tiga-provinsi-sulawesi"
+    ],
+    [
+     "IDN Times Sulsel",
+     "https://sulsel.idntimes.com/news/sulawesi-selatan/100-spklu-di-sulselrabar-siaga-layani-pemudik-nataru-2027-00-5qckx-wyvff7"
+    ]
+   ]
+  },
+  {
+   "id": "odol-2027",
+   "utama": 1,
+   "tgl": "2026-12-28",
+   "sampai": "2027-04-30",
+   "seg": [
+    "b2b"
+   ],
+   "top": [
+    "ban",
+    "aturan"
+   ],
+   "wil": "Nasional",
+   "bukti": "berita",
+   "t": "Penindakan Truk ODOL Dimulai 1 Januari 2027",
+   "i": "Hitung ulang muatan dan ban armada pelanggan minggu ini.",
+   "n": [
+    "1 Januari",
+    "penindakan truk ODOL dimulai"
+   ],
+   "img": "n-jembatan-timbang",
+   "cap": "Jembatan timbang Karang Tengah, 2026. Foto: Kelapboo, CC BY-SA 4.0",
+   "r": "Masa peringatan berakhir pada akhir Desember 2026. Penindakan memakai tilang elektronik di sekitar 51 titik, sedangkan operasi gabungan direncanakan mulai 6 Januari. Truk dengan ukuran bak yang tidak sesuai diberi waktu normalisasi sampai akhir Juni 2027. Denda Rp50 juta masih berupa usulan.",
+   "a": "Muatan per perjalanan akan turun ke batas legal. Akibatnya, pelanggan perlu menghitung ulang biaya per ton, jumlah rit, dan jumlah unit. Awali pembicaraan dari kode beban (load index) dan tekanan angin yang benar.",
+   "k": "“Mulai Januari muatannya harus disesuaikan, Pak. Bagaimana kalau kita hitung ulang biaya ban per kilometer dengan muatan yang baru, supaya tarif angkutnya tetap menguntungkan?”",
+   "h": "Sebagian media menyebut penindakan baru berjalan setelah 6 Januari. Jangan membantu pelanggan mencari ban untuk muatan di atas batas. Jangan menyampaikan denda Rp50 juta sebagai aturan yang sudah berlaku.",
+   "p": [
+    "ah30",
+    "cr926-plus",
+    "cb332"
+   ],
+   "l": [
+    [
+     "CNBC Indonesia, 28 Des 2026",
+     "https://www.cnbcindonesia.com/news/20261228113706-4-797668/kemenhub-beberkan-pr-kesiapan-ri-jelang-zero-odol-per-1-januari-2027"
+    ],
+    [
+     "Kabar Bisnis",
+     "https://www.kabarbisnis.com/read/28138485/mulai-1-januari-2027-truk-odol-dikenakan-tilang-etle-di-51-titik"
+    ],
+    [
+     "Katadata: denda masih usulan",
+     "https://katadata.co.id/berita/industri/6ac07fbcb2b66/berlaku-2027-kemenhub-usul-denda-rp-50-juta-bagi-truk-pelanggar-odol"
+    ]
+   ]
+  },
+  {
+   "id": "harga-ban-truk",
+   "utama": 2,
+   "tgl": "2026-12-29",
+   "sampai": "2027-02-28",
+   "seg": [
+    "b2b"
+   ],
+   "top": [
+    "ban",
+    "pasar"
+   ],
+   "wil": "Nasional",
+   "bukti": "satu sumber",
+   "t": "Harga Ban Truk Naik 20 sampai 30% Sejak April",
+   "i": "Bicarakan biaya per kilometer sebelum membahas diskon.",
+   "n": [
+    "20 sampai 30%",
+    "kenaikan harga ban truk sejak April"
+   ],
+   "img": "s-kendari-tire-yard",
+   "cap": "Halaman gudang ban CPH di Kendari",
+   "r": "Menurut pengusaha truk anggota Aptrindo, harga ban truk naik 20 sampai 30% sejak April 2026. Sementara itu, ongkos angkut hanya dapat naik 10 sampai 15%.",
+   "a": "Pelanggan semakin sensitif terhadap harga, tetapi juga lebih terbuka untuk membahas umur ban. Jelaskan selisih harga antarmerek melalui biaya per kilometer dan pemeriksaan tekanan angin secara rutin.",
+   "k": "“Harga ban memang sedang naik semua, Pak. Yang masih bisa kita usahakan itu jarak tempuhnya. Boleh saya cek angin dan sisa kembang di lima unit dulu?”",
+   "h": "Angka ini berasal dari pengusaha truk, bukan data resmi. Cocokkan dengan daftar harga CPH sebelum membahasnya dengan pelanggan.",
+   "p": [
+    "ah30",
+    "cb972",
+    "as868"
+   ],
+   "l": [
+    [
+     "Demokratis, 29 Des 2026",
+     "https://demokratis.co.id/pengusaha-truk-hadapi-kenaikan-harga-ban"
+    ]
+   ]
+  },
+  {
+   "id": "harga-oli",
+   "tgl": "2026-12-15",
+   "sampai": "2027-02-28",
+   "seg": [
+    "b2b",
+    "b2c"
+   ],
+   "top": [
+    "pelumas",
+    "pasar"
+   ],
+   "wil": "Nasional",
+   "bukti": "berita",
+   "t": "Harga Oli Naik Bertahap Sepanjang 2026",
+   "i": "Waspadai pelanggan yang beralih ke oli murah tanpa asal jelas.",
+   "n": [
+    "32%",
+    "total kenaikan harga Motul pada 2026"
+   ],
+   "img": "s-makassar-drum-aisle",
+   "cap": "Gudang pelumas CPH di Makassar",
+   "r": "Bengkel di Jakarta melaporkan harga oli motor naik 50 sampai 70% sejak Lebaran. Motul Indonesia menyebut biaya produksinya naik 80 sampai 120%. Perusahaan tersebut sudah tiga kali menaikkan harga dengan total sekitar 32%.",
+   "a": "Pelanggan dapat beralih ke oli yang mutunya lebih rendah atau tidak jelas asalnya. Hitung bersama pelanggan jumlah penggantian oli dalam setahun, lalu tunjukkan bukti keaslian produk CPH.",
+   "k": "“Kalau harga oli sedang naik, yang kita hemat sebaiknya frekuensi gantinya, Pak, bukan mutunya. Kita buktikan dulu lewat cek sampel oli di satu unit, bagaimana?”",
+   "h": "Angka tersebut berasal dari merek lain dan bengkel di Jakarta. Jangan memakainya sebagai alasan kenaikan harga CPH.",
+   "p": [
+    "mobil-delvac-1-5w-40",
+    "mobil-delvac-modern-15w-40-super-fleet",
+    "car-super-aiop"
+   ],
+   "l": [
+    [
+     "Kompas, 4 Des 2026",
+     "https://otomotif.kompas.com/read/2026/12/04/074200715/harga-oli-motor-naik-hingga-70-persen-sejak-lebaran-2026"
+    ],
+    [
+     "Jawa Pos, 15 Des 2026",
+     "https://www.jawapos.com/otomotif/2612150287/biaya-produksi-oli-melonjak-120-persen-ini-strategi-motul-hadapi-krisis?page=all"
+    ]
+   ]
+  },
+  {
+   "id": "b50",
+   "tgl": "2026-12-11",
+   "sampai": "2027-06-30",
+   "seg": [
+    "b2b",
+    "b2c"
+   ],
+   "top": [
+    "pelumas",
+    "aturan"
+   ],
+   "wil": "Nasional",
+   "bukti": "berita",
+   "t": "B50 Sudah Berlaku dan Dilanjutkan pada 2027",
+   "i": "Tawarkan stok filter, buang air separator, dan cek sampel oli.",
+   "n": [
+    "B50",
+    "wajib untuk solar sejak 1 Juli 2026"
+   ],
+   "img": "n-panen-sawit",
+   "cap": "Panen sawit di Bogor, bahan baku biodiesel. Foto: Herusutimbul, CC BY-SA 4.0",
+   "r": "Solar dengan 50% biodiesel wajib dipakai sejak 1 Juli 2026. Pada 11 Desember, pemerintah menyatakan B50 dilanjutkan pada 2027. Mitsubishi Fuso menyarankan penggantian filter solar dan water separator setiap 10.000 km. Pendapat pabrikan mengenai umur filter masih berbeda-beda.",
+   "a": "Aturan ini berdampak pada semua pelanggan diesel. Tawarkan tiga hal, yaitu pembuangan air di separator secara rutin, stok filter, dan cek sampel oli untuk mengetahui apakah ada solar yang masuk ke oli.",
+   "k": "“Sejak pakai B50, filter solarnya diganti setiap berapa kilometer, Pak? Kalau boleh, kami ambil satu sampel oli untuk memastikan ada solar yang masuk atau tidak.”",
+   "h": "Kami belum menemukan jadwal ganti oli khusus untuk B50. Jangan menyarankan jadwal yang lebih cepat atau lebih lama tanpa buku manual atau hasil laboratorium.",
+   "p": [
+    "mobil-delvac-modern-15w-40-super-fleet",
+    "mobil-delvac-modern-15w-40-super-defense"
+   ],
+   "l": [
+    [
+     "CNBC Indonesia, 1 Jul 2026",
+     "https://www.cnbcindonesia.com/news/20260701080925-4-747027/resmi-mandatori-bbm-biodiesel-b50-berlaku-1-juli-2026-ini-aturannya"
+    ],
+    [
+     "Suara, 11 Des 2026",
+     "https://www.suara.com/bisnis/2026/12/11/143822/pemerintah-batal-ke-b60-airlangga-pastikan-b50-tetap-jalan-pada-2027"
+    ],
+    [
+     "Warta Ekonomi: saran Fuso",
+     "https://wartaekonomi.co.id/read626266/biodiesel-b50-berlaku-ini-tips-merawat-mesin-diesel-dari-mitsubishi-fuso"
+    ]
+   ]
+  },
+  {
+   "id": "ev-nasional",
+   "tgl": "2026-12-26",
+   "sampai": "2027-02-15",
+   "seg": [
+    "b2c",
+    "b2b"
+   ],
+   "top": [
+    "ev",
+    "pasar"
+   ],
+   "wil": "Nasional",
+   "bukti": "berita",
+   "t": "Hampir 1 dari 5 Mobil Baru Merupakan Mobil Listrik Penuh",
+   "i": "Hafalkan ukuran ban Atto 1 dan Jaecoo J5.",
+   "n": [
+    "17,8%",
+    "pangsa mobil listrik, Januari sampai November"
+   ],
+   "img": "m-atto1",
+   "cap": "BYD Atto 1 di pameran GIIAS Bandung, 2026. Foto: M Raisfath, CC BY 4.0",
+   "r": "Pada Januari sampai November 2026 terjual 150.666 mobil listrik, atau 17,8% dari pasar. Pangsa pasarnya setahun sebelumnya 11,6%. Dua model terlaris adalah BYD Atto 1 (33.683) dan Jaecoo J5 (32.982).",
+   "a": "Mobil listrik tidak memerlukan oli mesin, tetapi tetap memerlukan ban dan aki 12V. Hafalkan ukuran ban EV terlaris agar Anda siap menjawab pertanyaan pelanggan.",
+   "k": "“Mobil listrik bobotnya lebih berat dan tarikannya langsung terasa, Bu. Jadi, kode beban di dinding ban harus sama atau lebih tinggi dari ban bawaannya.”",
+   "h": null,
+   "p": [
+    "ion-evo",
+    "ventus-prime4"
+   ],
+   "l": [
+    [
+     "CNBC Indonesia, 26 Des 2026",
+     "https://www.cnbcindonesia.com/news/20261226092353-4-797289/bukan-jaecoo-j5-aira-ev-mobil-listrik-ini-sah-jadi-raja-jalanan-ri"
+    ]
+   ]
+  },
+  {
+   "id": "ev-sulawesi",
+   "tgl": "2026-11-10",
+   "sampai": "2027-04-30",
+   "seg": [
+    "b2c",
+    "b2b"
+   ],
+   "top": [
+    "ev",
+    "pasar"
+   ],
+   "wil": "Sulawesi",
+   "bukti": "berita",
+   "t": "Kendaraan Listrik di Sulselrabar Naik 53,7% dalam Enam Bulan",
+   "i": "Kunjungi toko dan bengkel di sekitar SPKLU Makassar.",
+   "n": [
+    "3.441",
+    "kendaraan listrik di Sulsel, Sultra, Sulbar"
+   ],
+   "img": "n-spklu-kabel",
+   "cap": "Ilustrasi pengisian mobil listrik. Foto: Ivan Radic, CC BY 2.0",
+   "r": "PLN mencatat 3.441 kendaraan listrik di Sulawesi Selatan, Tenggara, dan Barat per 9 Oktober 2026. Jumlah SPKLU mencapai 84 unit, yaitu 65 di Sulsel, 12 di Sultra, dan 7 di Sulbar.",
+   "a": "Jumlahnya masih kecil dibandingkan ratusan ribu mobil biasa, tetapi sebagian besar berada di Makassar. Prioritaskan kunjungan ke toko dan bengkel di sekitar SPKLU.",
+   "k": "“Apakah sudah ada pelanggan mobil listrik yang datang ke bengkel Bapak? Saya bisa bawakan daftar ukuran bannya, supaya Bapak tidak perlu menolak pelanggan.”",
+   "h": "Artikel tersebut menyebut kendaraan listrik, sehingga belum tentu semuanya mobil.",
+   "p": [
+    "ventus-prime4",
+    "ion-evo",
+    "gs-mf"
+   ],
+   "l": [
+    [
+     "Republika",
+     "https://news.republika.co.id/berita/tn6b8r1130000/kendaraan-listrik-di-sulselrabar-tumbuh-537-persen-pln-operasikan-84-spklu"
+    ],
+    [
+     "Rakyat Sulsel, 10 Nov 2026",
+     "https://rakyatsulsel.fajar.co.id/2026/11/10/mobil-listrik-tak-lagi-terbatas-di-perkotaan/"
+    ]
+   ]
+  },
+  {
+   "id": "ev-insentif",
+   "tgl": "2026-12-29",
+   "sampai": "2027-02-28",
+   "seg": [
+    "b2c"
+   ],
+   "top": [
+    "ev",
+    "aturan"
+   ],
+   "wil": "Nasional",
+   "bukti": "satu sumber",
+   "t": "Insentif Mobil Listrik 2027 Belum Pasti",
+   "i": "Jangan menimbun ban khusus mobil listrik dahulu.",
+   "n": null,
+   "img": "m-m6",
+   "cap": "BYD M6. Foto: User3204, CC BY-SA 4.0",
+   "r": "Insentif dari pemerintah pusat sudah berakhir. Sampai akhir Desember, aturan penggantinya belum terbit. Informasi mengenai rencananya masih berbeda-beda di setiap media.",
+   "a": "Penjualan EV pada awal 2027 dapat turun atau naik tajam. Jangan menimbun ukuran ban khusus EV. Untuk sementara, pesan barang sesuai permintaan.",
+   "k": "“Untuk aturan pajaknya, sebaiknya kita tunggu pengumuman resmi dulu, Pak. Kalau soal bannya, saya bisa bantu dari sekarang.”",
+   "h": "Jangan menjanjikan potongan pajak apa pun.",
+   "p": [
+    "ion-evo"
+   ],
+   "l": [
+    [
+     "Journalarta, 29 Des 2026",
+     "https://journalarta.com/news/2026/12/29/kendaraan-bermotor-listrik-insentif-2027/"
+    ]
+   ]
+  },
+  {
+   "id": "toyota-sulawesi",
+   "tgl": "2026-11-12",
+   "sampai": "2027-03-31",
+   "seg": [
+    "b2c",
+    "b2b"
+   ],
+   "top": [
+    "pasar",
+    "ban",
+    "pelumas"
+   ],
+   "wil": "Sulawesi",
+   "bukti": "berita",
+   "t": "Sekitar 4 dari 10 Mobil Baru di Sulawesi adalah Toyota",
+   "i": "Kuasai data Rush, Avanza, Calya, Innova, dan Hilux.",
+   "n": [
+    "12.558",
+    "Toyota terjual di empat provinsi sampai Juli"
+   ],
+   "img": "m-rush",
+   "cap": "Toyota Rush. Rincian foto ada di halaman Kredit Gambar",
+   "r": "Kalla Toyota menjual 12.558 unit sampai Juli 2026 di Sulsel, Sulbar, Sulteng, dan Sultra dengan pangsa pasar 37,3%. Penjualan Oktober mencapai 2.075 unit. Rush terjual 2.509 unit sampai Juli. Hilux 4x4 terjual 850 unit pada semester pertama dengan pangsa 83,9%.",
+   "a": "Hafalkan data Rush, Avanza, Calya, Innova, dan Hilux terlebih dahulu. Pelanggan Hilux juga dapat menjadi awal hubungan dengan perusahaan tambang dan kontraktor.",
+   "k": "“Unit Hilux di sini ada berapa, Pak? Untuk unit yang masuk tambang dan yang hanya dipakai antarkantor, bannya sebaiknya dibedakan.”",
+   "h": "Semua angka berasal dari rilis dealer.",
+   "p": [
+    "dynapro-at2-xtreme-rf12",
+    "dynapro-mt2-rt05",
+    "car-super-aiop"
+   ],
+   "l": [
+    [
+     "Berita Pedoman, 12 Agu 2026",
+     "https://beritapedoman.com/2026/08/12/kalla-toyota-kembali-rajai-pasar-otomotif-di-sulawesi-bukukan-pertumbuhan-114-persen/"
+    ],
+    [
+     "Klik Sulteng, 26 Jul 2026",
+     "https://kliksulteng.id/2026/07/26/toyota-hadirkan-new-hilux-mesin-1gd-lebih-tangguh-kuasai-market-share-839-persen-di-wilayah-kalla-toyota/"
+    ],
+    [
+     "Kendari News, 12 Nov 2026",
+     "https://kendarinews.com/2026/11/12/rekor-penjualan-oktober-2026-kalla-toyota-dan-kalla-toyota-trust-catat-lonjakan-pesat-penjualan-kendaraan-di-kawasan-sulawesi/"
+    ]
+   ]
+  },
+  {
+   "id": "nikel-rkab",
+   "utama": 4,
+   "tgl": "2026-12-11",
+   "sampai": "2027-03-31",
+   "seg": [
+    "b2b"
+   ],
+   "top": [
+    "pasar",
+    "pelumas",
+    "ban"
+   ],
+   "wil": "Sulawesi",
+   "bukti": "berita",
+   "t": "Kuota Bijih Nikel 2027 Direncanakan Turun Lagi",
+   "i": "Tanyakan RKAB yang disetujui sebelum memberi tempo panjang.",
+   "n": [
+    "250 juta ton",
+    "rencana kuota 2027, turun dari 290 sampai 300 juta"
+   ],
+   "img": "n-nikel-kolaka",
+   "cap": "Tambang nikel di Kolaka Utara, Sulawesi Tenggara, 2023. Foto: Marwan Mohamad, CC BY-SA 4.0",
+   "r": "Kuota bijih nikel tercatat 379 juta ton pada 2025 dan sekitar 290 sampai 300 juta ton pada 2026. Untuk 2027, kuotanya direncanakan sekitar 250 juta ton. Kami belum menemukan keputusan finalnya.",
+   "a": "Volume pekerjaan dan kelancaran pembayaran kontraktor tambang dapat berubah. Tanyakan RKAB yang sudah disetujui dan jam kerja unit sebelum memberikan tempo panjang.",
+   "k": "“Rencana produksi untuk tahun depan sudah keluar, Pak? Kalau sudah ada gambarannya, stok ban dan oli bisa saya siapkan, jadi Bapak tidak perlu menumpuk barang.”",
+   "h": "Keputusan batas kredit tetap berada pada atasan dan bagian keuangan.",
+   "p": [
+    "mobil-dte-20-ultra",
+    "mobilgrease-xhp"
+   ],
+   "l": [
+    [
+     "CNBC Indonesia, 11 Des 2026",
+     "https://www.cnbcindonesia.com/news/20261211135531-4-793321/biar-gak-banjir-produksi-nikel-dalam-rkab-2027-dibatasi-250-juta-ton"
+    ],
+    [
+     "Katadata, Okt 2026",
+     "https://katadata.co.id/berita/energi/6ae329099752e/esdm-rampungkan-revisi-rkab-nikel-2026-kuota-produksi-naik-30-juta-ton"
+    ]
+   ]
+  },
+  {
+   "id": "truk-listrik-tambang",
+   "tgl": "2026-11-23",
+   "sampai": "2027-05-31",
+   "seg": [
+    "b2b"
+   ],
+   "top": [
+    "ev",
+    "ban",
+    "pelumas"
+   ],
+   "wil": "Sulawesi",
+   "bukti": "berita",
+   "t": "Truk Listrik Sudah Beroperasi di Kawasan Nikel",
+   "i": "Tetap tawarkan ban, gemuk, dan oli hidrolik.",
+   "n": [
+    "37 unit",
+    "dump truck listrik di Morosi, Konawe"
+   ],
+   "img": "f-tyre-haul-road",
+   "cap": "Ilustrasi jalan hauling. Truk pada foto bukan truk listrik",
+   "r": "Sebanyak 37 dump truck listrik beroperasi di Morosi, Konawe, dengan sistem tukar baterai. Kawasan IMIP di Morowali melaporkan 502 kendaraan listrik pada akhir 2025, dan lebih dari 200 di antaranya adalah dump truck.",
+   "a": "Unit listrik tidak lagi memerlukan oli mesin. Namun, ban, gemuk (grease), oli hidrolik, oli gardan, dan coolant masih dibutuhkan. Tawarkan paket perawatan tanpa oli mesin.",
+   "k": "“Untuk unit listriknya, kebutuhan gemuk dan oli hidrolik ditangani siapa, Pak? Kalau berkenan, saya buatkan daftarnya.”",
+   "h": "Jumlah unit berbeda di setiap laporan. Coolant dan oli transmisi harus sesuai spesifikasi pabrikan unit.",
+   "p": [
+    "mobilgrease-xhp",
+    "mobil-dte-20-ultra",
+    "cb332"
+   ],
+   "l": [
+    [
+     "Liputan6, 23 Nov 2026",
+     "https://www.liputan6.com/otomotif/read/8340771/tekan-biaya-operasional-gotion-operasikan-37-truk-listrik-di-tambang-nikel"
+    ],
+    [
+     "Media Indonesia",
+     "https://mediaindonesia.com/nusantara/840768/dukung-net-zero-emission-pt-imip-operasikan-502-unit-kendaraan-listrik-di-morowali"
+    ]
+   ]
+  },
+  {
+   "id": "oli-palsu",
+   "tgl": "2026-12-15",
+   "sampai": "2027-06-30",
+   "seg": [
+    "b2c",
+    "b2b"
+   ],
+   "top": [
+    "pelumas"
+   ],
+   "wil": "Nasional",
+   "bukti": "berita",
+   "t": "Oli Palsu Dibongkar di Jakarta, Karawang, dan Denpasar",
+   "i": "Serahkan faktur, kode produksi, dan foto segel.",
+   "n": [
+    "3.952 botol",
+    "oli palsu disita di Karawang"
+   ],
+   "img": "f-hydro-oil-sample",
+   "cap": "Ilustrasi pemeriksaan sampel oli di lapangan",
+   "r": "Terdapat tiga penggerebekan pada September sampai Desember 2026. Di Karawang, 3.952 botol disita, dan sebagian produknya sudah dijual ke bengkel serta toko online. Di Denpasar, jumlahnya 1.530 botol. Tidak ada laporan yang menyebut merek Mobil.",
+   "a": "Tunjukkan bukti keaslian barang berupa faktur, kode produksi, dan foto segel saat serah terima. Bukti ini paling dibutuhkan oleh bengkel kecil.",
+   "k": "“Setiap pengiriman, segel dan kode produksinya saya foto lalu saya kirim ke Bapak. Jadi, kalau ada pelanggan yang bertanya, Bapak punya buktinya.”",
+   "h": "Jangan menuduh toko lain menjual barang palsu.",
+   "p": [
+    "car-super-aiop",
+    "mobil-delvac-modern-15w-40-super-defense"
+   ],
+   "l": [
+    [
+     "Pojoksatu, Nov 2026",
+     "https://pojoksatu.id/karawang/polresta-karawang-bongkar-bisnis-oli-palsu-dipasarkan-ke-bengkel-hingga-online"
+    ],
+    [
+     "Gridoto, Des 2026",
+     "https://www.gridoto.com/read/224443025/gudang-oli-palsu-di-denpasar-bali-diobrak-abrik-polisi-ditemukan-tiga-merek-terkenal-ini"
+    ],
+    [
+     "Metro TV, Sep 2026",
+     "https://www.metrotvnews.com/read/b2lC6x0r-oli-palsu-di-jakbar-dijual-seharga-oli-asli"
+    ]
+   ]
+  },
+  {
+   "id": "aki-besar-mf",
+   "tgl": "2026-07-27",
+   "sampai": "2027-07-31",
+   "seg": [
+    "b2b"
+   ],
+   "top": [
+    "aki"
+   ],
+   "wil": "Nasional",
+   "bukti": "resmi",
+   "t": "GS Astra Punya Aki Bebas Perawatan untuk Truk dan Alat Berat",
+   "i": "Tawarkan kepada armada yang akinya sering kering.",
+   "n": [
+    "200 Ah",
+    "kapasitas tipe terbesar, N200"
+   ],
+   "img": "a-aki-24v",
+   "cap": "Ilustrasi pemasangan aki truk",
+   "r": "Tipenya adalah MF N120 (120 Ah, CCA 820 A), N150 (150 Ah, 1.000 A), dan N200 (200 Ah, 1.100 A). Pabrikan menyebut penggunaannya untuk truk Fuso, bus Hino, excavator kelas PC300 dan PC400, serta HD465 dan HD785.",
+   "a": "Tawarkan aki ini kepada pelanggan armada yang akinya sering kering karena jarang diperiksa. Untuk unit 24V, tawarkan per pasang.",
+   "k": "“Yang biasa mengecek air aki di site siapa, Pak? Kalau belum ada petugasnya, sekarang ada aki kering (MF) untuk ukuran truk. Bisa kita coba di satu unit dulu, dua aki sekaligus.”",
+   "h": "Cocokkan ukuran dudukan dan posisi kepala aki. Tanyakan stok CPH sebelum menawarkan.",
+   "p": [
+    "gs-mf"
+   ],
+   "l": [
+    [
+     "GS Astra, 27 Jul 2026",
+     "https://www.gs.astra.co.id/news/gs-battery-strengthens-its-product-portfolio-with-the-launch-of-mf-big-type-n120-n150-and-n200/"
+    ]
+   ]
+  },
+  {
+   "id": "limbah-b3",
+   "tgl": "2026-12-29",
+   "sampai": "2027-03-31",
+   "seg": [
+    "b2b"
+   ],
+   "top": [
+    "aki",
+    "pelumas",
+    "aturan"
+   ],
+   "wil": "Nasional",
+   "bukti": "satu sumber",
+   "t": "Aturan Limbah B3 Dilaporkan Berganti",
+   "i": "Sarankan jasa pengelola limbah yang berizin.",
+   "n": null,
+   "img": "n-drum-bekas",
+   "cap": "Ilustrasi drum oli bekas. Foto: Evelyn Simak, CC BY-SA 2.0",
+   "r": "Satu konsultan menulis bahwa Permen LH 19/2026 menggantikan Permen LHK 6/2021 sejak 28 Desember 2026. Aki bekas dan oli bekas tetap termasuk limbah B3.",
+   "a": "Pelanggan armada dan bengkel kemungkinan akan menanyakan hal ini. Sampaikan bahwa aturannya dilaporkan berganti, lalu sarankan pemakaian jasa pengelola limbah berizin.",
+   "k": "“Aki dan oli bekasnya selama ini disimpan di mana dan diambil siapa, Pak? Sebaiknya pastikan pengelolanya berizin dan dokumennya ada.”",
+   "h": "Kami belum membaca naskah resminya. Jangan menjanjikan bahwa CPH akan mengambil aki bekas sebelum perusahaan memastikan izinnya.",
+   "p": [
+    "gs-premium",
+    "incoe-premium"
+   ],
+   "l": [
+    [
+     "CR Enviro, 29 Des 2026",
+     "https://cr-enviro.com/2026/12/29/permen-lh-19-2026-limbah-b3-apa-beda-dengan-permen-6-2021/"
+    ]
+   ]
+  },
+  {
+   "id": "api-cl4",
+   "tgl": "2026-12-29",
+   "sampai": "2027-06-30",
+   "seg": [
+    "b2b"
+   ],
+   "top": [
+    "pelumas"
+   ],
+   "wil": "Global",
+   "bukti": "berita",
+   "t": "Kode Oli Diesel Baru: API CL-4 dan FB-4",
+   "i": "Jelaskan bahwa pelanggan tidak perlu buru-buru mengganti oli.",
+   "n": [
+    "CL-4",
+    "dapat menggantikan CK-4"
+   ],
+   "img": "s-kendari-drum-hall",
+   "cap": "Gudang pelumas CPH di Kendari",
+   "r": "Lisensi pertama berlaku mulai 1 Januari 2027. CL-4 dirancang agar dapat dipakai pada mesin yang saat ini memerlukan CK-4 atau kode yang lebih lama. FB-4 terutama ditujukan untuk mesin baru yang memintanya.",
+   "a": "Pelanggan tidak perlu terburu-buru mengganti oli. Pahami perbedaan kode ini agar Anda dapat menjawab pertanyaan kepala bengkel.",
+   "k": "“Kode barunya memang sudah keluar, Pak. Untuk unit Bapak yang sekarang, olinya tetap mengikuti yang tertulis di buku manual.”",
+   "h": "Jangan mengisi oli FB-4 ke mesin lama. Tanggal peluncuran produknya di Indonesia belum tersedia.",
+   "p": [
+    "mobil-delvac-1-5w-40"
+   ],
+   "l": [
+    [
+     "Lubes'n'Greases",
+     "https://www.lubesngreases.com/lubereport-americas/10_51/api-moves-pc-12-hdeo-category-toward-2027-licensing/"
+    ],
+    [
+     "Chevron: kecocokan mesin",
+     "https://www.chevronlubricants.com/en_us/home/learning/from-chevron/heavy-duty-diesel-vehicles-and-equipment/the-road-ahead-is-clear-for-pc-12.html"
+    ]
+   ]
+  },
+  {
+   "id": "sni-ban",
+   "tgl": "2026-09-17",
+   "sampai": "2027-06-30",
+   "seg": [
+    "b2b",
+    "b2c"
+   ],
+   "top": [
+    "ban",
+    "aturan"
+   ],
+   "wil": "Nasional",
+   "bukti": "berita",
+   "t": "Aturan SNI Ban Diperbarui",
+   "i": "Siapkan salinan sertifikat SNI untuk tender.",
+   "n": null,
+   "img": "d-ban-dot",
+   "cap": "Kode produksi pada dinding ban",
+   "r": "Permenperin 9/2025 menggantikan aturan SNI ban yang lama. Aturan tersebut kemudian diubah melalui Permenperin 24/2026 yang berlaku 17 September 2026. SNI pelumas kini diatur dalam Permenperin 8/2025.",
+   "a": "Informasi ini berguna untuk tender dan pengadaan perusahaan. Siapkan salinan sertifikat dari prinsipal sebelum pelanggan memintanya.",
+   "k": "“Untuk kelengkapan berkas pengadaannya, sertifikat SNI dari prinsipal akan saya kirim bersama surat penawaran, Pak.”",
+   "h": "Kami belum membaca rincian pasalnya. Minta dokumen terbaru dari prinsipal.",
+   "p": [],
+   "l": [
+    [
+     "BPK: Permenperin 9/2025",
+     "https://peraturan.bpk.go.id/Details/321105/permenperin-no-9-tahun-2025"
+    ],
+    [
+     "Veritask: perubahan 24/2026",
+     "https://veritask.ai/id/artikel/pelonggaran-persyaratan-peralatan-uji-dalam-sertifikasi-sni-ban-melalui-permenperin-24-2026"
+    ]
+   ]
+  }
+ ]
+}
