@@ -1,7 +1,7 @@
 // Menggabungkan semua konten menjadi satu data untuk tampilan dan pencarian.
 import DIVISI from '../content/divisi/index.js';
 import { INFO, TAMBAHAN, GRUP } from '../content/pelumas-info.js';
-import { INFOBAN, GRUPBAN as GB } from '../content/ban-info.js';
+import { INFOBAN, BANKHUSUS, GRUPBAN as GB } from '../content/ban-info.js';
 import { BANMOBIL, INFOMOBIL, GRUPMOBIL } from '../content/ban-mobil.js';
 import { TABEL } from '../content/aki-katalog.js';
 import { AKI, INFOAKI, GRUPAKI, TIPEAKI, SERING, bacaAki, cariUnit } from '../content/aki-info.js';
@@ -26,7 +26,7 @@ export { UNITMATERI, KATMATERI, DIVISI, GRUP, GRUPBAN, GRUPAKI, UNIT, SKENARIO, 
 export const hariIni = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
 const MEREK = { mobil: 'Mobil', champoil: 'Champoil', westlake: 'Westlake', maxam: 'Maxam', hankook: 'Hankook', dunlop: 'Dunlop', mrf: 'MRF', apollo: 'Apollo', laufenn: 'Laufenn', 'gs-astra': 'GS Astra', incoe: 'Incoe' };
 export const PRODUK = [...katalog, ...TAMBAHAN.map((x) => ({ cat: 'pel', brand: 'mobil', sizes: [], apps: [], feat: [], img: null, ...x })), ...BANMOBIL, ...AKI].map((p) => {
-  const ban = p.cat === 'ban', g = ban ? INFOBAN[p.group] || INFOMOBIL[p.group] : INFO[p.id] || INFOAKI[p.id], brand = MEREK[p.brand] || p.brand;
+  const ban = p.cat === 'ban', g = ban ? BANKHUSUS[p.id] || INFOBAN[p.group] || INFOMOBIL[p.group] : INFO[p.id] || INFOAKI[p.id], brand = MEREK[p.brand] || p.brand;
   return { ...p, brand, g, pola: POLA[p.id], nama: p.n.toLowerCase().startsWith(brand.toLowerCase()) || /^(mobil|jenbacher)/i.test(p.n) ? p.n : `${brand} ${p.n}`, kelas: { ban: GRUPBAN, pel: GRUP, aki: GRUPAKI }[p.cat][p.group] };
 });
 // Setiap produk ditautkan ke materinya. Ban juga memakai teks pemakaian dan contoh kalimatnya sendiri.
@@ -85,6 +85,7 @@ for (const [h, t, s] of [['pelumas', 'Hitung TCO Pelumas', 'Biaya oli, filter, t
 for (const [g, , a] of ISTILAH) for (const [l, r, k] of a) add({ h: 'istilah', t: `${l} = ${r}`, k: 'Istilah', s: k, i: { Ban: 'p-ah30', Aki: 'p-gs-hybrid', 'Oli dan Gemuk': 'p-mobil-delvac-modern-15w-40-super-defense' }[g] || 'v-giga', b: 5 }, `${l} ${r}`, k);
 add({ h: 'istilah', t: 'Kamus Istilah Lapangan', k: 'Istilah', s: 'Istilah yang dipakai sopir, mekanik, dan toko ban', i: 'v-giga', b: 6 }, 'bahasa lapangan istilah kamus sebutan', 'arti jargon bengkel');
 for (const g of KEMBANG) for (const x of g.a) add({ h: 'kembang/' + g.id, t: `${x[1]} (${x[2].toLowerCase()})`, k: 'Kembang ban', s: `${g.t}. ${x[6]}`, i: x[7][0] && produk(x[7][0]).img || 'a-c-ban', b: 5 }, `${x[1]} ${x[2]} kembang tapak pola`, `${x[3]} ${x[6]}`);
+for (const [id, t] of [['cb972', 'Tapak Tiga'], ['cb332', 'Tapak Satu Alur']]) add({ h: 'produk/' + id, t: `${t} = Westlake ${id.toUpperCase()}`, k: 'Ban tambang', s: 'Hauling jarak pendek, jalan kering, dinding ban kuat', i: 'p-' + id, b: 7 }, `${t} ${id}`, 'ban tambang hauling sidewall jalan kering jarak pendek');
 add({ h: 'tanya', t: 'Checklist Kunjungan', k: 'Alat bantu', s: 'Pilih pertanyaan untuk pelanggan, lalu cetak', i: 'a-w-1', b: 6 }, 'checklist ceklis daftar pertanyaan kunjungan cetak print', 'tanya sebelum menawarkan survei');
 let KOSA;
 export function cari(q, max = 12) {

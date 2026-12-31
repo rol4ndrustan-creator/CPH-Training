@@ -8,6 +8,8 @@ export const ISTILAH = [
 ['Kembang kasar', 'Lug, blok, atau MT', 'Untuk truk berarti lug atau blok, untuk double cabin berarti ban MT. Tanyakan jenis kendaraannya terlebih dahulu.'],
 ['Kembang cangkul', 'Lug', 'Balok besar melintang untuk tanah, tanjakan, dan batu.'],
 ['Kembang tahu', 'Blok', 'Tapak berbentuk kotak-kotak. Di sebagian daerah, sebutan ini juga dipakai untuk lug.'],
+['Tapak tiga', 'Westlake CB972', 'Ban truk tambang dengan tiga baris balok. Untuk hauling jarak pendek di jalan kering, dinding bannya kuat.'],
+['Tapak satu alur, satu alur', 'Westlake CB332', 'Ban truk tambang dengan satu balok lebar melintang. Untuk hauling jarak pendek di jalan kering, dinding bannya kuat.'],
 ['Kembang campuran', 'Rib-lug', 'Tengahnya beralur memanjang, pinggirnya kasar. Untuk rute aspal dan jalan rusak.'],
 ['Ban pacul', 'MT (mud terrain)', 'Ban LV dengan kotak besar dan celah lebar untuk lumpur.'],
 ['Semi kasar', 'AT (all terrain)', 'Ban LV untuk pemakaian campuran aspal dan tanah.'],

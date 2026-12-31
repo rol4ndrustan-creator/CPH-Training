@@ -24,8 +24,8 @@ const POLA = {
 const MEDAN = {
   aspal: ['Aspal', 'rib', 'Alurnya memanjang, sehingga kendaraan mudah dikendalikan, suara ban halus, dan keausan lebih merata.', 'Mudah selip di jalan berlumpur.', 'ah30'],
   campuran: ['Aspal dan jalan rusak', 'mix', 'Bagian tengah kembang nyaman di aspal, sedangkan bagian pinggirnya memberi traksi di jalan rusak.', 'Untuk rute yang seluruhnya aspal atau seluruhnya tanah, tersedia jenis kembang lain yang lebih sesuai.', 'm8087'],
-  batu: ['Batu dan tanjakan', 'lug', 'Kembangnya melintang dan dalam, sehingga traksinya kuat di tanah, batu, dan tanjakan.', 'Bersuara bising di aspal dan dapat aus bergerigi.', 'cb332'],
-  proyek: ['Proyek dan hauling', 'blok', 'Tapaknya terbagi menjadi kotak-kotak terpisah, sehingga traksi dan pengeremannya kuat di jalan rusak.', 'Lebih cepat aus dan lebih bising jika sering dipakai di aspal.', 'cb972'],
+  batu: ['Batu dan tanjakan', 'lug', 'Kembangnya melintang dan dalam, sehingga traksinya kuat di tanah, batu, dan tanjakan.', 'Bersuara bising di aspal dan dapat aus bergerigi.', 'cl891'],
+  proyek: ['Proyek dan hauling', 'blok', 'Tapaknya terbagi menjadi kotak-kotak terpisah, sehingga traksi dan pengeremannya kuat di jalan rusak.', 'Lebih cepat aus dan lebih bising jika sering dipakai di aspal.', 'cb981'],
 };
 const telapak = (k) => `<svg class="gl" viewBox="0 0 176 170" role="img" aria-label="${POLA[k][0]}"><defs><clipPath id="kt"><rect x="8" width="160" height="170" rx="26"/></clipPath></defs><g clip-path="url(#kt)"><rect x="8" width="160" height="170" fill="#26324a"/><g class="rl">${[-120, 0, 120].map((y) => `<g transform="translate(0 ${y})">${POLA[k][1]}</g>`).join('')}</g><rect x="8" width="22" height="170" fill="#0b1426" opacity=".35"/><rect x="146" width="22" height="170" fill="#0b1426" opacity=".35"/></g></svg>`;
 

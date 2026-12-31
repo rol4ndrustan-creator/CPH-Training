@@ -18,3 +18,14 @@ export const INFOBAN = {
   construction: { i: 'Ban untuk grader, compactor, dan telehandler.', m: [['Lapisan bawah kembang tebal', 'Ban tidak mudah tertembus'], ['Karet tahan aus dan sobek', 'Sesuai untuk pekerjaan proyek']], c: 'Alat berat untuk proyek jalan dan perataan tanah.', t: ['Apa tipe alatnya dan berapa ukuran velgnya?', 'Apakah alatnya bekerja di tanah atau aspal?'], k: '“Boleh minta tolong kirim foto dinding ban dan pelat unitnya, Pak? Hari ini juga saya cocokkan.”', o: ['“Nanti saja kalau sudah pecah.”', 'Hitung kerugian akibat alat berhenti selama menunggu ban datang.'], h: 'Cocokkan kode velg, dan pastikan jenisnya memakai ban dalam (TT) atau tubeless (TL).' },
   lv: { i: 'Ban untuk LV, SUV, double cabin, pickup, dan van.', m: [['Tersedia untuk jalan raya sampai lumpur', 'Dapat disesuaikan dengan lokasi kerja'], ['Konstruksi radial', 'Nyaman dan stabil di aspal']], c: 'Mobil operasional (LV) proyek dan tambang, serta van distribusi.', t: ['Berapa persen pemakaian di aspal, dan berapa persen di lumpur?', 'Apakah mobilnya standar atau sudah dimodifikasi?'], k: '“Untuk double cabin yang masuk site, sebaiknya jangan pakai ban jalan raya, Pak. Tapi kalau hanya untuk antar ke kantor, ban MT malah bising dan boros.”', o: ['“Pilih yang paling gagah.”', 'Jelaskan perbedaan ban AT dan MT. Ban MT kuat di lumpur, tetapi bising dan lebih cepat aus di aspal.'], h: 'Kode beban (load index) tidak boleh lebih rendah dari ban bawaan.' },
 };
+// Penjelasan khusus per ban, menggantikan teks kelompoknya.
+const tambang = (ciri, tanya) => ({ i: 'Ban radial (ban kawat) untuk dump truck tambang.',
+  m: [['Dinding ban (sidewall) kuat', 'Lebih tahan benturan dan gesekan batu dari samping'], ciri, ['Dirancang untuk kerja tambang', 'Sesuai untuk rit pendek yang berulang di jalan kering']],
+  c: 'Dump truck hauling tambang dengan jarak pendek dan jalan kering. Sebutan ini sedang banyak dicari oleh pelanggan tambang.',
+  t: ['Berapa km jarak hauling dalam satu rit?', 'Apakah jalannya kering, atau sering basah dan berlumpur?', 'Apakah ban sering rusak di dinding samping?', 'Berapa ton muatan sebenarnya?', tanya],
+  k: '', o: ['“Ban tambang yang lain lebih murah.”', 'Tanyakan berapa ban yang rusak di dinding samping sebelum kembangnya habis. Hitung biaya ban per rit atau per jam, lalu bandingkan.'],
+  h: 'Tidak untuk jarak jauh di aspal. Jika jalannya basah atau berlumpur, tanyakan dahulu ke tim ban CPH. Pastikan ukuran, PR, dan tekanan angin sesuai dengan muatan.' });
+export const BANKHUSUS = {
+  cb972: tambang(['Tiga baris balok', 'Balok tengah menapak rata, balok pinggir membantu mencengkeram'], 'Sekarang memakai tapak tiga merek apa?'),
+  cb332: tambang(['Satu balok lebar melintang', 'Bidang karet yang menapak ke jalan lebih lebar'], 'Sekarang memakai ban satu alur merek apa?'),
+};

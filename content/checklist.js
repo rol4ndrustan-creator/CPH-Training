@@ -26,6 +26,8 @@ export const CEKLIS = [
   ['Siapa yang memeriksa tekanan angin, dan berapa kali sebulan?', null, 1],
   ['Rutenya tetap atau berubah-ubah?', ['Tetap', 'Berubah-ubah']],
   ['Ban belakangnya tunggal atau dobel?', ['Tunggal', 'Dobel']],
+  ['Untuk truk tambang, kembang apa yang dipakai?', ['Tapak tiga', 'Satu alur', 'Lainnya ........']],
+  ['Kondisi jalan hauling?', ['Kering', 'Basah', 'Berlumpur']],
   ['Ban yang dipakai radial atau bias?', ['Radial (kawat)', 'Bias (benang)']],
   ['Untuk truk ringan, ukurannya 7.50-16 atau 7.50R16?', ['7.50-16', '7.50R16']],
   ['Apakah bannya pernah divulkanisir?', ['Ya', 'Tidak']],

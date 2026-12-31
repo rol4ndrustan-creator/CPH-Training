@@ -5,7 +5,7 @@ export default { id: 'ban', n: 'Ban', c: '#d90f2f', on: '#fff', t: '#ffe5e2', d:
 { id: 'ban1', t: 'Pengenalan Ban', s: 'Bagian ban, jenis ban, dan cara membaca kode di dinding ban.', img: 'p-ah30', hari: BAN1.map((x, i) => ({ ...x, s: ringkas[i] })) },
 { id: 'ban2', t: 'Pemilihan dan Perawatan Ban', s: 'Kembang ban, tekanan angin, kerusakan, dan biaya per kilometer.', img: 'f-tyre-tread-depth', hari: [
 { t: 'Memilih Kembang Ban', s: 'Kembang truk, alat berat, LV, dan mobil', b: [
-['Inti Hari Ini', '<p>Pilih kembang ban berdasarkan jenis kendaraan, kondisi jalan, dan posisi ban. Untuk truk, aspal memerlukan kembang rib (halus atau cacing), sedangkan tanah dan batu memerlukan kembang lug atau blok (kasar). Untuk LV dan double cabin, pilihannya adalah HT, AT, atau MT.</p>', K],
+['Inti Hari Ini', '<p>Pilih kembang ban berdasarkan jenis kendaraan, kondisi jalan, dan posisi ban. Untuk truk, aspal memerlukan kembang rib (halus atau cacing), sedangkan tanah dan batu memerlukan kembang lug atau blok (kasar). Untuk LV dan double cabin, pilihannya adalah HT, AT, atau MT. Untuk hauling tambang jarak pendek di jalan kering, pelanggan sering mencari tapak tiga (CB972) atau satu alur (CB332).</p>', K],
 ['Kembang Ban Menurut Kondisi Jalan', alat('pola')],
 ['Posisi Ban pada Truk', alat('posisi')],
 ['Jenis Kembang Ban per Kendaraan', alat('kembang')],

@@ -100,6 +100,10 @@ await uji('panduan kembang dipisah per kendaraan', async () => {
   await p.click('[data-al="kembang:truk"]'); const tr = await p.innerText('.kgr'); assert(!/Dynapro|Grandtrek/.test(tr)); assert(/cangkul/i.test(tr));
   await ke('ban2-1'); assert.equal(await p.locator('[data-alat=kembang] article').count(), 6);
 });
+await uji('tapak tiga dan satu alur menuju ban yang benar', async () => {
+  await ke('kembang/tambang'); assert.deepEqual(await p.locator('.kgr h3').allInnerTexts(), ['Tapak Tiga', 'Satu Alur']); assert.deepEqual(await p.locator('.kgr .lok').allInnerTexts(), ['CB972', 'CB332']);
+  for (const [q, id] of [['tapak tiga', 'cb972'], ['satu alur', 'cb332']]) { await ke('home'); await p.fill('#q', q); await p.waitForSelector('#res a'); assert.equal(await p.locator('#res a').first().getAttribute('href'), '#produk/' + id, q); await ke('produk/' + id); assert(new RegExp(q).test(await p.innerText('#m'))); assert(/jalan kering/.test(await p.innerText('#m'))); }
+});
 await uji('checklist kunjungan: paket, pilih, tambah, dan cetak', async () => {
   await ke('tanya'); await p.click('[data-pkt=armada]'); const n = await p.locator('.ckl li').count(); assert(n > 15);
   await p.click('#g-ban-truk summary'); await p.locator('[data-ck^="ban-truk|"]').first().uncheck(); assert.equal(await p.locator('.ckl li').count(), n - 1);
