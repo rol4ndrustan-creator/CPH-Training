@@ -17,7 +17,7 @@ export const TUJUAN = {
   ban1: ['Membaca semua kode pada dinding ban', 'Menjelaskan perbedaan ban radial (ban kawat), ban bias (ban benang), dan ban tubeless', 'Menghitung kode beban (load index) yang dibutuhkan'],
   ban2: ['Memilih kembang kasar, kembang cacing, atau kembang campuran', 'Memeriksa tekanan angin ban dan menjelaskan pengaruhnya', 'Mengenali penyebab ban cepat aus atau rusak'],
   pel1: ['Menjelaskan fungsi oli dengan istilah bengkel', 'Membaca kode oli 10, 40, 90, 140, dan kode lain pada label', 'Menjelaskan manfaat oli bagi pelanggan'],
-  pel2: ['Memilih oli untuk setiap komponen unit', 'Membedakan oli mesin, hidrolik, persneling, dan gardan', 'Memilih grease (gemuk) untuk kondisi panas, basah, dan beban berat'],
+  pel2: ['Memilih oli untuk setiap komponen unit', 'Membedakan oli mesin, hidrolik, transmisi, dan gardan', 'Memilih grease (gemuk) untuk kondisi panas, basah, dan beban berat'],
   aki1: ['Membaca kode aki lama dan kode aki baru', 'Mencocokkan aki dengan mobil, truk, dan sistem 24V', 'Membedakan aki tekor (kurang setrum) dan aki soak (rusak)'],
   mobil1: ['Menentukan ukuran ban, jenis oli, dan aki untuk setiap mobil', 'Membedakan oli matic biasa dan oli CVT', 'Melayani toko dan pemilik mobil sesuai kebutuhannya'],
   ev1: ['Membedakan mobil listrik penuh, plug-in, dan hybrid', 'Memilih ban pengganti dengan kode beban yang tidak lebih rendah', 'Mengenali bagian yang tidak boleh disentuh'],

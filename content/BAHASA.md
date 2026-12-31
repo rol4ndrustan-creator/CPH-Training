@@ -42,7 +42,7 @@ Oli:
 - SAE 10W -> oli 10. SAE 30 -> oli 30. SAE 40 / 15W-40 -> oli 40 (tulis juga SAE-nya). SAE 90 / 80W-90 -> oli 90, oli gardan. 85W-140 -> oli 140
 - PERINGATAN: angka itu kebiasaan sebutan. Jangan menyatakan oli 10 = ISO VG 46, jangan menyamakan spesifikasi. Tetap minta cek buku manual.
 - grease -> gemuk (grease), stempet. greasing -> kasih gemuk. NLGI -> kode kental gemuk (NLGI)
-- viskositas -> kekentalan / kental-encernya. oli mesin, oli hidrolik, oli gardan, oli persneling (transmisi), oli matic (ATF/CVT)
+- viskositas -> kekentalan / kental-encernya. oli mesin, oli hidrolik, oli gardan, oli transmisi (bukan oli persneling atau oli gearbox; "gearbox" hanya untuk mesin pabrik), oli matic (ATF/CVT)
 - overhaul -> turun mesin. bocor halus -> rembes. asap -> ngebul. mesin kotor -> oli jadi lumpur (sludge). bearing -> lahar (bearing)
 - drain interval -> jadwal ganti oli / jam ganti oli. oil analysis -> cek sampel oli
 Aki:

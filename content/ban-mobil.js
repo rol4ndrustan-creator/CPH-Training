@@ -10,7 +10,7 @@ export const BANMOBIL = [
   b('laufenn', 'laufenn-lk01', 'LK01', 'pcr', 'Ban mobil penumpang dengan karakter sporty ringan', [], ['Keunggulan yang diutamakan pabrik: performa di jalan basah dan pengendalian']),
   b('laufenn', 'laufenn-ld01', 'X FIT HT LD01', 'lv', 'Ban SUV dan pickup untuk jalan raya', [], ['Dirancang untuk jalan raya (highway terrain)', 'Keunggulan yang diutamakan pabrik: jarak tempuh panjang dan kekuatan ban']),
   b('laufenn', 'laufenn-lc01', 'LC01', 'lv', 'Ban pickup untuk aspal dan jalan tanah', [], ['Dirancang untuk segala medan (all terrain)', 'Memiliki daya cengkeram di aspal dan di luar aspal']),
-  b('laufenn', 'laufenn-lv01', 'X FIT Van LV01', 'lv', 'Ban van dan mobil usaha', [], ['Keunggulan yang diutamakan pabrik: aman, awet, dan jarak tempuh panjang', 'Tidak termasuk program 90 hari tahun 2025']),
+  b('laufenn', 'laufenn-lv01', 'X FIT Van LV01', 'lv', 'Ban van dan mobil usaha', [], ['Keunggulan yang diutamakan pabrik: aman, awet, dan jarak tempuh panjang']),
 ];
 export const GRUPMOBIL = { pcr: 'Mobil penumpang', ev: 'Mobil listrik' };
 export const INFOMOBIL = {
