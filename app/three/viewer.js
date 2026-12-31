@@ -6,6 +6,7 @@ import tire from './scenes/tire.js';
 import * as lube from './scenes/lube.js';
 import * as grease from './scenes/grease.js';
 import { aki, ev } from './scenes/listrik.js';
+import gir from './scenes/gir.js';
 
 const MESIN = { engine: 'Mesin', hydraulic: 'Hidrolik', drive: 'Penggerak', grease: 'Titik gemuk', tire: 'Ban' };
 const RAD = { 'radial:tread': 'Kembang', 'radial:belt': 'Sabuk baja', 'radial:casing': 'Kawat badan ban', 'radial:liner': 'Lapisan kedap angin', 'radial:bead': 'Bibir ban' };
@@ -22,6 +23,7 @@ const S = {
   'grease:structure': { f: grease.structure, parts: { thickener: 'Pengental', oil: 'Oli', additive: 'Aditif' }, g: { on: 'Beri beban', off: 'Lepas beban' } },
   'grease:compare': { f: grease.compare, parts: { lithium: 'Lithium', calcium: 'Kalsium' } },
   'grease:bearing': { f: grease.bearing, parts: { ring: 'Ring', roller: 'Roller', cage: 'Sangkar', grease: 'Grease' }, x: { on: 'Buka bearing', off: 'Pasang lagi' } },
+  'gir:kotak': { f: gir, z: 1.05, parts: { gear: 'Roda gigi', bearing: 'Lahar', seal: 'Seal', oil: 'Bak oli' }, x: { on: 'Buka gearbox', off: 'Pasang lagi' } },
   'aki:sel': { f: aki, z: 1.14, parts: { term: 'Kepala aki', lid: 'Tutup', strap: 'Penghubung sel', pos: 'Plat positif', neg: 'Plat negatif', sep: 'Separator', case: 'Kotak, 6 sel' }, x: { on: 'Buka aki', off: 'Tutup lagi' }, only: 1 },
   'ev:rangka': { f: ev, parts: { tire: 'Ban', pack: 'Baterai traksi', motor: 'Motor listrik', gear: 'Gigi reduksi', cool: 'Pendingin', aki: 'Aki 12V' }, x: { on: 'Buka komponen', off: 'Pasang lagi' } },
 };
@@ -74,13 +76,13 @@ function loop(t) {
 const sudah = new Set(), sentuh = (c) => { if (c.intip) { c.intip = 0; c.eg = 0; } };
 export function leave() { if (!cur) return; cur.host.classList.remove('on'); cur.host.querySelectorAll('.cv,.lb,.ctl').forEach((e) => e.remove()); scene.remove(cur.M.group); cur = null; }
 export function show(host, sel) {
-  const id = host.dataset.scene, d = S[id]; if (!d) return false; if (cur && cur.host === host) { pick(sel); return true; }
+  const id = host.dataset.scene, d = S[id]; if (!d) return false; if (cur && cur.host === host && cur.id === id) { pick(sel); return true; }
   if (!R) init(); leave();
   const M = (cache[d.k || id] ||= d.f()); M.group.traverse((o) => { if (o.isMesh) o.frustumCulled = false; }); d.set?.(M); M.select(null);
   if (d.k === 'tire') for (const k in M.cx) M.cx[k] = M.tx[k];
   scene.add(M.group); const sp = M.span || 6, sc = key.shadow.camera; sc.left = sc.bottom = -sp; sc.right = sc.top = sp; sc.near = .5; sc.far = 60 + sp * 2; sc.updateProjectionMatrix(); key.position.set(-7, 15, 10).multiplyScalar(Math.max(1, sp / 10));
   const gerak = !still.matches, w = getComputedStyle(host).backgroundColor; if (/^rgb\(/.test(w)) { BG.set(w); scene.background.copy(BG); lantai.material.color.copy(BG); }
-  cur = { host, M, d, masuk: gerak ? 1 : 0, t: 0, intip: gerak && d.x && !sel && !sudah.has(id) ? 1 : 0, az: 0, el: 0, e: 0, eg: 0, goal: 0, idle: 0, sel: null, labels: [], chips: {} };
+  cur = { host, id, M, d, masuk: gerak ? 1 : 0, t: 0, intip: gerak && d.x && !sel && !sudah.has(id) ? 1 : 0, az: 0, el: 0, e: 0, eg: 0, goal: 0, idle: 0, sel: null, labels: [], chips: {} };
   sudah.add(id); host.append(cv); cv.setAttribute('aria-label', 'Model 3D. Geser atau tekan panah kiri dan kanan untuk memutar.');
   const lb = el('div', 'lb'), ctl = el('div', 'ctl'); host.append(lb, ctl);
   for (const [s, n] of Object.entries(d.parts)) {

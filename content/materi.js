@@ -61,7 +61,7 @@ export const MATERI = [
       ['ms301', 'Loader dan dozer pada pekerjaan batu, ukuran 29.5R25. Kode E3/L3.', '“Badan ban MS301 bisa divulkanisir, Pak. Jadi biayanya kita hitung sampai pemakaian kedua.”'],
       ['ms330', 'Loader dan grader ukuran sedang, 17.5R25. Kode E3/L3.', '“MS330 punya pelindung di dinding samping, Pak. Apakah ban Bapak sering tergores batu di bagian samping?”'],
       ['ms305', 'Dump truck tambang (wide body), ukuran 14.00R25. Kode E3.', '“Unitnya tipe apa, Pak? Sebagian wide body memakai 14.00R25, sebagian lagi 16.00R25.”'],
-      ['maxam-1600r25', 'Dump truck tambang (wide body), misalnya Tonly TL885, Sany SKT105S, dan XCMG XDR80. Rincian polanya masih menunggu data tim ban.', '“Unit XDR80 Bapak bawaannya 16.00R25, dan kami punya Maxam ukuran itu. Jalannya lebih banyak batu tajam atau jarak angkutnya jauh, Pak? Dari situ kita tentukan pola dan karetnya.”'],
+      ['maxam-1600r25', 'Dump truck tambang (wide body), misalnya Tonly TL885, Sany SKT105S, dan XCMG XDR80. Pola yang tersedia dipastikan ke tim ban.', '“Unit XDR80 Bapak bawaannya 16.00R25, dan kami punya Maxam ukuran itu. Jalannya lebih banyak batu tajam atau jarak angkutnya jauh, Pak? Dari situ kita tentukan pola dan karetnya.”'],
     ]], ['Ban Proyek dan Alat Khusus', [
       ['ms905', 'Grader dan telehandler, ukuran 13.00-24 dan 14.00-24. Ban bias dengan kembang R4.', '“Untuk grader yang sering pindah lokasi lewat aspal, getaran MS905 lebih kecil, Pak.”'],
       ['ms938', 'Compactor, ukuran 23.1-26. Ban bias dengan kembang R3.', '“MS938 ini memang untuk compactor, Pak, supaya hasil pemadatannya tidak rusak oleh bekas ban.”'],

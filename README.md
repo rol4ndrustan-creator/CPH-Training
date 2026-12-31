@@ -73,4 +73,4 @@ npm test
 
 ## Sumber dan Lisensi
 
-Foto aki berasal dari katalog produk CPH, katalog GS Astra 2020, dan katalog Incoe 2019. Foto kendaraan dan lokasi: lihat `content/kredit-foto.json`, ditampilkan di halaman Kredit foto. Font Plus Jakarta Sans dan IBM Plex Mono: SIL Open Font License. Ikon Lucide: ISC. Model 3D memakai three.js (MIT).
+Gambar berawalan `k-` (kerusakan ban, pabrik ban, ban tambang, titik gemuk, dan mesin industri) berasal dari materi pelatihan Westlake, Maxam, Dunlop, Champoil, dan pelumas yang diterima CPH; hak ciptanya tetap pada pemilik masing-masing. Peragaan setiap Materi Produk ada di `app/panggung.js`. Foto aki berasal dari katalog produk CPH, katalog GS Astra 2020, dan katalog Incoe 2019. Foto kendaraan dan lokasi: lihat `content/kredit-foto.json`, ditampilkan di halaman Kredit foto. Font Plus Jakarta Sans dan IBM Plex Mono: SIL Open Font License. Ikon Lucide: ISC. Model 3D memakai three.js (MIT).

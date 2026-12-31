@@ -89,13 +89,13 @@ ${sk.length || ks.length ? `<h2>Contoh Percakapan Terkait</h2><div class="pl">${
     hitung();
   },
   istilah() { M.innerHTML = `<div class="w pg"><h1>Kamus Istilah Lapangan</h1><p class="ld">Istilah yang umum dipakai sopir, mekanik, dan toko ban. Gunakan istilah resmi dalam surat penawaran. Penyebutan dapat berbeda di setiap daerah.</p><div class="ist">${ISTILAH.map(([g, c, a]) => `<section style="--c:${c}"><h2>${g}</h2><dl>${a.map(([l, r, k]) => `<div><dt>${l}<small>${r}</small></dt><dd>${k}</dd></div>`).join('')}</dl></section>`).join('')}</div></div>`; },
-  kredit() { M.innerHTML = `<div class="w pg"><h1>Kredit Gambar</h1><p class="ld">Ilustrasi tokoh dan benda memakai <a href="https://github.com/microsoft/fluentui-emoji" rel="noopener">Fluent Emoji</a> dari Microsoft (lisensi MIT) dan gambar buatan sendiri. Foto lapangan, gudang, dan produk berasal dari CPH, pabrikan, dan materi training. Foto kendaraan dan lokasi berikut dari Wikimedia Commons, diperkecil dan sebagian dipotong latarnya. Varian di foto bisa berbeda dengan varian yang dipilih.</p><ul class="kr">${kredit.map((c) => `<li><a href="${esc(c.u)}" rel="noopener">${esc(c.t)}</a><span>${esc(c.a)}, ${esc(c.l)}</span></li>`).join('')}</ul></div>`; },
+  kredit() { M.innerHTML = `<div class="w pg"><h1>Kredit Gambar</h1><p class="ld">Ilustrasi tokoh dan benda memakai <a href="https://github.com/microsoft/fluentui-emoji" rel="noopener">Fluent Emoji</a> dari Microsoft (lisensi MIT) dan gambar buatan sendiri. Foto lapangan, gudang, dan produk berasal dari CPH, pabrikan, dan materi pelatihan prinsipal (antara lain Westlake, Maxam, Dunlop, dan Champoil). Hak cipta tetap pada pemiliknya. Foto kendaraan dan lokasi berikut dari Wikimedia Commons, diperkecil dan sebagian dipotong latarnya. Varian di foto bisa berbeda dengan varian yang dipilih.</p><ul class="kr">${kredit.map((c) => `<li><a href="${esc(c.u)}" rel="noopener">${esc(c.t)}</a><span>${esc(c.a)}, ${esc(c.l)}</span></li>`).join('')}</ul></div>`; },
 };
 const X = tambahan({ M, $, esc, img, mini, kartuP, baca, simpan, gambarDaftar: (...a) => gambarDaftar(...a) });
 for (const k of ['kabar', 'pasar', 'ev', 'mobil', 'aki']) V[k] = X.V[k];
 const S5 = halamanSoal({ M, $, esc, img, baca, simpan, warna, ik, gambar: (h) => MODUL.find((m) => m.id === h.split('-')[0]).img });
 V.soal = S5.soal;
-const MT = materi({ M, img, quiz: (q) => quiz(q), warna, selesai: () => selesai });
+const MT = materi({ M, img, quiz: (q) => quiz(q), warna, selesai: () => selesai, sorot3: (e, s, x) => { e.dataset.scene = s; e.dataset.sel = x || ''; tampil3(e, x); } });
 const BL = belajar({ MT, M, $, esc, img, baca, simpan, warna, S5, selesai: () => selesai });
 Object.assign(V, BL.V, MT.V);
 const KP = { cat: 'pel', g: '' };
