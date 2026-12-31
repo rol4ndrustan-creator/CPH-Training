@@ -62,7 +62,7 @@ await uji('materi produk: semua produk tercakup, kartu, kuis, tautan', async () 
   assert.deepEqual(x, { tanpa: [], dobel: 0, ban: 0, asing: [] });
   await ke('home'); await p.click('.mtq a[href="#materi/westlake"]'); await p.waitForSelector('.mtr'); assert.equal(await p.getAttribute('.nv [aria-current]', 'href'), '#home'); await p.click('#p-cb972 summary'); assert(/berapa ton/i.test(await p.innerText('#p-cb972 .mts')));
   for (const q of await p.$$('.q')) await (await q.$(`[data-o]:not([data-o="${await q.getAttribute('data-a')}"])`)).click(); assert(/Pelajaran selesai/.test(await p.innerText('.slsi')));
-  await ke('progres'); assert(/1\s*dari 12/.test(await p.innerText('.agk'))); assert(/Ban Westlake/.test(await p.innerText('.ulh'))); await ke('produk/cb972'); await p.click('.mtu a'); await p.waitForFunction(() => location.hash === '#materi/westlake');
+  await ke('progres'); assert(/1\s*dari 12/.test(await p.innerText('.agk'))); assert(/Ban Westlake/.test(await p.innerText('.ulh'))); await ke('produk/cb972'); await p.click('.mtu a'); await p.waitForFunction(() => location.hash === '#materi/westlake'); await p.waitForSelector('.mtr');
   await p.fill('#q', 'compound maxam'); assert(/Materi Ban Maxam/.test(await p.innerText('#res')));
 });
 await uji('selesai satu hari', async () => { await ke('ev1-1'); for (const q of await p.$$('.q')) await (await q.$('button')).click(); assert(/Pelajaran selesai/.test(await p.innerText('.slsi'))); });
