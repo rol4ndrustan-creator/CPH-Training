@@ -428,3 +428,4 @@ h1,.h1{font-size:22px}.ld{font-size:14px;margin:.25em 0 10px}.dfg,.dfg.tiga{grid
 @media(max-width:1000px){.cks{display:contents}.ckb{order:-1;margin:0}.ck2{gap:14px}}
 .alt2:has(>section>[data-alat=kembang]){grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:899px){.alt2:has(>section>[data-alat=kembang]){grid-template-columns:minmax(0,1fr)}}
+.bdt{font-size:17px;margin:18px 0 8px}

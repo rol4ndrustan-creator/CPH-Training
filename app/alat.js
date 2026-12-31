@@ -1,7 +1,8 @@
 // Alat kecil di dalam materi. Pasang dengan alat('nama') dari content/_bantu.js.
 import { ukuran, cocokUkuran, produk } from './data.js';
+import { tb } from '../content/_bantu.js';
 import { ik } from './ikon.js';
-import { KEMBANG, KODETRA } from '../content/kembang.js';
+import { KEMBANG, KODETRA, BEDATAMBANG } from '../content/kembang.js';
 const pil = (k, o, v, l) => `<div class="pil" role="group" aria-label="${l}">${o.map(([a, t]) => `<button type="button" data-al="${k}:${a}" aria-pressed="${a === v}">${t}</button>`).join('')}</div>`;
 const NF = (x) => Math.round(x).toLocaleString('id-ID');
 // Tabel load index standar, kg per ban, index 80 sampai 170
@@ -104,7 +105,7 @@ const GK = {
 const gambarKembang = (k, t) => `<svg class="gkb" viewBox="8 0 160 170" role="img" aria-label="Ilustrasi kembang ${t}"><rect x="8" width="160" height="170" rx="22" fill="#26324a"/>${GK[k]}</svg>`;
 export const panduan = (v) => {
   const g = KEMBANG.find((x) => x.id === v) || KEMBANG[0];
-  return `<p class="kbs1">${g.s}</p>${g.id === 'alat' ? `<p class="tra">${KODETRA.map(([a, b, c]) => `<span><b>${a}</b>${b}<small>tebal ${c}</small></span>`).join('')}</p>` : ''}<div class="kgr">${g.a.map(([, t, l, c, y, n, u, ids, sv]) => { const f = ids.map(produk).find((p) => p.img); return `<article>${f ? `<a class="kbf" href="#produk/${f.id}"><img src="assets/img/${f.img}.webp" alt="Contoh kembang ${t}, ${f.nama}" loading="lazy"></a>` : `<span class="kbf">${gambarKembang(sv, t)}</span>`}<div><h3>${t}</h3><p class="lok">${l}</p><p>${c}</p><p class="utk">${u}</p><ul><li class="y">${y}</li><li class="n">${n}</li></ul>${ids.length ? `<details><summary>${ids.length} produk CPH</summary><p>${ids.map((i) => `<a href="#produk/${i}">${produk(i).nama}</a>`).join('')}</p></details>` : g.id === 'mobil' ? '' : '<p class="fine">Tidak ada contoh pada foto katalog kita.</p>'}</div></article>`; }).join('')}</div><p class="fine">Sebutan lapangan dapat berbeda di setiap daerah. “Kembang tahu”, misalnya, ada yang memakainya untuk blok dan ada yang untuk lug. Pastikan dengan foto.</p>`;
+  return `<p class="kbs1">${g.s}</p>${g.id === 'alat' ? `<p class="tra">${KODETRA.map(([a, b, c]) => `<span><b>${a}</b>${b}<small>tebal ${c}</small></span>`).join('')}</p>` : ''}<div class="kgr">${g.a.map(([, t, l, c, y, n, u, ids, sv]) => { const f = ids.map(produk).find((p) => p.img); return `<article>${f ? `<a class="kbf" href="#produk/${f.id}"><img src="assets/img/${f.img}.webp" alt="Contoh kembang ${t}, ${f.nama}" loading="lazy"></a>` : `<span class="kbf">${gambarKembang(sv, t)}</span>`}<div><h3>${t}</h3><p class="lok">${l}</p><p>${c}</p><p class="utk">${u}</p><ul><li class="y">${y}</li><li class="n">${n}</li></ul>${ids.length ? `<details><summary>${ids.length} produk CPH</summary><p>${ids.map((i) => `<a href="#produk/${i}">${produk(i).nama}</a>`).join('')}</p></details>` : g.id === 'mobil' ? '' : '<p class="fine">Tidak ada contoh pada foto katalog kita.</p>'}</div></article>`; }).join('')}</div>${g.id === 'tambang' ? `<h3 class="bdt">Kapan Menawarkan CB972, Kapan CB332</h3>${tb(...BEDATAMBANG)}<p class="fine">Batas kecepatan adalah kemampuan maksimal ban, bukan anjuran. Cocokkan dengan kode di dinding ban.</p>` : ''}<p class="fine">Sebutan lapangan dapat berbeda di setiap daerah. “Kembang tahu”, misalnya, ada yang memakainya untuk blok dan ada yang untuk lug. Pastikan dengan foto.</p>`;
 };
 export const pilKembang = (v) => pil('kembang', KEMBANG.map((g) => [g.id, g.t]), v, 'Jenis kendaraan');
 

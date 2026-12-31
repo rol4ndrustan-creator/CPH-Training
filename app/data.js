@@ -85,7 +85,7 @@ for (const [h, t, s] of [['pelumas', 'Hitung TCO Pelumas', 'Biaya oli, filter, t
 for (const [g, , a] of ISTILAH) for (const [l, r, k] of a) add({ h: 'istilah', t: `${l} = ${r}`, k: 'Istilah', s: k, i: { Ban: 'p-ah30', Aki: 'p-gs-hybrid', 'Oli dan Gemuk': 'p-mobil-delvac-modern-15w-40-super-defense' }[g] || 'v-giga', b: 5 }, `${l} ${r}`, k);
 add({ h: 'istilah', t: 'Kamus Istilah Lapangan', k: 'Istilah', s: 'Istilah yang dipakai sopir, mekanik, dan toko ban', i: 'v-giga', b: 6 }, 'bahasa lapangan istilah kamus sebutan', 'arti jargon bengkel');
 for (const g of KEMBANG) for (const x of g.a) add({ h: 'kembang/' + g.id, t: `${x[1]} (${x[2].toLowerCase()})`, k: 'Kembang ban', s: `${g.t}. ${x[6]}`, i: x[7][0] && produk(x[7][0]).img || 'a-c-ban', b: 5 }, `${x[1]} ${x[2]} kembang tapak pola`, `${x[3]} ${x[6]}`);
-for (const [id, t] of [['cb972', 'Tapak Tiga'], ['cb332', 'Tapak Satu Alur']]) add({ h: 'produk/' + id, t: `${t} = Westlake ${id.toUpperCase()}`, k: 'Ban tambang', s: 'Hauling jarak pendek, jalan kering, dinding ban kuat', i: 'p-' + id, b: 7 }, `${t} ${id}`, 'ban tambang hauling sidewall jalan kering jarak pendek');
+for (const [id, t, s] of [['cb972', 'Tapak Tiga', 'Rute campuran tambang dan aspal pendek'], ['cb332', 'Tapak Satu Alur', 'Selalu di dalam tambang, kecepatan rendah']]) add({ h: 'produk/' + id, t: `${t} = Westlake ${id.toUpperCase()}`, k: 'Ban tambang', s, i: 'p-' + id, b: 7 }, `${t} ${id}`, 'ban tambang hauling sidewall jarak pendek');
 add({ h: 'tanya', t: 'Checklist Kunjungan', k: 'Alat bantu', s: 'Pilih pertanyaan untuk pelanggan, lalu cetak', i: 'a-w-1', b: 6 }, 'checklist ceklis daftar pertanyaan kunjungan cetak print', 'tanya sebelum menawarkan survei');
 let KOSA;
 export function cari(q, max = 12) {

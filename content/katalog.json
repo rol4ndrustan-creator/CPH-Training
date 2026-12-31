@@ -97,7 +97,7 @@
 "325/95R24 22PR"
 ],
 "apps": [],
-"feat": ["Tiga baris balok, dikenal sebagai “tapak tiga”", "Dinding ban kuat untuk hauling jarak pendek di jalan kering"],
+"feat": ["Tiga baris balok, dikenal sebagai “tapak tiga”", "Untuk tambang, quarry, dan proyek, dengan aspal jarak pendek"],
 "spec": {
 "construction": "tbr"
 },
@@ -143,8 +143,8 @@
 "apps": [],
 "feat": [
 "Satu balok lebar melintang, dikenal sebagai “satu alur”",
-"Semua posisi di jalan tambang, sesekali lewat aspal jarak pendek",
-"Karet tidak cepat panas, badan ban lebih awet"
+"Dirancang untuk kerja tambang dengan kecepatan rendah",
+"Karet tahan gompal di jalan berbatu"
 ],
 "spec": {
 "construction": "tbr"

@@ -19,13 +19,18 @@ export const INFOBAN = {
   lv: { i: 'Ban untuk LV, SUV, double cabin, pickup, dan van.', m: [['Tersedia untuk jalan raya sampai lumpur', 'Dapat disesuaikan dengan lokasi kerja'], ['Konstruksi radial', 'Nyaman dan stabil di aspal']], c: 'Mobil operasional (LV) proyek dan tambang, serta van distribusi.', t: ['Berapa persen pemakaian di aspal, dan berapa persen di lumpur?', 'Apakah mobilnya standar atau sudah dimodifikasi?'], k: '“Untuk double cabin yang masuk site, sebaiknya jangan pakai ban jalan raya, Pak. Tapi kalau hanya untuk antar ke kantor, ban MT malah bising dan boros.”', o: ['“Pilih yang paling gagah.”', 'Jelaskan perbedaan ban AT dan MT. Ban MT kuat di lumpur, tetapi bising dan lebih cepat aus di aspal.'], h: 'Kode beban (load index) tidak boleh lebih rendah dari ban bawaan.' },
 };
 // Penjelasan khusus per ban, menggantikan teks kelompoknya.
-const tambang = (ciri, tanya) => ({ i: 'Ban radial (ban kawat) untuk dump truck tambang.',
-  m: [['Dinding ban (sidewall) kuat', 'Lebih tahan benturan dan gesekan batu dari samping'], ciri, ['Dirancang untuk kerja tambang', 'Sesuai untuk rit pendek yang berulang di jalan kering']],
-  c: 'Dump truck hauling tambang dengan jarak pendek dan jalan kering. Sebutan ini sedang banyak dicari oleh pelanggan tambang.',
-  t: ['Berapa km jarak hauling dalam satu rit?', 'Apakah jalannya kering, atau sering basah dan berlumpur?', 'Apakah ban sering rusak di dinding samping?', 'Berapa ton muatan sebenarnya?', tanya],
-  k: '', o: ['“Ban tambang yang lain lebih murah.”', 'Tanyakan berapa ban yang rusak di dinding samping sebelum kembangnya habis. Hitung biaya ban per rit atau per jam, lalu bandingkan.'],
-  h: 'Tidak untuk jarak jauh di aspal. Jika jalannya basah atau berlumpur, tanyakan dahulu ke tim ban CPH. Pastikan ukuran, PR, dan tekanan angin sesuai dengan muatan.' });
+const SAMA = ['Berapa ton muatan sebenarnya?', 'Ban lama diganti karena aus, gompal, tersayat, atau sobek samping?'];
 export const BANKHUSUS = {
-  cb972: tambang(['Tiga baris balok', 'Balok tengah menapak rata, balok pinggir membantu mencengkeram'], 'Sekarang memakai tapak tiga merek apa?'),
-  cb332: tambang(['Satu balok lebar melintang', 'Bidang karet yang menapak ke jalan lebih lebar'], 'Sekarang memakai ban satu alur merek apa?'),
+  cb972: { i: 'Ban radial (ban kawat) untuk truk tambang dan proyek dengan rute campuran.',
+    m: [['Batas kecepatan F (80 km/jam)', 'Lebih leluasa saat truk keluar tambang lewat jalan penghubung'], ['Balok besar di tengah', 'Traksi dan rem kuat di tanah dan kerikil'], ['Karet tahan gompal', 'Kembang tidak mudah tercabik di jalan berbatu']],
+    c: 'Dump truck yang mengangkut dari tambang atau proyek ke pelabuhan atau pabrik lewat jalan tanah dan aspal pendek.',
+    t: ['Berapa km lewat aspal dalam satu rit?', 'Berapa kecepatan rata-rata dan kecepatan tertingginya?', ...SAMA, 'Sekarang memakai tapak tiga merek apa?'],
+    k: '', o: ['“Kenapa tidak satu alur saja?”', 'Tanyakan rutenya. Jika truk sering lewat aspal, batas kecepatan CB972 lebih tinggi daripada CB332. Jika truk tidak pernah keluar tambang, tawarkan CB332.'],
+    h: 'Aspal hanya untuk jarak pendek, tidak untuk antarkota. Khusus 12.00R24, batas kecepatannya C (60 km/jam). Ukuran tubeless seperti 11R22.5 tidak ada di katalog CPH, jadi tanyakan dahulu ke tim ban.' },
+  cb332: { i: 'Ban radial (ban kawat) khusus tambang dengan kecepatan rendah.',
+    m: [['Dirancang untuk kerja tambang yang lambat', 'Sesuai untuk muatan penuh dan rit pendek di dalam tambang'], ['Balok lebar dan kokoh', 'Menggigit di medan kasar dan tidak mudah amblas di tanah gembur'], ['Karet tahan gompal', 'Kembang tidak mudah tercabik batu']],
+    c: 'Dump truck pengangkut ore atau tanah penutup (overburden) yang tidak pernah atau sangat jarang keluar ke jalan aspal.',
+    t: ['Apakah truk pernah keluar ke jalan aspal?', 'Berapa kecepatan tertinggi saat kosong?', ...SAMA, 'Sekarang memakai ban satu alur merek apa?'],
+    k: '', o: ['“Bisa dipakai sampai pelabuhan?”', 'Tanyakan jarak dan kecepatannya. Batas CB332 hanya 60 sampai 65 km/jam dan ban dapat cepat panas jika dipacu di aspal. Untuk rute itu, tawarkan CB972.'],
+    h: 'Batas kecepatan D (65 km/jam) atau C (60 km/jam), tergantung ukuran. Jangan dipacu jauh di aspal karena ban dapat panas berlebih.' },
 };

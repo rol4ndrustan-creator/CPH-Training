@@ -10,9 +10,9 @@ export const KEMBANG = [
   ['blok', 'Blok', 'Kembang tahu, kembang kasar', 'Tapaknya terbagi menjadi kotak-kotak terpisah.', 'Traksi dan pengereman kuat, tanah mudah terlepas dari celahnya', 'Lebih cepat aus dan lebih bising di aspal', 'Proyek, hauling, dan jalan rusak. Terutama ban gardan', ['ez377', 'cb981', 'dm04', 'am09']],
   ['lug', 'Lug', 'Kembang cangkul, kembang kasar', 'Balok besar melintang dari pinggir ke arah tengah, celahnya lebar dan dalam.', 'Tarikan paling kuat di tanah, tanjakan, dan batu', 'Bising, boros solar, dan mudah aus bergerigi di aspal', 'Galian, tambang, dan jalan tanah. Ban belakang, kecepatan rendah', ['cl891', 'mx882', 'apollo-minelug']],
 ] },
-{ id: 'tambang', t: 'Truk Tambang', s: '<b>Tapak tiga</b> dan <b>satu alur</b> sedang banyak dicari tambang. Keduanya untuk hauling <b>jarak pendek</b> di <b>jalan kering</b>, dengan dinding ban (sidewall) yang kuat.', a: [
-  ['tapaktiga', 'Tapak Tiga', 'CB972', 'Ada tiga baris balok: kiri, tengah, dan kanan. Celah antarbaloknya berkelok.', 'Dinding ban kuat, balok tengah tetap menapak rata', 'Tidak untuk jarak jauh di aspal', 'Hauling tambang jarak pendek di jalan kering', ['cb972']],
-  ['satualur', 'Satu Alur', 'CB332', 'Satu balok lebar melintang dari pinggir ke pinggir. Celahnya berbentuk gelombang.', 'Dinding ban kuat, bidang karet yang menapak lebar', 'Tidak untuk jarak jauh di aspal', 'Hauling tambang jarak pendek di jalan kering', ['cb332']],
+{ id: 'tambang', t: 'Truk Tambang', s: '<b>Tapak tiga</b> dan <b>satu alur</b> sedang banyak dicari tambang untuk hauling jarak pendek. Bedakan dari <b>rute</b> dan <b>kecepatannya</b>.', a: [
+  ['tapaktiga', 'Tapak Tiga', 'CB972', 'Ada tiga baris balok: kiri, tengah, dan kanan. Celah antarbaloknya berkelok.', 'Traksi dan rem kuat di tanah dan kerikil. Batas kecepatannya lebih tinggi', 'Tidak untuk jarak jauh di aspal', 'Rute campuran: tambang atau proyek, lalu lewat aspal pendek', ['cb972']],
+  ['satualur', 'Satu Alur', 'CB332', 'Satu balok lebar melintang dari pinggir ke pinggir. Celahnya berbentuk gelombang.', 'Menggigit kuat dan tidak mudah amblas di medan berat', 'Cepat panas jika dipacu di aspal', 'Seluruh kerja di dalam tambang, kecepatan rendah, muatan penuh', ['cb332']],
 ] },
 { id: 'alat', t: 'Alat Berat', s: 'Lihat bentuk tapaknya, lalu cocokkan kodenya. Huruf menunjukkan jenis alat, angka menunjukkan ketebalan kembang.', a: [
   ['rocklug', 'Lug Batu', 'Kembang kasar', 'Balok besar melintang dengan celah yang dalam.', 'Tarikan kuat dan tahan sayatan batu', 'Getaran lebih terasa di jalan keras', 'Loader, dozer, dan dump truck di quarry dan tambang', ['cl728', 'ms301', 'ms305', 'ms306-plus', 'ms419']],
@@ -36,3 +36,12 @@ export const KEMBANG = [
 // Kode angka ban alat berat (TRA). Persentase adalah tebal kembang dibandingkan kembang standar.
 export const KODETRA = [['2', 'Traksi', '100%'], ['3', 'Batu, standar', '100%'], ['4', 'Batu, dalam', '150%'], ['5', 'Batu, sangat dalam', '250%']];
 export const POLA = Object.fromEntries(KEMBANG.flatMap((g) => g.a.flatMap((x) => x[7].map((p) => [p, g.id === 'tambang' ? x[1].toLowerCase() : `${x[1]} (${x[2].toLowerCase().split(',')[0]})`]))));
+// Perbandingan dua ban tambang. Sumber: laman CB972 dan CB332 Westlake/ZC Rubber, dicek 31 Desember 2026 dari kutipan pencarian. Tebal CB972 diubah dari 1/32 inci ke mm.
+export const BEDATAMBANG = [['Yang dibandingkan', 'CB972 (tapak tiga)', 'CB332 (satu alur)'], [
+  ['Rute', 'Campuran: tanah, kerikil, lalu aspal pendek', 'Seluruhnya di dalam tambang'],
+  ['Batas kecepatan', 'F, 80 km/jam. Khusus 12.00R24: C, 60 km/jam', 'D, 65 km/jam. Versi beban tinggi dan 12.00R24: C, 60 km/jam'],
+  ['Medan', 'Tanah, kerikil, dan tanjakan', 'Medan berat, batu, dan tanah gembur'],
+  ['Tebal kembang 10.00R20', 'Sekitar 24 mm', '23,5 mm'],
+  ['Tebal kembang 12.00R20', 'Sekitar 25 mm', '25,5 mm'],
+  ['Karet', 'Tahan gompal dan tercabik', 'Tahan gompal dan tercabik'],
+]];
