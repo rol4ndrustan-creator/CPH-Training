@@ -6,6 +6,7 @@ import { kode } from '../content/jalur.js';
 import { ik } from './ikon.js';
 import halamanSoal from './soal.js';
 import belajar from './belajar.js';
+import materi from './materi.js';
 import { pasangAlat, tekanAlat, ketikAlat } from './alat.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], M = $('#m');
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt()};`);
@@ -69,9 +70,9 @@ const V = {
     const mb = ban ? MOBIL.filter((c) => c.ban.some((b) => b[1].some((s) => cocokUkuran(s).includes(p)))) : [];
     const lain = ban ? PRODUK.filter((x) => x.cat === 'ban' && x.group === p.group && x !== p).slice(0, 4) : (g.p || []).map(produk);
     M.innerHTML = `<div class="w pg pd"><div class="pf"><div class="pb">${img(p.img, p.nama)}</div>${p.sizes.length && p.cat !== 'aki' ? `<h2>${ban ? 'Ukuran' : 'Kemasan dan Tipe'}</h2><p class="sz">${p.sizes.map((s) => `<code>${s}</code>`).join('')}</p>` : ''}${ban ? '' : `<h2>Data Produk</h2><dl class="sp">${Object.entries(p.spec).filter(([k, v]) => k !== 'type' && v).map(([k, v]) => `<dt>${{ viscosity: 'Kekentalan', standard: 'Standar', grade: 'Grade', thickener: 'Pengental', approvals: 'Approval pabrikan', greaseType: 'Bahan dasar', nlgi: 'NLGI', baseVisc: 'Kekentalan oli dasar', temp: 'Suhu kerja' }[k] || k}</dt><dd>${v}</dd>`).join('') || '<dd>Lihat lembar data produk dari pabrikan.</dd>'}</dl>`}${mb.length ? `<h2>Ukuran Standar untuk Mobil</h2><p class="di">${mb.map((c) => `<a href="#mobil/${c.id}">${c.n}</a>`).join(', ')}</p>` : ''}${di.length ? `<h2>Digunakan pada</h2><p class="di">${[...new Set(di.map((x) => x[0]))].map((u) => `<span><b>${u.n}:</b> ${di.filter((x) => x[0] === u).map(([, i, t]) => `<a href="#unit/${u.id}/${i}">${t.split(': ')[1]}</a>`).join(', ')}</span>`).join('')}</p>` : ''}</div>
-<div class="pt2"><p class="kt"><a href="#produk">Produk</a><span>${p.kelas}${p.pola ? `, pola tapak ${p.pola}` : ''}</span></p><h1>${p.nama}</h1><p class="ld">${ban ? p.label + '. ' : ''}${g.i}</p>
+<div class="pt2"><p class="kt"><a href="#produk">Produk</a><span>${p.kelas}${p.pola ? `, pola tapak ${p.pola}` : ''}</span></p><h1>${p.nama}</h1><p class="ld">${ban ? `${p.untuk} ` : ''}${g.i}</p>${p.materi ? `<p class="mtu"><a href="#materi/${p.materi.id}">${ik('modul')}Pelajari materi ${p.materi.t}</a></p>` : ''}
 <div class="g2"><section><h2>Manfaat bagi Pelanggan</h2><table class="mf2"><tbody>${g.m.map((x) => `<tr><th scope="row">${x[0]}</th><td>${x[1]}</td></tr>`).join('')}</tbody></table>${ban && p.feat.length ? `<h2>Keunggulan Pola Tapak</h2>${li(p.feat)}` : ''}</section><section><h2>Alasan Produk Ini Sesuai</h2><p>${g.c}</p>${p.apps.length ? li(p.apps.slice(0, 4)) : ''}</section>
-<section class="say"><h2>Cara Menawarkan</h2><p>${g.k}</p></section><section><h2>Pertanyaan Sebelum Menawarkan</h2>${li(g.t)}</section><section><h2>Menjawab Keberatan</h2><dl><dt>${g.o[0]}</dt><dd>${g.o[1]}</dd></dl></section>${g.h ? `<section class="awas"><h2>Batas Penggunaan</h2><p>${g.h}</p></section>` : ''}</div>
+<section class="say"><h2>Cara Menawarkan</h2><p>${p.kalimat || g.k}</p></section><section><h2>Pertanyaan Sebelum Menawarkan</h2>${li(g.t)}</section><section><h2>Menjawab Keberatan</h2><dl><dt>${g.o[0]}</dt><dd>${g.o[1]}</dd></dl></section>${g.h ? `<section class="awas"><h2>Batas Penggunaan</h2><p>${g.h}</p></section>` : ''}</div>
 ${p.cat === 'aki' ? `<h2>Tipe, Ah, dan CCA</h2><div class="tbl2">${TABEL[p.id].map(([n, a]) => `<details class="lp"${a.length < 9 ? ' open' : ''}><summary>${n ? n + ', ' : ''}${a.length} tipe</summary><table class="at"><thead><tr><th>Tipe</th><th>Ah</th><th>CCA</th></tr></thead><tbody>${a.map(([b, o, ah, cca]) => `<tr><th scope="row"><a href="#aki/${encodeURIComponent(b)}">${o || b}</a>${o ? `<small>${b}</small>` : ''}</th><td>${ah}</td><td>${cca ? String(cca).replace(/^(\d)(\d{3})$/, '$1.$2') : '-'}</td></tr>`).join('')}</tbody></table></details>`).join('')}</div><p class="fine">Data dari katalog pabrikan, bukan daftar stok. Pastikan ketersediaannya ke tim CPH.</p>` : ''}
 ${sk.length || ks.length ? `<h2>Contoh Percakapan Terkait</h2><div class="pl">${[...sk, ...ks].map((s) => `<a data-sk="${s.id}" href="#skenario/${s.id}"></a>`).join('')}</div>` : ''}${lain.length ? `<h2>${ban ? 'Ban Lain di Kelas yang Sama' : 'Produk Pendamping'}</h2><div class="pl">${lain.map((x) => mini(x)).join('')}</div>` : ''}<p class="fine">Ringkasan untuk pelatihan. Spesifikasi akhir mengikuti data pabrikan dan buku manual unit.</p></div></div>`;
   },
@@ -94,8 +95,9 @@ const X = tambahan({ M, $, esc, img, mini, kartuP, baca, simpan, gambarDaftar: (
 for (const k of ['kabar', 'pasar', 'ev', 'mobil', 'aki']) V[k] = X.V[k];
 const S5 = halamanSoal({ M, $, esc, img, baca, simpan, warna, ik, gambar: (h) => MODUL.find((m) => m.id === h.split('-')[0]).img });
 V.soal = S5.soal;
-const BL = belajar({ M, $, esc, img, baca, simpan, warna, S5, selesai: () => selesai });
-Object.assign(V, BL.V);
+const MT = materi({ M, img, quiz: (q) => quiz(q), warna, selesai: () => selesai });
+const BL = belajar({ MT, M, $, esc, img, baca, simpan, warna, S5, selesai: () => selesai });
+Object.assign(V, BL.V, MT.V);
 const KP = { cat: 'pel', g: '' };
 function katalog(c, g) {
   if (c) { KP.cat = c; KP.g = g || ''; }
@@ -167,7 +169,7 @@ function go() {
   const HU = (x) => x?.match(/^([a-z]+\d+)-(\d+)$/), lama = HU(dulu); M.className = samaUnit ? 'diam' : m && lama?.[1] === hm[1] ? (+hm[2] < +lama[2] ? 'mundur' : 'maju') : '';
   const y = scrollY; $('#res').innerHTML = ''; $('#q').value = '';
   if (m) modul(m, Math.min(Math.max(+hm[2] - 1, 0), m.hari.length - 1)); else (Object.hasOwn(V, a) ? V[a] : V.home)(...(/^(ban|aki)$/.test(a) ? [r.join('/')] : r)); if (gs && $('.sl')) $('.sl').scrollTop = gs;
-  isi(M); pasangAlat(M); pasangGerak(); $('.sub [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' }); const bagian = m || /^(home|modul|buku|tes|soal)$/.test(a) || !Object.hasOwn(V, a) ? 'home' : /^(latihan|skenario|simulasi)$/.test(a) ? 'latihan' : /^(kabar|pasar|ev)$/.test(a) ? 'kabar' : a === 'progres' ? a : 'cari'; $$('.nv a').forEach((x) => { if (x.getAttribute('href') === '#' + bagian) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
+  isi(M); pasangAlat(M); pasangGerak(); $('.sub [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' }); const bagian = m || /^(home|modul|materi|buku|tes|soal)$/.test(a) || !Object.hasOwn(V, a) ? 'home' : /^(latihan|skenario|simulasi)$/.test(a) ? 'latihan' : /^(kabar|pasar|ev)$/.test(a) ? 'kabar' : a === 'progres' ? a : 'cari'; $$('.nv a').forEach((x) => { if (x.getAttribute('href') === '#' + bagian) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
   document.title = `${($('h1', M)?.lastChild?.textContent || 'Beranda').trim()} | Pusat Pelatihan Sales CPH`;
   scrollTo(0, samaUnit ? y : 0); pasang3(); dulu = h;
   if (lompat != null) { const e = $('#b' + lompat); if (e) { if (e.tagName === 'DETAILS') e.open = true; e.classList.add('hit'); e.scrollIntoView({ block: 'center' }); } lompat = null; }

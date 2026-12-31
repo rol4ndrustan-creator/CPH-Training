@@ -15,6 +15,7 @@ Halaman masuk hanya menahan pengunjung biasa: berkas isi dan repositori ini teta
 | `content/pelumas-info.js`, `ban-info.js` | Manfaat, kenapa cocok, cara menawarkan, keberatan, batas pakai |
 | `content/unit.js` | Unit pelanggan dan pelumas per titik |
 | `content/jalur.js` | Tiga jalur belajar beserta tahapnya, tujuan tiap modul, dan batas lulus tes. Modul baru: tambahkan ID-nya ke tahap yang sesuai |
+| `content/materi.js` | Materi Produk: 12 halaman per merek atau kelompok produk, lengkap dengan lima soal. Produk baru: tambahkan ID-nya ke kelompok yang sesuai |
 | `content/buku.js` | Buku Materi: lima halaman bergambar per modul. Gambar garisnya di `content/_gambar.js` |
 | `content/adegan.js` | Ilustrasi untuk percakapan, modul, dan menu. Setelah diubah, jalankan `alat/adegan.mjs` (petunjuk ada di berkasnya) |
 | `content/skenario.js`, `skenario-lapangan.js` | Percakapan contoh, kasus lapangan, cara pakai. `C` adalah catatan pelatih. Tokohnya rekaan |

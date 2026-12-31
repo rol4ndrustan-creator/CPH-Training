@@ -14,18 +14,21 @@ import SIMULASI from '../content/simulasi.js';
 import { ISTILAH } from '../content/istilah.js';
 import BUKU from '../content/buku.js';
 import ADEGAN from '../content/adegan.js';
+import { MATERI as UNITMATERI, KATMATERI } from '../content/materi.js';
 // Gambar ilustrasi dan foto profil tokoh mengikuti topiknya (lihat content/adegan.js).
 export const adegan = (s) => ({ ...s, img: 'a-' + s.id, tokoh: 'o-' + ADEGAN[s.id][1] });
 const SKENARIO = [...DASAR, ...LAPANGAN].map(adegan);
 const [katalog, kredit, KABAR] = await Promise.all(['katalog', 'kredit-foto', 'kabar'].map((f) => fetch(new URL(`../content/${f}.json`, import.meta.url)).then((r) => { if (!r.ok) throw Error(f); return r.json(); })));
 const GRUPBAN = { ...GB, ...GRUPMOBIL };
-export { DIVISI, GRUP, GRUPBAN, GRUPAKI, UNIT, SKENARIO, KASUS, CARA, kredit, KABAR, MOBIL, JENIS, PROV, TOP, WAWASAN, SUMBER, SBPS, CEK, TIPEAKI, ISTILAH, SERING, TABEL, bacaAki, cariUnit };
+export { UNITMATERI, KATMATERI, DIVISI, GRUP, GRUPBAN, GRUPAKI, UNIT, SKENARIO, KASUS, CARA, kredit, KABAR, MOBIL, JENIS, PROV, TOP, WAWASAN, SUMBER, SBPS, CEK, TIPEAKI, ISTILAH, SERING, TABEL, bacaAki, cariUnit };
 export const hariIni = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
 const MEREK = { mobil: 'Mobil', champoil: 'Champoil', westlake: 'Westlake', maxam: 'Maxam', hankook: 'Hankook', dunlop: 'Dunlop', mrf: 'MRF', apollo: 'Apollo', laufenn: 'Laufenn', 'gs-astra': 'GS Astra', incoe: 'Incoe' };
 export const PRODUK = [...katalog, ...TAMBAHAN.map((x) => ({ cat: 'pel', brand: 'mobil', sizes: [], apps: [], feat: [], img: null, ...x })), ...BANMOBIL, ...AKI].map((p) => {
   const ban = p.cat === 'ban', g = ban ? INFOBAN[p.group] || INFOMOBIL[p.group] : INFO[p.id] || INFOAKI[p.id], brand = MEREK[p.brand] || p.brand;
   return { ...p, brand, g, pola: POLA[p.id], nama: p.n.toLowerCase().startsWith(brand.toLowerCase()) || /^(mobil|jenbacher)/i.test(p.n) ? p.n : `${brand} ${p.n}`, kelas: { ban: GRUPBAN, pel: GRUP, aki: GRUPAKI }[p.cat][p.group] };
 });
+// Setiap produk ditautkan ke materinya. Ban juga memakai teks pemakaian dan contoh kalimatnya sendiri.
+for (const u of UNITMATERI) for (const [, a] of u.produk) for (const [id, untuk, kalimat] of a) Object.assign(PRODUK.find((p) => p.id === id), { materi: u, untuk, kalimat });
 export const produk = (id) => PRODUK.find((p) => p.id === id);
 export const skenario = (id) => SKENARIO.find((s) => s.id === id) || KASUS.find((s) => s.id === id);
 export const MODUL = DIVISI.flatMap((d) => d.modul.map((m) => ({ ...m, img: ADEGAN[m.id] ? 'a-' + m.id : m.img, d })));
@@ -68,6 +71,7 @@ for (const s of SKENARIO) add({ h: 'skenario/' + s.id, t: s.t, k: 'Contoh percak
 for (const s of KASUS) add({ h: 'skenario/' + s.id, t: s.t, k: 'Studi kasus', s: s.w, i: s.f[0], b: 1 }, s.t, [s.w, ...s.x, s.h, s.s, s.j].join(' '));
 for (const m of MODUL) m.hari.forEach((d, i) => { const k = `Modul ${m.t}`, h = `${m.id}-${i + 1}`; if (d.b) d.b.forEach((b, j) => b[1] === 'QUIZ' || add({ h, j, t: b[0], k, s: d.t }, b[0] + ' ' + d.t, teks(b[1]))); else add({ h, t: d.t, k, s: d.s }, d.t, d.s + ' sop'); });
 for (const c of MOBIL) add({ h: 'mobil/' + c.id, t: c.n, k: 'Mobil', s: [...new Set(c.ban.flatMap((b) => b[1]))].join(', ') || 'Data ukuran ban belum tersedia', i: c.img, b: 5 }, c.n, `mobil ban oli aki ${c.j === 'ev' ? 'listrik ev' : ''} ${c.ban.flat(2).join(' ')} ${c.oli?.t || ''} ${c.aki?.t || ''} ${c.tip}`);
+for (const u of UNITMATERI) add({ h: 'materi/' + u.id, t: 'Materi ' + u.t, k: 'Materi Produk', s: u.s, i: u.img, b: 4 }, `materi produk ${u.t}`, teks([u.inti, ...u.pilih.map((x) => x[0]), ...u.b.flat()].join(' ')));
 for (const t of TIPEAKI) add({ h: 'aki/' + encodeURIComponent(t.k), t: 'Aki ' + t.k, k: 'Aki', s: t.u || `${t.ah} Ah`, i: t.baris[0] && 'p-' + t.p[0], b: 2 }, `aki ${t.k} ${t.j || ''}`, t.u);
 for (const k of KABAR.kabar) if (k.sampai >= hariIni()) add({ h: 'kabar/' + k.id, t: k.t, k: 'Berita', s: k.r, i: null, b: 1 }, k.t, `kabar terbaru ${k.wil} ${k.top.join(' ')} ${k.seg.join(' ')} ${k.r} ${k.a}`);
 add({ h: 'pasar', t: 'Pasar Sulawesi', k: 'Pasar', s: 'Mobil terlaris, truk, dan wawasan B2B dan B2C', i: 'v-innova', b: 4 }, 'pasar sulawesi mobil terlaris', WAWASAN.map((x) => x.t + ' ' + x.f + ' ' + x.a).join(' ') + PROV.map((p) => p[0]).join(' '));
