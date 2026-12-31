@@ -535,6 +535,23 @@
 "img": null
 },
 {
+"id": "maxam-1600r25",
+"cat": "ban",
+"brand": "maxam",
+"n": "16.00R25",
+"group": "otr",
+"label": "Dump truck tambang (wide body), ban kawat",
+"sizes": [
+"16.00R25"
+],
+"apps": [],
+"feat": [],
+"spec": {
+"construction": "otr"
+},
+"img": null
+},
+{
 "id": "ms968a",
 "cat": "ban",
 "brand": "maxam",
@@ -1815,7 +1832,7 @@
 "id": "champoil-heavy-loader",
 "cat": "pel",
 "brand": "champoil",
-"n": "Champoil Heavy Loader",
+"n": "Champoil Heavy 300F (Heavy Loader)",
 "group": "grease",
 "label": "Gemuk kalsium untuk sasis dan alat berat, NLGI 2 dan 3",
 "sizes": [],
