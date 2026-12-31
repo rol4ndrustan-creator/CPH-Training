@@ -12,6 +12,7 @@ import { SKENARIO as DASAR, KASUS, CARA } from '../content/skenario.js';
 import LAPANGAN from '../content/skenario-lapangan.js';
 import SIMULASI from '../content/simulasi.js';
 import { ISTILAH } from '../content/istilah.js';
+import { susun } from '../content/susunan.js';
 import BUKU from '../content/buku.js';
 import ADEGAN from '../content/adegan.js';
 import { MATERI as UNITMATERI, KATMATERI } from '../content/materi.js';
@@ -31,7 +32,7 @@ export const PRODUK = [...katalog, ...TAMBAHAN.map((x) => ({ cat: 'pel', brand: 
 for (const u of UNITMATERI) for (const [, a] of u.produk) for (const [id, untuk, kalimat] of a) Object.assign(PRODUK.find((p) => p.id === id), { materi: u, untuk, kalimat });
 export const produk = (id) => PRODUK.find((p) => p.id === id);
 export const skenario = (id) => SKENARIO.find((s) => s.id === id) || KASUS.find((s) => s.id === id);
-export const MODUL = DIVISI.flatMap((d) => d.modul.map((m) => ({ ...m, img: ADEGAN[m.id] ? 'a-' + m.id : m.img, d })));
+export const MODUL = DIVISI.flatMap((d) => d.modul.map((m) => ({ ...m, hari: susun(m), img: ADEGAN[m.id] ? 'a-' + m.id : m.img, d })));
 
 // ---- Kode ukuran ban
 const LI = { 82: 475, 84: 500, 85: 515, 86: 530, 87: 545, 88: 560, 89: 580, 90: 600, 91: 615, 92: 630, 93: 650, 94: 670, 95: 690, 96: 710, 97: 730, 98: 750, 99: 775, 100: 800, 102: 850, 103: 875, 104: 900, 106: 950, 108: 1000, 109: 1030, 110: 1060, 112: 1120, 113: 1150, 115: 1215, 116: 1250, 118: 1320, 119: 1360, 120: 1400, 121: 1450, 122: 1500, 123: 1550, 124: 1600, 125: 1650, 126: 1700, 128: 1800, 143: 2725, 144: 2800, 145: 2900, 146: 3000, 147: 3075, 148: 3150, 149: 3250, 150: 3350, 152: 3550, 154: 3750 };
@@ -69,7 +70,7 @@ for (const p of PRODUK) add({ h: 'produk/' + p.id, t: p.nama, k: { ban: 'Ban', p
 for (const u of UNIT) { add({ h: 'unit/' + u.id, t: u.n, k: 'Unit', s: u.m.join(', '), i: u.img, b: 4 }, u.n + ' ' + u.m.join(' '), u.g + ' ' + u.ctx + ' alat berat'); u.p.forEach((q, i) => add({ h: `unit/${u.id}/${i}`, t: `${q[1]}, ${u.n}`, k: 'Unit', s: q[2], i: u.img }, q[1] + ' ' + u.n, q[2] + ' ' + q[3])); }
 for (const s of SKENARIO) add({ h: 'skenario/' + s.id, t: s.t, k: 'Contoh percakapan', s: s.s, i: s.img, b: 1 }, s.t, s.s + ' ' + s.g + ' ' + s.d.flat().join(' ') + ' ' + s.a);
 for (const s of KASUS) add({ h: 'skenario/' + s.id, t: s.t, k: 'Studi kasus', s: s.w, i: s.f[0], b: 1 }, s.t, [s.w, ...s.x, s.h, s.s, s.j].join(' '));
-for (const m of MODUL) m.hari.forEach((d, i) => { const k = `Modul ${m.t}`, h = `${m.id}-${i + 1}`; if (d.b) d.b.forEach((b, j) => b[1] === 'QUIZ' || add({ h, j, t: b[0], k, s: d.t }, b[0] + ' ' + d.t, teks(b[1]))); else add({ h, t: d.t, k, s: d.s }, d.t, d.s + ' sop'); });
+for (const m of MODUL) m.hari.forEach((d, i) => { const k = `Modul ${m.t}`, h = d.id; if (d.b) d.b.forEach((b, j) => b[1] === 'QUIZ' || add({ h, j, t: b[0], k, s: d.t }, b[0] + ' ' + d.t, teks(b[1]))); else add({ h, t: d.t, k, s: d.s }, d.t, d.s + ' sop'); });
 for (const c of MOBIL) add({ h: 'mobil/' + c.id, t: c.n, k: 'Mobil', s: [...new Set(c.ban.flatMap((b) => b[1]))].join(', ') || 'Data ukuran ban belum tersedia', i: c.img, b: 5 }, c.n, `mobil ban oli aki ${c.j === 'ev' ? 'listrik ev' : ''} ${c.ban.flat(2).join(' ')} ${c.oli?.t || ''} ${c.aki?.t || ''} ${c.tip}`);
 for (const u of UNITMATERI) add({ h: 'materi/' + u.id, t: 'Materi ' + u.t, k: 'Materi Produk', s: u.s, i: u.img, b: 4 }, `materi produk ${u.t}`, teks([u.inti, ...u.pilih.map((x) => x[0]), ...u.b.flat()].join(' ')));
 for (const t of TIPEAKI) add({ h: 'aki/' + encodeURIComponent(t.k), t: 'Aki ' + t.k, k: 'Aki', s: t.u || `${t.ah} Ah`, i: t.baris[0] && 'p-' + t.p[0], b: 2 }, `aki ${t.k} ${t.j || ''}`, t.u);

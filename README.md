@@ -16,7 +16,8 @@ Halaman masuk hanya menahan pengunjung biasa: berkas isi dan repositori ini teta
 | `content/unit.js` | Unit pelanggan dan pelumas per titik |
 | `content/jalur.js` | Tiga jalur belajar beserta tahapnya, tujuan tiap modul, dan batas lulus tes. Modul baru: tambahkan ID-nya ke tahap yang sesuai |
 | `content/materi.js` | Materi Produk: 12 halaman per merek atau kelompok produk, lengkap dengan lima soal. Produk baru: tambahkan ID-nya ke kelompok yang sesuai |
-| `content/buku.js` | Buku Materi: lima halaman bergambar per modul. Gambar garisnya di `content/_gambar.js` |
+| `content/susunan.js` | Jumlah pelajaran tiap modul: bagian yang digabung, praktik interaktif, alamat lama, dan pemindahan progres lama |
+| `content/buku.js` | Halaman bergambar untuk Buku Materi. Buku satu modul tampil dalam satu halaman bersama isi pelajaran lengkapnya. Gambar garisnya di `content/_gambar.js` |
 | `content/adegan.js` | Ilustrasi untuk percakapan, modul, dan menu. Setelah diubah, jalankan `alat/adegan.mjs` (petunjuk ada di berkasnya) |
 | `content/skenario.js`, `skenario-lapangan.js` | Percakapan contoh, kasus lapangan, cara pakai. `C` adalah catatan pelatih. Tokohnya rekaan |
 | `content/simulasi.js` | Latihan percakapan: tiga pilihan per langkah dengan nilai 0, 1, atau 2 |
@@ -27,6 +28,7 @@ Halaman masuk hanya menahan pengunjung biasa: berkas isi dan repositori ini teta
 | `content/aki-katalog.js` | Tabel tipe aki dan daftar kendaraan, disalin dari katalog pabrikan |
 | `content/hafal.js` | Model 3D, tiga hal wajib hafal, dan bagian yang dilipat di HP untuk tiap pelajaran |
 | `content/jalur.js` | Urutan modul per jalur. Huruf modul (A) dan kode pelajaran (A1) dihitung dari urutan ini |
+| `assets/img/l-*.webp` | Logo merek. Daftarnya di `logo()` pada `app/ikon.js`; merek tanpa berkas tampil sebagai teks |
 | `content/istilah.js` | Bahasa lapangan: sebutan, istilah resmi, dan artinya. Ikut masuk pencarian |
 | `content/BAHASA.md` | Panduan bahasa untuk semua isi situs |
 | `app/versi.js` | Memeriksa versi baru di server, supaya browser tidak menampilkan salinan lama |

@@ -1,6 +1,6 @@
 // Materi Produk: daftar per kategori dan satu halaman untuk setiap merek atau kelompok produk.
 import { PRODUK, produk, DIVISI, UNITMATERI, KATMATERI } from './data.js';
-import { ik, baris, daftar } from './ikon.js';
+import { ik, logo } from './ikon.js';
 import PANGGUNG, { banSvg } from './panggung.js';
 
 export default ({ M, img, quiz, warna, selesai, sorot3 }) => {
@@ -12,16 +12,18 @@ export default ({ M, img, quiz, warna, selesai, sorot3 }) => {
     const p = produk(id), g = p.g, poin = p.cat === 'ban' ? p.feat : g.m.map(([a, b]) => `<b>${a}.</b> ${b}`);
     return `<details class="mtp" id="p-${id}"><summary><span class="mtg">${p.img ? img(p.img, '') : p.cat === 'ban' ? banSvg(p.nama.split(' ').pop().replace(/[()]/g, ''), 'b-' + id, p.brand) : ik(p.cat === 'aki' ? 'aki' : 'oli')}</span><span class="mtj"><b>${p.nama}</b><small>${u}</small></span>${ik('buka')}</summary><div class="mti">${p.cat === 'ban' && (p.pola || p.sizes.length) ? `<p class="mtk">${p.pola ? `Pola tapak ${p.pola}. ` : ''}${p.sizes.length ? `Ukuran: ${p.sizes.slice(0, 8).join(', ')}${p.sizes.length > 8 ? `, dan ${p.sizes.length - 8} ukuran lain` : ''}.` : ''}</p>` : ''}${poin.length ? `<ul>${poin.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}<p class="mts">${k || g.k}</p>${p.cat !== 'ban' && g.h ? `<p class="mth"><b>Batas penggunaan.</b> ${g.h}</p>` : ''}<a href="#produk/${id}">Lihat detail produk</a></div></details>`;
   };
+  const merek = (u) => [...new Set(u.produk.flatMap((g) => g[1].map(([id]) => produk(id).brand)))];
+  const ubin = (u) => `<a href="#materi/${u.id}"${sudah(u) ? ' class="ok"' : ''}><span class="lgb">${merek(u).map(logo).join('')}</span><b>${u.t}</b>${sudah(u) ? ik('cek') : ''}</a>`;
   const lis = (c) => UNITMATERI.filter((u) => u.c === c);
-  const daftarMateri = () => Object.entries(KATMATERI).map(([c, [t, s]]) => daftar(t, s, lis(c).map((u) => baris('materi/' + u.id, u.img, u.t, u.s, tanda(u))))).join('');
   return {
     // Versi ringkas untuk beranda.
-    ringkas: () => Object.entries(KATMATERI).map(([c, [t]]) => `<div style="${warna(div(c))}"><h4>${t}</h4><p>${lis(c).map((u) => `<a href="#materi/${u.id}"${sudah(u) ? ' class="ok"' : ''}>${u.r || u.t.replace(/^(Ban|Aki) /, '')}${sudah(u) ? ik('cek') : ''}</a>`).join('')}</p></div>`).join(''),
+    ringkas: () => `<div class="mtq">${UNITMATERI.map(ubin).join('')}</div>`,
+    pasang: (G) => G.hidup(M.querySelector('.pgg'), { produk, sorot3 }),
     jumlah: () => [UNITMATERI.filter(sudah).length, UNITMATERI.length],
     V: {
       materi(id) {
         const i = UNITMATERI.findIndex((u) => u.id === id), u = UNITMATERI[i];
-        if (!u) { M.innerHTML = `<div class="w pg"><p class="kt"><a href="#home">Daftar modul</a></p><h1>Materi Produk</h1><p class="ld">Pelajari ${PRODUK.length} produk CPH menurut merek dan kelompoknya. Setiap materi dapat dipelajari terpisah dan ditutup dengan lima soal.</p><div class="dfg tiga">${daftarMateri()}</div></div>`; return; }
+        if (!u) { M.innerHTML = `<div class="w pg"><p class="kt"><a href="#home">Daftar modul</a></p><h1>Materi Produk</h1><p class="ld">Pelajari ${PRODUK.length} produk CPH menurut merek dan kelompoknya. Setiap materi dapat dipelajari terpisah dan ditutup dengan lima soal.</p>${Object.entries(KATMATERI).map(([c, [t, s]]) => `<section class="mtk2" style="${warna(div(c))}"><h2>${t}</h2><p>${s}</p><ul>${lis(c).map((u) => `<li><a href="#materi/${u.id}"><span class="lgb">${merek(u).map(logo).join('')}</span><span><b>${u.t}</b><small>${u.s}</small></span>${tanda(u)}<img src="assets/img/${u.img}.webp" alt="" loading="lazy"></a></li>`).join('')}</ul></section>`).join('')}</div>`; return; }
         const n = u.produk.reduce((a, g) => a + g[1].length, 0), L = UNITMATERI[i + 1], S = UNITMATERI[i - 1], G = PANGGUNG[u.id];
         const bagian = {
           produk: `<section class="rak"><div class="rkh"><h2 class="bgn">${n} Produk</h2><p class="fine">Pilih kebutuhan pelanggan, atau tekan foto untuk melihat keunggulan dan contoh kalimat.</p></div><div class="pgp kbt" role="group" aria-label="Kebutuhan pelanggan">${u.pilih.map(([k], j) => `<button type="button" data-kb="${j}" aria-pressed="false">${k}</button>`).join('')}</div><p class="kbn" role="status"></p><div class="mtl rks">${u.produk.flatMap(([, a]) => a.map(kartu)).join('')}</div>${n > 6 ? `<button type="button" class="smua">Tampilkan ${n} produk</button>` : ''}</section>`,
@@ -29,7 +31,7 @@ export default ({ M, img, quiz, warna, selesai, sorot3 }) => {
           teknis: `<section class="tkn"><h2 class="bgn">Catatan Teknis</h2><div class="mtt">${u.b.map(([t, h]) => `<details class="b lipat"><summary><h2>${t}</h2>${ik('buka')}</summary>${h.replace(/<table/g, '<div class="tw"><table').replace(/<\/table>/g, '</table></div>')}</details>`).join('')}</div></section>`,
         };
         M.innerHTML = `<div class="w pg day mtr ${G.cls}" data-h="materi/${id}" style="${warna(div(u.c))}"><p class="kt"><a href="#materi">Materi Produk</a><span>${KATMATERI[u.c][0]}, ${n} produk</span></p>
-<header class="mta"><h1>${u.t}</h1><p class="i1">${u.inti}</p></header>
+<header class="mta"><div class="lgb">${merek(u).map(logo).join('')}</div><h1>${u.t}</h1><p class="i1">${u.inti}</p></header>
 <div class="pgg">${G.html()}</div>
 ${G.urut.split(' ').map((k) => bagian[k]).join('')}
 <section class="uji"><h2>${ik('uji')}Uji Pemahaman</h2>${quiz(u.q)}<div class="slsi" role="status"></div></section>

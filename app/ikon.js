@@ -35,3 +35,6 @@ const P = {
 export const baris = (h, g, t, s = '', x = '') => `<li><a href="#${h}">${P[g] ? `<i class="lsi">${ik(g)}</i>` : `<span class="lsg"><img src="assets/img/${g}.webp" alt="" loading="lazy"></span>`}<span class="lst"><b>${t}</b>${s ? `<small>${s}</small>` : ''}</span>${x}${ik('masuk')}</a></li>`;
 export const daftar = (judul, ket, isi) => `<section class="dft"><header><h2>${judul}</h2>${ket ? `<p>${ket}</p>` : ''}</header><ul class="ls">${isi.join('')}</ul></section>`;
 export const ik = (n) => `<svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n] || ""}</svg>`;
+// Logo merek. Merek tanpa berkas logo ditulis sebagai teks.
+const LOGO = ['Westlake', 'Maxam', 'Hankook', 'Laufenn', 'Dunlop', 'MRF', 'Mobil', 'Champoil', 'GS Astra', 'Incoe'];
+export const logo = (n) => LOGO.includes(n) ? `<img class="lgm l-${n.toLowerCase().replace(' ', '-')}" src="assets/img/l-${n.toLowerCase().replace(' ', '-')}.webp" alt="${n}">` : `<b class="lgm">${n}</b>`;

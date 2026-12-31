@@ -1,11 +1,11 @@
+import { idBaru, pindahProgres } from '../content/susunan.js';
 import './versi.js';
 import tambahan from './halaman.js';
 import { DIVISI, GRUP, GRUPBAN, GRUPAKI, MOBIL, KABAR, TABEL, bacaAki, cariUnit, UNIT, SKENARIO, KASUS, CARA, kredit, PRODUK, MODUL, produk, skenario, ukuran, cocokUkuran, cari, ISTILAH } from './data.js';
-import HAFAL from '../content/hafal.js';
 import { kode } from '../content/jalur.js';
-import { ik } from './ikon.js';
+import { ik, logo } from './ikon.js';
 import halamanSoal from './soal.js';
-import belajar from './belajar.js';
+import belajar, { HAFAL } from './belajar.js';
 import materi from './materi.js';
 import { pasangAlat, tekanAlat, ketikAlat } from './alat.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], M = $('#m');
@@ -16,6 +16,7 @@ const baca = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; 
 const rp = (x) => 'Rp' + Math.round(x).toLocaleString('id-ID');
 const li = (a) => `<ul>${a.map((x) => `<li>${x}</li>`).join('')}</ul>`;
 const warna = (d) => `--c:${d.c};--on:${d.on};--t:${d.t};--d:${d.d || d.c}`;
+pindahProgres(baca, simpan);
 let selesai = baca('cphDone', {}), daftar = baca('cphDaftar', []).filter((x) => produk(x[0]));
 
 // ---------- 3D: dimuat saat pertama kali terlihat
@@ -36,6 +37,7 @@ async function tampil3(e, sel) {
 }
 
 // ---------- Potongan tampilan
+const lgk = (p) => `<span class="lgb">${logo(p.brand)}</span>`;
 const kartuP = (p, gr, per, u) => `<article class="kp"><a class="kf" href="#produk/${p.id}">${img(p.img, p.nama)}</a><div><p class="kt">${per ? `<b class="per">${per}</b>` : ''}${gr ? `<code>${gr}</code>` : `<span>${p.kelas}</span>`}</p><h3><a href="#produk/${p.id}">${p.nama}</a></h3><p>${p.cat === 'ban' ? `${p.label}.${p.pola ? ` Kembang ${p.pola.toLowerCase()}.` : ''}${p.feat[0] ? ` ${p.feat[0]}.` : ''}` : p.g?.i || p.label}</p>${u ? `<ul class="ma">${p.g.m.slice(0, 3).map((x) => `<li><b>${x[0]}.</b> ${x[1]}</li>`).join('')}</ul><p class="q1">${p.g.k}</p><p class="ak"><a href="#produk/${p.id}">Detail dan cara jual</a><button type="button" data-add="${esc(JSON.stringify([p.id, gr || '', u]))}">${ada(p.id, u) ? 'Sudah di daftar' : 'Tambah ke daftar'}</button></p>` : ''}</div></article>`;
 const ada = (id, u) => daftar.some((x) => x[0] === id && x[2] === u);
 const mini = (p, sz) => `<a class="mini" href="#produk/${p.id}">${img(p.img, p.nama)}<span><b>${p.nama}</b><small>${p.cat === 'ban' ? (typeof sz === 'string' && sz) || p.sizes[0] || p.kelas : p.label}</small></span></a>`;
@@ -70,7 +72,7 @@ const V = {
     const mb = ban ? MOBIL.filter((c) => c.ban.some((b) => b[1].some((s) => cocokUkuran(s).includes(p)))) : [];
     const lain = ban ? PRODUK.filter((x) => x.cat === 'ban' && x.group === p.group && x !== p).slice(0, 4) : (g.p || []).map(produk);
     M.innerHTML = `<div class="w pg pd"><div class="pf"><div class="pb">${img(p.img, p.nama)}</div>${p.sizes.length && p.cat !== 'aki' ? `<h2>${ban ? 'Ukuran' : 'Kemasan dan Tipe'}</h2><p class="sz">${p.sizes.map((s) => `<code>${s}</code>`).join('')}</p>` : ''}${ban ? '' : `<h2>Data Produk</h2><dl class="sp">${Object.entries(p.spec).filter(([k, v]) => k !== 'type' && v).map(([k, v]) => `<dt>${{ viscosity: 'Kekentalan', standard: 'Standar', grade: 'Grade', thickener: 'Pengental', approvals: 'Approval pabrikan', greaseType: 'Bahan dasar', nlgi: 'NLGI', baseVisc: 'Kekentalan oli dasar', temp: 'Suhu kerja' }[k] || k}</dt><dd>${v}</dd>`).join('') || '<dd>Lihat lembar data produk dari pabrikan.</dd>'}</dl>`}${mb.length ? `<h2>Ukuran Standar untuk Mobil</h2><p class="di">${mb.map((c) => `<a href="#mobil/${c.id}">${c.n}</a>`).join(', ')}</p>` : ''}${di.length ? `<h2>Digunakan pada</h2><p class="di">${[...new Set(di.map((x) => x[0]))].map((u) => `<span><b>${u.n}:</b> ${di.filter((x) => x[0] === u).map(([, i, t]) => `<a href="#unit/${u.id}/${i}">${t.split(': ')[1]}</a>`).join(', ')}</span>`).join('')}</p>` : ''}</div>
-<div class="pt2"><p class="kt"><a href="#produk">Produk</a><span>${p.kelas}${p.pola ? `, pola tapak ${p.pola}` : ''}</span></p><h1>${p.nama}</h1><p class="ld">${ban ? `${p.untuk} ` : ''}${g.i}</p>${p.materi ? `<p class="mtu"><a href="#materi/${p.materi.id}">${ik('modul')}Pelajari materi ${p.materi.t}</a></p>` : ''}
+<div class="pt2"><p class="kt"><a href="#produk">Produk</a><span>${p.kelas}${p.pola ? `, pola tapak ${p.pola}` : ''}</span></p>${lgk(p)}<h1>${p.nama}</h1><p class="ld">${ban ? `${p.untuk} ` : ''}${g.i}</p>${p.materi ? `<p class="mtu"><a href="#materi/${p.materi.id}">${ik('modul')}Pelajari materi ${p.materi.t}</a></p>` : ''}
 <div class="g2"><section><h2>Manfaat bagi Pelanggan</h2><table class="mf2"><tbody>${g.m.map((x) => `<tr><th scope="row">${x[0]}</th><td>${x[1]}</td></tr>`).join('')}</tbody></table>${ban && p.feat.length ? `<h2>Keunggulan Pola Tapak</h2>${li(p.feat)}` : ''}</section><section><h2>Alasan Produk Ini Sesuai</h2><p>${g.c}</p>${p.apps.length ? li(p.apps.slice(0, 4)) : ''}</section>
 <section class="say"><h2>Cara Menawarkan</h2><p>${p.kalimat || g.k}</p></section><section><h2>Pertanyaan Sebelum Menawarkan</h2>${li(g.t)}</section><section><h2>Menjawab Keberatan</h2><dl><dt>${g.o[0]}</dt><dd>${g.o[1]}</dd></dl></section>${g.h ? `<section class="awas"><h2>Batas Penggunaan</h2><p>${g.h}</p></section>` : ''}</div>
 ${p.cat === 'aki' ? `<h2>Tipe, Ah, dan CCA</h2><div class="tbl2">${TABEL[p.id].map(([n, a]) => `<details class="lp"${a.length < 9 ? ' open' : ''}><summary>${n ? n + ', ' : ''}${a.length} tipe</summary><table class="at"><thead><tr><th>Tipe</th><th>Ah</th><th>CCA</th></tr></thead><tbody>${a.map(([b, o, ah, cca]) => `<tr><th scope="row"><a href="#aki/${encodeURIComponent(b)}">${o || b}</a>${o ? `<small>${b}</small>` : ''}</th><td>${ah}</td><td>${cca ? String(cca).replace(/^(\d)(\d{3})$/, '$1.$2') : '-'}</td></tr>`).join('')}</tbody></table></details>`).join('')}</div><p class="fine">Data dari katalog pabrikan, bukan daftar stok. Pastikan ketersediaannya ke tim CPH.</p>` : ''}
@@ -89,7 +91,7 @@ ${sk.length || ks.length ? `<h2>Contoh Percakapan Terkait</h2><div class="pl">${
     hitung();
   },
   istilah() { M.innerHTML = `<div class="w pg"><h1>Kamus Istilah Lapangan</h1><p class="ld">Istilah yang umum dipakai sopir, mekanik, dan toko ban. Gunakan istilah resmi dalam surat penawaran. Penyebutan dapat berbeda di setiap daerah.</p><div class="ist">${ISTILAH.map(([g, c, a]) => `<section style="--c:${c}"><h2>${g}</h2><dl>${a.map(([l, r, k]) => `<div><dt>${l}<small>${r}</small></dt><dd>${k}</dd></div>`).join('')}</dl></section>`).join('')}</div></div>`; },
-  kredit() { M.innerHTML = `<div class="w pg"><h1>Kredit Gambar</h1><p class="ld">Ilustrasi tokoh dan benda memakai <a href="https://github.com/microsoft/fluentui-emoji" rel="noopener">Fluent Emoji</a> dari Microsoft (lisensi MIT) dan gambar buatan sendiri. Foto lapangan, gudang, dan produk berasal dari CPH, pabrikan, dan materi pelatihan prinsipal (antara lain Westlake, Maxam, Dunlop, dan Champoil). Hak cipta tetap pada pemiliknya. Foto kendaraan dan lokasi berikut dari Wikimedia Commons, diperkecil dan sebagian dipotong latarnya. Varian di foto bisa berbeda dengan varian yang dipilih.</p><ul class="kr">${kredit.map((c) => `<li><a href="${esc(c.u)}" rel="noopener">${esc(c.t)}</a><span>${esc(c.a)}, ${esc(c.l)}</span></li>`).join('')}</ul></div>`; },
+  kredit() { M.innerHTML = `<div class="w pg"><h1>Kredit Gambar</h1><p class="ld">Ilustrasi tokoh dan benda memakai <a href="https://github.com/microsoft/fluentui-emoji" rel="noopener">Fluent Emoji</a> dari Microsoft (lisensi MIT) dan gambar buatan sendiri. Foto lapangan, gudang, dan produk berasal dari CPH, pabrikan, dan materi pelatihan prinsipal (antara lain Westlake, Maxam, Dunlop, dan Champoil). Hak cipta tetap pada pemiliknya. Logo merek adalah merek dagang pemiliknya masing-masing dan dipakai untuk mengenali produk. Foto kendaraan dan lokasi berikut dari Wikimedia Commons, diperkecil dan sebagian dipotong latarnya. Varian di foto bisa berbeda dengan varian yang dipilih.</p><ul class="kr">${kredit.map((c) => `<li><a href="${esc(c.u)}" rel="noopener">${esc(c.t)}</a><span>${esc(c.a)}, ${esc(c.l)}</span></li>`).join('')}</ul></div>`; },
 };
 const X = tambahan({ M, $, esc, img, mini, kartuP, baca, simpan, gambarDaftar: (...a) => gambarDaftar(...a) });
 for (const k of ['kabar', 'pasar', 'ev', 'mobil', 'aki']) V[k] = X.V[k];
@@ -102,15 +104,15 @@ const KP = { cat: 'pel', g: '' };
 function katalog(c, g) {
   if (c) { KP.cat = c; KP.g = g || ''; }
   const NG = { ban: GRUPBAN, pel: GRUP, aki: GRUPAKI }[KP.cat], all = PRODUK.filter((p) => p.cat === KP.cat), gs = Object.keys(NG).filter((x) => all.some((p) => p.group === x));
-  M.className = c ? 'diam' : M.className; M.innerHTML = `<div class="w pg"><h1>Produk</h1><div class="sar"><div class="seg" role="group" aria-label="Divisi">${[['pel', 'Pelumas'], ['ban', 'Ban'], ['aki', 'Aki']].map(([k, t]) => `<button type="button" data-kc="${k}" aria-pressed="${KP.cat === k}">${t}</button>`).join('')}</div><select class="pls" id="kg" aria-label="Kelompok"><option value="">Semua (${all.length})</option>${gs.map((x) => `<option value="${x}"${KP.g === x ? ' selected' : ''}>${NG[x]}</option>`).join('')}</select></div><div class="gr">${all.filter((p) => !KP.g || p.group === KP.g).map((p) => `<a href="#produk/${p.id}"><span>${img(p.img, p.nama)}</span><b>${p.nama}</b><small>${p.label}</small></a>`).join('')}</div></div>`;
+  M.className = c ? 'diam' : M.className; M.innerHTML = `<div class="w pg"><h1>Produk</h1><div class="sar"><div class="seg" role="group" aria-label="Divisi">${[['pel', 'Pelumas'], ['ban', 'Ban'], ['aki', 'Aki']].map(([k, t]) => `<button type="button" data-kc="${k}" aria-pressed="${KP.cat === k}">${t}</button>`).join('')}</div><select class="pls" id="kg" aria-label="Kelompok"><option value="">Semua (${all.length})</option>${gs.map((x) => `<option value="${x}"${KP.g === x ? ' selected' : ''}>${NG[x]}</option>`).join('')}</select></div><div class="gr">${all.filter((p) => !KP.g || p.group === KP.g).map((p) => `<a href="#produk/${p.id}"><span>${img(p.img, p.nama)}</span><b>${p.nama}</b><small>${p.label}</small>${lgk(p)}</a>`).join('')}</div></div>`;
 }
 const quiz = (qs) => `<div class="qs">${qs.map((q) => `<div class="q" data-a="${q[2]}"><b>${q[0]}</b><div>${q[1].map((o, j) => `<button type="button" data-o="${j}">${o}</button>`).join('')}</div><output data-w="${esc(q[3])}"></output></div>`).join('')}</div>`;
 const JENIS = [[/^Kesalahan/, 'salah', 'j'], [/^Tanya D/, 'tanya', 'j'], [/^(Pertanyaan P|Pertanyaan B|Menjawab)/, 'tanya', 'j'], [/^Latihan/, 'latih', 'j'], [/^Kasus/, 'kasus', 'j'], [/^Produk untuk/, 'produkjual', 'j'], [/^(Catat|SPIN untuk)/, 'latih', 'j']];
 const jenis = (b) => b[2] === 'say' ? ['say', 'j'] : JENIS.find((x) => x[0].test(b[0]))?.slice(1) || ['', 'm'];
 const LK = [['m', 'Materi'], ['j', 'Penjualan'], ['u', 'Soal']];
 function modul(m, i) {
-  const h = m.hari[i], bk = h.b, id = `${m.id}-${i + 1}`, H = HAFAL[id];
-  const kepala = `<div class="mb" style="${warna(m.d)}"><div class="w"><h1><a href="#modul/${m.id}">Tentang modul ini</a>${kode(m.id) ? `<i class="no">${kode(m.id)}</i>` : ''}${m.t}</h1><nav aria-label="Pelajaran">${m.hari.map((d, j) => `<a href="#${m.id}-${j + 1}"${j === i ? ' aria-current="page"' : ''}${selesai[`${m.id}-${j + 1}`] ? ' class="ok"' : ''}><i>${kode(m.id, j + 1)}</i>${d.t}</a>`).join('')}</nav></div></div>`;
+  const h = m.hari[i], bk = h.b, id = h.id, H = HAFAL[id];
+  const kepala = `<div class="mb" style="${warna(m.d)}"><div class="w"><h1><a href="#modul/${m.id}">Tentang modul ini</a>${kode(m.id) ? `<i class="no">${kode(m.id)}</i>` : ''}${m.t}</h1><nav aria-label="Pelajaran">${m.hari.map((d, j) => `<a href="#${d.id}"${j === i ? ' aria-current="page"' : ''}${selesai[d.id] ? ' class="ok"' : ''}><i>${kode(m.id, j + 1)}</i>${d.t}</a>`).join('')}</nav></div></div>`;
   if (!bk) M.innerHTML = `${kepala}<div class="w pg sop"><div>${img(m.img)}</div><div><h2>${h.t}</h2><p>${h.s}</p><p><b>Isi SOP belum tersedia.</b> Prosedur order, penagihan, dan stok bersifat internal, sehingga baru akan dimuat setelah situs ini memakai akun login untuk setiap karyawan.</p><a class="nx" href="#soft1-4">Pelajari materi komunikasi dan penanganan keluhan</a></div></div>`;
   else {
     simpan('cphAkhir', id);
@@ -120,15 +122,19 @@ function modul(m, i) {
     const semua = bk.map((b, j) => {
       if (j === ki || j === ri || j === qi) return '';
       const [ikon, g] = jenis(b), t = b[1].replace(pola3, ''); if (!t.trim()) return '';
+      if (/^Kasus/.test(b[0])) { const k = /^<p><b>Jawaban/.test(t) ? 0 : t.indexOf('</p>') + 4; return `<section class="b g-k" id="b${j}"><h2>${b[0].replace(/^Kasus \d+: /, '')}</h2>${t.slice(0, k)}${t.slice(k).trim() ? `<details class="bhs"><summary>Coba jawab dulu, lalu lihat pembahasan</summary>${t.slice(k)}</details>` : ''}</section>`; }
       const kls = `b g-${g}${/data-alat=/.test(b[1]) ? ' alt' : ''} ${b[2] || ''}${ikon === 'salah' ? ' salah' : ''}`;
-      return H.x.includes(b[0]) ? `<details class="${kls} lipat" id="b${j}"${innerWidth > 760 ? ' open' : ''}><summary><h2>${b[0]}</h2>${ik('buka')}</summary>${t}</details>` : `<section class="${kls}" id="b${j}"><h2>${ikon ? ik(ikon) : ''}${b[0]}</h2>${t}</section>`;
-    }).filter(Boolean), kartu = (g) => semua.filter((x) => x.includes(` class="b g-${g}`) || x.includes(`="b g-${g}`)).join('');
-    const akhir = i === m.hari.length - 1, lanjut = akhir ? ['tes/' + m.id, 'Ikuti tes akhir modul'] : [`${m.id}-${i + 2}`, `${kode(m.id, i + 2)}. ${m.hari[i + 1].t}`];
+      return H.x.includes(b[0]) ? `<details class="${kls} lipat" id="b${j}"><summary><h2>${b[0]}</h2>${ik('buka')}</summary>${t}</details>` : `<section class="${kls}" id="b${j}"><h2>${ikon ? ik(ikon) : ''}${b[0]}</h2>${t}</section>`;
+    }).filter(Boolean), kartu = (g) => semua.filter((x) => x.startsWith(`<section class="b g-${g}`)).join('');
+    const m1 = semua.filter((x) => /class="b g-m/.test(x)), alat = m1.filter((x) => / alt /.test(x)), lipat = semua.filter((x) => /^<details/.test(x)), inti = m1.filter((x) => !alat.includes(x) && !lipat.includes(x)).map((x, n) => (n > 1 && innerWidth <= 760 && !/<h2>Pertolongan/.test(x) ? x.replace(/^<section class="([^"]*)"([^>]*)>(<h2>.*?<\/h2>)([^]*)<\/section>$/, (_, c, i, j, r) => `<details class="${c} lipat"${i}><summary>${j}${ik('buka')}</summary>${r}</details>`) : x)), ks = semua.filter((x) => /class="b g-k/.test(x)), banyak = ks.length > 2;
+    // Pelajaran berisi banyak kasus dibuka dengan kasusnya; pelajaran dengan alat hitung dibuka dengan alatnya.
+    const kasus = ks.length ? `<section class="kss n${Math.min(ks.length, 3)}"><h2 class="bgn">Kasus Pelanggan</h2><div>${ks.join('')}</div></section>` : '';
+    const akhir = i === m.hari.length - 1, lanjut = akhir ? ['tes/' + m.id, 'Ikuti tes akhir modul'] : [m.hari[i + 1].id, `${kode(m.id, i + 2)}. ${m.hari[i + 1].t}`];
     M.innerHTML = `${kepala}<div class="ph"><div class="w" role="group" aria-label="Pilih bagian pelajaran">${LK.map(([k, t]) => `<button type="button" data-t="${k}">${t}</button>`).join('')}</div></div>
-<div class="w day" data-h="${id}" style="${warna(m.d)}"><section class="inti" id="b${ki}"><div class="it1"><h2>Pelajaran ${kode(m.id, i + 1)}. ${h.t}</h2><p class="i1">${i1}</p>${i2 ? `<p class="i2">${i2}</p>` : ''}<ul class="hafal" aria-label="Poin penting">${H.w.map(([a, b]) => `<li><b>${a}</b> ${b}</li>`).join('')}</ul></div><div class="v3" data-scene="${H.s}"${H.sel ? ` data-sel="${H.sel}"` : ''}>${img(H.i, h.t)}</div></section>
-<div class="kol" data-b="m" style="--n:${Math.min(3, kartu('m').split('id="b').length - 1)}">${kartu('m')}</div>
+<div class="w day" data-h="${id}" style="${warna(m.d)}"><section class="inti" id="b${ki}" data-b="m"><div class="it1"><h2>Pelajaran ${kode(m.id, i + 1)}. ${h.t}</h2><p class="i1">${i1}</p>${i2 ? `<p class="i2">${i2}</p>` : ''}<ul class="hafal" aria-label="Poin penting">${H.w.map(([a, b]) => `<li><b>${a}</b> ${b}</li>`).join('')}</ul></div><div class="v3" data-scene="${H.s}"${H.sel ? ` data-sel="${H.sel}"` : ''}>${img(H.i, h.t)}</div></section>
+${banyak ? kasus : ''}${alat.length ? `<div class="alt2 n${alat.length}">${alat.join('')}</div>` : ''}${inti.length ? `<div class="kol" style="--n:${Math.min(3, inti.length)}">${inti.join('')}</div>` : ''}${banyak ? '' : kasus}${lipat.length ? `<section class="tmb"><h2>Materi Tambahan</h2><div>${lipat.join('')}</div></section>` : ''}
 <section class="jls" data-b="j"><h2 class="bgn">Penerapan dalam Penjualan</h2><div class="kol">${kartu('j')}</div></section>
-<section class="uji" data-b="u" id="b${qi}"><h2>${ik('uji')}${bk[qi][0]}</h2>${quiz(bk[qi][3])}<div class="slsi" role="status"></div></section><div class="lgk">${i ? `<a href="#${m.id}-${i}">Kembali ke ${kode(m.id, i)}</a>` : `<a href="#modul/${m.id}">Kembali ke modul</a>`}<a class="nx" href="#${lanjut[0]}">${lanjut[1]}${ik('lanjut')}</a></div></div>`;
+<section class="uji" data-b="u" id="b${qi}"><h2>${ik('uji')}${bk[qi][0]}</h2>${quiz(bk[qi][3])}<div class="slsi" role="status"></div></section><div class="lgk">${i ? `<a href="#${m.hari[i - 1].id}">Kembali ke ${kode(m.id, i)}</a>` : `<a href="#modul/${m.id}">Kembali ke modul</a>`}<a class="nx" href="#${lanjut[0]}">${lanjut[1]}${ik('lanjut')}</a></div></div>`;
   }
   const c = $('.mb [aria-current]'); c.parentNode.scrollLeft += c.getBoundingClientRect().left - c.parentNode.getBoundingClientRect().left - 40;
 }
@@ -139,6 +145,11 @@ function hitungUk() {
   const semua = cocokUkuran(r.kunci), prs = (p) => Math.max(0, ...p.sizes.filter((s) => s.replace(/\s/g, '').toUpperCase().startsWith(r.kunci)).map((s) => +(s.match(/(\d{1,2})PR/) || [])[1] || 0));
   const kurang = r.pr ? semua.filter((p) => prs(p) && prs(p) < r.pr) : [], ok = semua.filter((p) => !kurang.includes(p)), balik = r.balik ? cocokUkuran(r.balik) : [], mb = MOBIL.filter((c) => c.ban.some((b) => b[1].includes(r.kunci)));
   o.innerHTML = `<div class="uz">${r.bagian.map(([a, b, c]) => `<div><b>${a}</b><span>${b}</span><small>${c}</small></div>`).join('')}</div><h2>Ban CPH yang Sesuai${ok.length ? ` (${ok.length})` : ''}</h2>${ok.length ? `<div class="kl">${ok.map((p) => kartuP(p, p.sizes.find((s) => s.replace(/\s/g, '').toUpperCase().startsWith(r.kunci)))).join('')}</div>` : '<p>Ukuran ini belum tersedia di katalog. Tanyakan ketersediaan stok kepada tim ban.</p>'}${mb.length ? `<p><b>Ukuran standar untuk:</b> ${mb.map((c) => `<a href="#mobil/${c.id}">${c.n}</a>`).join(', ')}. Data ini belum diperiksa langsung pada unit.</p>` : ''}${kurang.length ? `<p class="awas">Tidak disarankan: ${kurang.map((p) => p.nama).join(', ')} karena PR-nya lebih rendah dari ${r.pr}PR.</p>` : ''}${balik.length ? `<h2>${r.bias ? 'Alternatif Ban Radial' : 'Alternatif Ban Bias'}: ${r.balik}</h2><p>${r.bias ? 'Sesuai untuk rute aspal dan jarak jauh. Ganti semua ban pada satu sumbu sekaligus, lalu periksa velg dan ban dalamnya.' : 'Sesuai untuk medan berbatu dan jarak pendek. Jangan mencampur ban bias dan radial pada satu sumbu.'}</p><div class="pl">${balik.map((p) => mini(p, p.sizes.find((s) => s.replace(/\s/g, '').toUpperCase().startsWith(r.balik)))).join('')}</div>` : ''}<section class="say"><h3>Contoh Kalimat untuk Pelanggan</h3><p>${r.bias ? '“Tanda hubung pada kode ini berarti ban bias, Pak. Rutenya lebih banyak jalan aspal atau jalan berbatu? Untuk jalan aspal, tersedia pilihan ban radial.”' : r.setengah ? '“Ukuran velg dengan akhiran .5 berarti ban tubeless, Pak, jadi tidak memakai ban dalam. Apakah kondisi velgnya masih baik semua?”' : '“Huruf R pada kode ini berarti ban radial, Pak. Tekanan anginnya perlu diperiksa secara rutin. Kapan terakhir kali diukur?”'}</p></section>`;
+}
+function cariBuku(v) {
+  const q = v.trim().toLowerCase(); let n = 0;
+  $$('.bab', M).forEach((x) => { let ada = 0; $$('.kol>.b', x).forEach((b) => { const ok = !q || b.textContent.toLowerCase().includes(q); b.hidden = !ok; ada += ok; }); x.hidden = !ada; if (q) x.open = true; n += ada; });
+  $('.bkr').hidden = !!q; $('#bkn').textContent = q ? (n ? `${n} bagian memuat “${v.trim()}”` : 'Tidak ditemukan. Coba kata yang lebih singkat.') : '';
 }
 const angka = (id) => +($('#' + id).value.replace(/[^\d]/g, '') || 0);
 function hitung() {
@@ -168,10 +179,10 @@ function go() {
   const h = decodeURIComponent(location.hash.slice(1)) || 'home', [a, ...r] = h.split('/'), hm = a.match(/^([a-z]+\d+)-(\d+)$/), m = hm && MODUL.find((x) => x.id === hm[1]), samaUnit = dulu && /^(unit|mobil)$/.test(a) && r[1] !== undefined && dulu.startsWith(`${a}/${r[0]}`), gs = $('.sl')?.scrollTop;
   const HU = (x) => x?.match(/^([a-z]+\d+)-(\d+)$/), lama = HU(dulu); M.className = samaUnit ? 'diam' : m && lama?.[1] === hm[1] ? (+hm[2] < +lama[2] ? 'mundur' : 'maju') : '';
   const y = scrollY; $('#res').innerHTML = ''; $('#q').value = '';
-  if (m) modul(m, Math.min(Math.max(+hm[2] - 1, 0), m.hari.length - 1)); else (Object.hasOwn(V, a) ? V[a] : V.home)(...(/^(ban|aki)$/.test(a) ? [r.join('/')] : r)); if (gs && $('.sl')) $('.sl').scrollTop = gs;
-  isi(M); pasangAlat(M); pasangGerak(); $('.sub [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' }); const bagian = m || /^(home|modul|materi|buku|tes|soal)$/.test(a) || !Object.hasOwn(V, a) ? 'home' : /^(latihan|skenario|simulasi)$/.test(a) ? 'latihan' : /^(kabar|pasar|ev)$/.test(a) ? 'kabar' : a === 'progres' ? a : 'cari'; $$('.nv a').forEach((x) => { if (x.getAttribute('href') === '#' + bagian) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
+  if (m) modul(m, Math.max(m.hari.findIndex((x) => x.id === idBaru(a)), 0)); else (Object.hasOwn(V, a) ? V[a] : V.home)(...(/^(ban|aki)$/.test(a) ? [r.join('/')] : r)); if (gs && $('.sl')) $('.sl').scrollTop = gs;
+  isi(M); pasangAlat(M); pasangGerak(); $('.sub [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' }); const bagian = m || /^(home|modul|praktik|materi|buku|tes|soal)$/.test(a) || !Object.hasOwn(V, a) ? 'home' : /^(latihan|skenario|simulasi)$/.test(a) ? 'latihan' : /^(kabar|pasar|ev)$/.test(a) ? 'kabar' : a === 'progres' ? a : 'cari'; $$('.nv a').forEach((x) => { if (x.getAttribute('href') === '#' + bagian) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
   document.title = `${($('h1', M)?.lastChild?.textContent || 'Beranda').trim()} | Pusat Pelatihan Sales CPH`;
-  scrollTo(0, samaUnit ? y : 0); pasang3(); dulu = h;
+  scrollTo(0, samaUnit ? y : 0); if (a === 'buku' && r[1]) { const e = document.getElementById(/^\d+$/.test(r[1]) ? `hal-${r[1]}` : r[1]); if (e) { const d = e.closest('.bab'); if (d) d.open = true; e.scrollIntoView({ block: 'start' }); if (/^(hal|.*-b)/.test(e.id)) { $$('.buk .hit').forEach((x) => x.classList.remove('hit')); e.classList.add('hit'); } } } pasang3(); dulu = h;
   if (lompat != null) { const e = $('#b' + lompat); if (e) { if (e.tagName === 'DETAILS') e.open = true; e.classList.add('hit'); e.scrollIntoView({ block: 'center' }); } lompat = null; }
 }
 let RS = [];
@@ -185,7 +196,7 @@ $('#q').addEventListener('input', (e) => tampilCari(e.target.value));
 $('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#res a')?.click(); if (e.key === 'Escape') { $('#res').innerHTML = ''; e.target.blur(); } if (e.key === 'ArrowDown') { e.preventDefault(); $('#res a')?.focus(); } });
 $('#res').addEventListener('keydown', (e) => { const a = document.activeElement; if (e.key === 'ArrowDown') { e.preventDefault(); a.nextElementSibling?.focus(); } if (e.key === 'ArrowUp') { e.preventDefault(); (a.previousElementSibling || $('#q')).focus(); } if (e.key === 'Escape') { $('#res').innerHTML = ''; $('#q').focus(); } });
 document.addEventListener('submit', (e) => { e.preventDefault(); if (e.target.id === 'hc') mulaiCari($('#hq').value); });
-M.addEventListener('input', (e) => { if (e.target.dataset.ali) ketikAlat(e.target); if (e.target.id === 'uk') hitungUk(); if (e.target.id === 'ka') X.V.bacaAki(); if (e.target.closest('.ht2')) hitung(); });
+M.addEventListener('input', (e) => { if (e.target.dataset.ali) ketikAlat(e.target); if (e.target.id === 'uk') hitungUk(); if (e.target.id === 'bkq') cariBuku(e.target.value); if (e.target.id === 'ka') X.V.bacaAki(); if (e.target.closest('.ht2')) hitung(); });
 M.addEventListener('focusout', (e) => { if (e.target.closest('.ht2') && e.target.id) e.target.value = angka(e.target.id).toLocaleString('id-ID'); });
 document.addEventListener('click', async (e) => {
   const t = e.target, f = (s) => t.closest(s); let b;
@@ -209,7 +220,7 @@ document.addEventListener('click', async (e) => {
   else if ((b = f('[data-sq]'))) S5.jawab(b);
   else if (f('[data-sn]')) S5.lanjut();
   else if (f('[data-sl]')) S5.latihan();
-  else if ((b = f('[data-o]'))) { const q = b.closest('.q'), a = q.dataset.a, o = $('output', q), ok = b.dataset.o === a; $$('button', q).forEach((x) => { x.disabled = true; if (x.dataset.o === a) x.className = 'y'; }); if (!ok) b.className = 'n'; o.textContent = (ok ? 'Benar. ' : 'Kurang tepat. ') + o.dataset.w; S5.dariMateri($('.day').dataset.h, $('b', q).textContent, ok); if ($$('.q output').every((x) => x.textContent)) { selesai[location.hash.slice(1)] = 1; simpan('cphDone', selesai); $('.mb [aria-current]')?.classList.add('ok'); const benar = $$('.q').filter((x) => !$('.n', x)).length; $('.slsi').innerHTML = `${ik('uji')}<span><b>Pelajaran selesai.</b> Anda menjawab ${benar} dari ${$$('.q').length} soal dengan benar. ${benar === $$('.q').length ? 'Silakan lanjut ke pelajaran berikutnya.' : 'Soal yang salah akan muncul kembali mulai besok di <a href="#soal">Latihan Soal Harian</a>.'}</span>`; $('.slsi').classList.add('on'); } }
+  else if ((b = f('[data-o]'))) { const q = b.closest('.q'), a = q.dataset.a, o = $('output', q), ok = b.dataset.o === a; $$('button', q).forEach((x) => { x.disabled = true; if (x.dataset.o === a) x.className = 'y'; }); if (!ok) b.className = 'n'; o.textContent = (ok ? 'Benar. ' : 'Kurang tepat. ') + o.dataset.w; S5.dariMateri($('.day').dataset.h, $('b', q).textContent, ok); if ($$('.q output').every((x) => x.textContent)) { selesai[$('.day').dataset.h] = 1; simpan('cphDone', selesai); $('.mb [aria-current]')?.classList.add('ok'); const benar = $$('.q').filter((x) => !$('.n', x)).length; $('.slsi').innerHTML = `${ik('uji')}<span><b>Pelajaran selesai.</b> Anda menjawab ${benar} dari ${$$('.q').length} soal dengan benar. ${benar === $$('.q').length ? 'Silakan lanjut ke pelajaran berikutnya.' : 'Soal yang salah akan muncul kembali mulai besok di <a href="#soal">Latihan Soal Harian</a>.'}</span>`; $('.slsi').classList.add('on'); } }
 });
 $$('.nv a').forEach((a) => a.insertAdjacentHTML('afterbegin', ik({ home: 'modul', latihan: 'skenario', cari: 'cari', kabar: 'kabar', progres: 'cek' }[a.getAttribute('href').slice(1)])));
 addEventListener('hashchange', go); go();

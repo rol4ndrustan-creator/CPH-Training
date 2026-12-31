@@ -8,7 +8,7 @@ const JARAK = [1, 3, 7, 14, 30], HAFAL = JARAK.length - 1;
 const sidik = (t) => { let h = 5381; for (const c of t) h = (h * 33 ^ c.charCodeAt()) >>> 0; return h.toString(36); };
 // Soal materi produk dikelompokkan per kategori supaya tidak mendominasi latihan harian.
 const KEL = Object.fromEntries(DIVISI.map((d) => [d.id, { id: 'materi-' + d.id, t: `Materi Produk ${d.n}`, d }]));
-export const BANK = [...MODUL.flatMap((m) => m.hari.flatMap((d, i) => (d.b || []).filter((b) => b[1] === 'QUIZ').flatMap((b) => b[3].map(([t, o, a, w]) => ({ id: `${m.id}-${i + 1}:${sidik(t)}`, h: `${m.id}-${i + 1}`, n: i + 1, m, t, o, a, w }))))), ...UNITMATERI.flatMap((u) => u.q.map(([t, o, a, w]) => ({ id: `materi/${u.id}:${sidik(t)}`, h: 'materi/' + u.id, u, m: KEL[u.c], t, o, a, w })))];
+export const BANK = [...MODUL.flatMap((m) => m.hari.flatMap((d, i) => (d.b || []).filter((b) => b[1] === 'QUIZ').flatMap((b) => b[3].map(([t, o, a, w]) => ({ id: `${d.id}:${sidik(t)}`, h: d.id, n: i + 1, m, t, o, a, w }))))), ...UNITMATERI.flatMap((u) => u.q.map(([t, o, a, w]) => ({ id: `materi/${u.id}:${sidik(t)}`, h: 'materi/' + u.id, u, m: KEL[u.c], t, o, a, w })))];
 export const judul = (q) => q.u ? q.u.t : `${kode(q.m.id, q.n)}. ${q.m.hari[q.n - 1].t}`;
 const PETA = new Map(BANK.map((q) => [q.id, q]));
 export const soal = (id) => PETA.get(id);
@@ -92,7 +92,7 @@ export default function halamanSoal({ M, $, esc, img, baca, simpan, warna, ik, g
     basi: () => hariTampil && hariTampil !== tanggal(),
     kartu() {
       const { c, h, s } = data(), n = Object.keys(s.j).length, r = runtun(c, h);
-      return `<a class="lj sl5" href="#soal"><span class="lj1">Latihan soal harian</span><b>${beres(s) ? `${nilai(s)} dari ${s.q.length} benar` : n ? `Lanjutkan dari soal ${n + 1}` : 'Kerjakan 5 Soal'}</b><small>${beres(s) ? 'Lima soal baru tersedia besok.' : 'Sekitar 2 menit, soal berganti setiap hari.'}${r > 1 ? ` ${r} hari berturut-turut.` : ''}</small><i class="bul">${ik(beres(s) ? 'cek' : 'uji')}</i>${titik(s)}</a>`;
+      return `<li><a class="sl5" href="#soal"><i class="lsi">${ik(beres(s) ? 'cek' : 'uji')}</i><span class="lst"><b>${beres(s) ? `Soal harian: ${nilai(s)} dari ${s.q.length} benar` : n ? `Lanjutkan dari soal ${n + 1}` : 'Kerjakan 5 Soal Harian'}</b><small>${beres(s) ? 'Lima soal baru tersedia besok.' : 'Sekitar 2 menit.'}${r > 1 ? ` ${r} hari berturut-turut.` : ''}</small></span>${ik('masuk')}</a></li>`;
     },
   };
 }
