@@ -16,7 +16,7 @@ const baca = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; 
 const rp = (x) => 'Rp' + Math.round(x).toLocaleString('id-ID');
 const li = (a) => `<ul>${a.map((x) => `<li>${x}</li>`).join('')}</ul>`;
 const warna = (d) => `--c:${d.c};--on:${d.on};--t:${d.t};--d:${d.d || d.c}`;
-let selesai = baca('cphDone', {}), daftar = baca('cphDaftar', []);
+let selesai = baca('cphDone', {}), daftar = baca('cphDaftar', []).filter((x) => produk(x[0]));
 
 // ---------- 3D: dimuat saat pertama kali terlihat
 let mod3, io, gagal3 = false; const vis = new Map(); let mau = null;

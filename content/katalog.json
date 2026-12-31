@@ -535,21 +535,46 @@
 "img": "k-ms305"
 },
 {
-"id": "maxam-1600r25",
+"id": "ms306-plus",
 "cat": "ban",
 "brand": "maxam",
-"n": "16.00R25",
+"n": "MS306+ 16.00R25",
 "group": "otr",
-"label": "Dump truck tambang (wide body), ban kawat",
+"label": "Dump truck tambang (wide body), ban kawat E3",
 "sizes": [
 "16.00R25"
 ],
 "apps": [],
-"feat": [],
+"feat": [
+"Kode kembang E-3, tebal kembang 31 mm",
+"Pada peta Maxam berada di sisi lebih tahan sayatan dan lebih tahan panas",
+"Kembang 3 mm lebih tebal daripada MS306 pada ukuran yang sama"
+],
 "spec": {
 "construction": "otr"
 },
-"img": null
+"img": "k-ms306p"
+},
+{
+"id": "ms419",
+"cat": "ban",
+"brand": "maxam",
+"n": "MS419 16.00R25",
+"group": "otr",
+"label": "Dump truck tambang (wide body), ban kawat E4",
+"sizes": [
+"16.00R25"
+],
+"apps": [],
+"feat": [
+"Kode kembang E-4, tebal kembang 40 mm",
+"Pada peta Maxam berada di sisi lebih tahan aus dengan cengkeraman lebih baik",
+"Kembang 9 mm lebih tebal daripada MS306+"
+],
+"spec": {
+"construction": "otr"
+},
+"img": "k-ms419"
 },
 {
 "id": "ms968a",
